@@ -60,6 +60,47 @@
             <div id="converter"></div>
           </div>
         </div>
+
+        <div class="copy">
+          <section class="ruled" aria-labelledby="how-it-works">
+            <div class="how">
+              <div class="section-head">
+                <h2 id="how-it-works">How it works</h2>
+              </div>
+              <ol class="stepper">
+                <li>
+                  <span class="tally" aria-hidden="true"><i></i></span>
+                  <h3>Drop</h3>
+                  <span>Drag, paste or open a PNG, JPG, WEBP, GIF, BMP or AVIF image.</span>
+                  <details class="step-more">
+                    <summary aria-label="Read more about Drop">Read more<svg class="glyph step-arrow g5x3" viewBox="0 0 5 3" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="4" y="0" width="1" height="1" fill-opacity="0.34"/></svg></summary>
+                    <p>Drop a file on the page, paste it from the clipboard, or choose it with the file button. A GIF uses its first frame. If your browser cannot decode the format, the page tells you before tracing.</p>
+                  </details>
+                </li>
+                <li>
+                  <svg class="glyph chevron g3x5" viewBox="0 0 3 5" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="0" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="2" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="3" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="4" width="1" height="1" fill-opacity="0.34"/></svg>
+                  <span class="tally" aria-hidden="true"><i></i><i></i></span>
+                  <h3>Trace</h3>
+                  <span>Inkvec runs locally on your device, with no upload.</span>
+                  <details class="step-more">
+                    <summary aria-label="Read more about Trace">Read more<svg class="glyph step-arrow g5x3" viewBox="0 0 5 3" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="4" y="0" width="1" height="1" fill-opacity="0.34"/></svg></summary>
+                    <p>The image is scaled so its longest side is at most 1024 px, then traced in a Web Worker with Inkvec. The file never leaves the tab: there is no server to send it to, and the page makes no third-party requests.</p>
+                  </details>
+                </li>
+                <li>
+                  <svg class="glyph chevron g3x5" viewBox="0 0 3 5" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="0" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="2" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="3" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="4" width="1" height="1" fill-opacity="0.34"/></svg>
+                  <span class="tally" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <h3>Download</h3>
+                  <span>Download the clean SVG and edit it in your vector program.</span>
+                  <details class="step-more">
+                    <summary aria-label="Read more about Download">Read more<svg class="glyph step-arrow g5x3" viewBox="0 0 5 3" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="4" y="0" width="1" height="1" fill-opacity="0.34"/></svg></summary>
+                    <p>Compare the original with the SVG preview and check the node count before you save. A clean logo can be dozens of nodes; a complex image can pass 500, where the page warns you that the file may be hard to edit. The output is a standard SVG. We have not verified how every editor opens it, so check curves and corners after you import.</p>
+                  </details>
+                </li>
+              </ol>
+            </div>
+          </section>
+        </div>
       </main>
 
       <footer class="site-footer">
