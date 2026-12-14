@@ -36,6 +36,14 @@ for (const format of formats) {
   });
 }
 
+test("shows no complexity warning for a light result", async ({ page }) => {
+  await page.goto("/");
+  await page.setInputFiles("#file", fixture("sample.png"));
+
+  await expect(page.locator("#details")).toContainText("nodes");
+  await expect(page.locator("#complexity")).toBeHidden();
+});
+
 test("rejects an unsupported file with a clear message", async ({ page }) => {
   await page.goto("/");
   await page.setInputFiles("#file", {

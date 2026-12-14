@@ -39,3 +39,6 @@ Thumbs.db
 # marketing renders (regenerate with marketing/social/render.mjs)
 marketing/social/out/
 .vercel
+
+# landing art intermediates (regenerate with brand/scripts/measure-art.mjs)
+brand/art/out/

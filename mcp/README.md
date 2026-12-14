@@ -1,0 +1,45 @@
+# Svgify MCP server (prototype)
+
+A local MCP server that turns an image file into an editable SVG with the same Inkvec engine the web page uses. **Prototype: not published, no package to install, no release date.** The web page's privacy notes cover the web page only; see [the spec](../docs/product/specs/mcp-for-agents.md) for this server's own.
+
+## Run it
+
+Needs Node 24 or later (it runs the TypeScript files directly) and a checkout of this repository.
+
+```sh
+node mcp/server.ts
+```
+
+It speaks MCP over stdio: one JSON message per line on stdin and stdout. To add it to a host, point the host at that command. For a host that reads a `mcpServers` object:
+
+```json
+{
+  "mcpServers": {
+    "svgify": {
+      "command": "node",
+      "args": ["/absolute/path/to/svgify/mcp/server.ts"]
+    }
+  }
+}
+```
+
+## The tool
+
+`svgify_trace`
+
+| Argument | Required | What it does |
+| --- | --- | --- |
+| `path` | yes | Absolute path of the image: PNG, JPG, WEBP, GIF or BMP, up to 25 MB |
+| `output_path` | no | Absolute path ending in `.svg`. Defaults to the image's path with `.svg` |
+| `overwrite` | no | Replace the output if it exists. Defaults to `false` |
+
+It writes the SVG to disk and returns the node count, the file sizes and the time. If the SVG is 20 KB or smaller it is also returned in the reply. Above 500 nodes the reply carries the same warning as the page.
+
+## Differences from the web page
+
+- AVIF is not accepted here. The page decodes AVIF with the browser; the engine does not decode it on its own.
+- The image is read from a path on your machine, so the host can only trace files you let it name.
+
+## Tests
+
+`pnpm test` runs `mcp/mcp.test.ts`: the protocol, every accepted format, each error message and the stdio transport. Only a test client has been used so far; no real MCP host has been tried.

@@ -35,3 +35,42 @@ for (const { path, title } of landingPages) {
     await expect(page).toHaveTitle(new RegExp(title));
   });
 }
+
+test("the use cases link to real pages and their images load", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  const hrefs = await page
+    .locator(".cases h3 a[href^='/']")
+    .evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href") ?? ""),
+    );
+  expect(hrefs).toEqual(["/vectorize-logo", "/png-to-svg", "/image-to-svg"]);
+  for (const href of hrefs) {
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+
+  for (const image of await page.locator(".cases img, .results img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete", true);
+    const width = await image.evaluate(
+      (img: HTMLImageElement) => img.naturalWidth,
+    );
+    expect(width).toBeGreaterThan(0);
+  }
+});
+
+test("the MCP card says it is in development and links the spec", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const card = page.locator(".ways li", {
+    hasText: "An MCP server for agents",
+  });
+  await expect(card).toContainText("not published yet");
+  await expect(card).toContainText("cover the web app only");
+  await expect(
+    card.getByRole("link", { name: "Read the MCP spec" }),
+  ).toHaveAttribute("href", /docs\/product\/specs\/mcp-for-agents\.md$/);
+});

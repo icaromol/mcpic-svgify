@@ -323,6 +323,10 @@ main thead th {
   color: var(--notice-text);
 }
 
+.warning[hidden] {
+  display: none;
+}
+
 .footer-note {
   margin: var(--space-3) 0 0;
   color: var(--text-muted);

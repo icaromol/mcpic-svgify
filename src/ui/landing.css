@@ -482,6 +482,21 @@
   max-width: var(--measure);
 }
 
+.keys {
+  display: flex;
+  gap: 4px;
+}
+
+.keys kbd {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding-inline: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
 /* ---------- FAQ ---------- */
 .faq {
   display: grid;
@@ -735,6 +750,26 @@
   margin: 0 0 var(--space-2);
 }
 
+.effects img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+  background: #fff;
+}
+
+.ways.cases img {
+  display: block;
+  width: clamp(8rem, 40vw, 12rem);
+  height: auto;
+  border: 1px solid var(--hairline);
+}
+
+.effects .warn {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .compare + .prose {
   margin-top: var(--space-5);
 }
@@ -785,6 +820,15 @@
 
   .ways li {
     grid-template-columns: calc(var(--block) * 9) minmax(0, 16rem) 1fr;
+    align-items: start;
+  }
+
+  .ways.cases li {
+    grid-template-columns: auto minmax(0, 16rem) 1fr;
+  }
+
+  .effects.results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
   }
 
@@ -840,6 +884,10 @@
   .ways li {
     grid-template-columns: calc(var(--block) * 9) minmax(0, 5fr) minmax(0, 7fr);
     column-gap: var(--space-5);
+  }
+
+  .ways.cases li {
+    grid-template-columns: auto minmax(0, 5fr) minmax(0, 7fr);
   }
 
   .faq {

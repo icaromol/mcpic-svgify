@@ -15,5 +15,11 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["*.config.ts", "security-headers.ts", "*.test.ts", "e2e/**/*.ts"]
+  "include": [
+    "*.config.ts",
+    "security-headers.ts",
+    "*.test.ts",
+    "e2e/**/*.ts",
+    "mcp/**/*.ts"
+  ]
 }

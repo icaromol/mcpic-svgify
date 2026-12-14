@@ -20,3 +20,30 @@ test("PT-BR logo landing converts a PNG in the browser", async ({ page }) => {
   await expect(page.locator("#download")).toContainText("Baixar");
   expect(requests).toEqual([]);
 });
+
+test("PT-BR logo landing has the use cases and the MCP card, in Portuguese", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/pages/converta-logo-pra-svg/");
+  await expect(
+    page.getByRole("heading", { name: "Use do seu jeito" }),
+  ).toBeVisible();
+  await expect(page.locator(".ways").first()).toContainText(
+    "ainda não foi publicado",
+  );
+  for (const href of ["/png-to-svg", "/image-to-svg"]) {
+    await expect(page.locator(`.cases a[href="${href}"]`)).toHaveCount(1);
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+  for (const image of await page.locator(".cases img, .results img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete", true);
+    expect(
+      await image.evaluate((img: HTMLImageElement) => img.naturalWidth),
+    ).toBeGreaterThan(0);
+  }
+  await expect(page.locator(".results dt").first()).toHaveText(
+    "Tamanho da imagem",
+  );
+});

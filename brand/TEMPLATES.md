@@ -123,3 +123,7 @@ Link rows (`.ways`) take a `<span class="lead">` with a glyph before the `<h3>`.
   language (`src/ui/language-select.ts`).
 - Svgify-only pieces (site header, theme menu, converter, comparison) live in
   `src/ui/landing.css` and `src/style.css`.
+
+## Landing art: samples traced by the real page
+
+The images in "What people trace with it" and "What you get with every result" are not mockups. `brand/art/make-sources.py` draws four sample PNGs (pixel art on the brand palette, plus one smooth gradient), `brand/scripts/measure-art.mjs` runs them through the built page in Chromium and records the node counts, file sizes and times the page showed, and `brand/art/to-webp.py` writes the webp files into `public/`. The numbers in `index.html` come from `brand/art/out/measures.json` (not committed; rerun the scripts). Times depend on the machine, so the copy says so. Rerun all three when the tracing engine changes and update the figures in the same commit.

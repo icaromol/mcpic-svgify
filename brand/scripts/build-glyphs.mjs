@@ -1,6 +1,6 @@
 // Renders the pixel glyphs from brand/glyphs.json into HTML.
 //
-//   node brand/scripts/build-glyphs.mjs           rewrite the glyph blocks in index.html
+//   node brand/scripts/build-glyphs.mjs           rewrite the glyph blocks in index.html and the PT-BR page
 //   node brand/scripts/build-glyphs.mjs --check   exit 1 if a block is out of date
 //
 // In the page, a glyph is a pair of comment markers around the generated <svg>:
@@ -49,7 +49,9 @@ export function syncGlyphs(html, glyphs) {
 async function main() {
   const check = process.argv.includes("--check");
   const files = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-  const targets = files.length ? files : ["index.html"];
+  const targets = files.length
+    ? files
+    : ["index.html", "pages/converta-logo-pra-svg/index.html"];
   const glyphs = JSON.parse(await readFile(`${root}brand/glyphs.json`, "utf8"));
   let stale = 0;
   for (const file of targets) {
