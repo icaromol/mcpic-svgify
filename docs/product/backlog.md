@@ -38,7 +38,7 @@ Not part of the v1 scope cut. Ordered by risk: private-data leakage first, then 
 | SVG-8 | Add an automated accessibility check (axe) on the home page and the SEO pages | quality | Should | S | Open | SVG-2 | `@axe-core/playwright` is a devDependency; no test imports it | quality lane |
 | SVG-11 | Sync README and status with the v1.0.0 release | docs | Should | S | Done | SVG-3 | `README.md` line 5 reads "v1.0.0, live at https://svgify-two.vercel.app"; changed in PR #5 squash `f6b8bcc` | pm |
 | SVG-12 | Set repository description, topics and social preview | ops/public | Should | S | Done | | `gh repo view --json description,repositoryTopics` returns empty description and null topics | Ícaro |
-| SVG-14 | Buy `svgify.app`, point DNS, update canonical/sitemap/robots from `svgify-two.vercel.app` | ops/public | Could | S | Blocked | SVG-5 | `docs/PROXIMOS-PASSOS.md` step 4; `public/sitemap.xml` uses `svgify-two.vercel.app` | Ícaro |
+| SVG-14 | Buy `svgify.app`, point DNS, update canonical/sitemap/robots from `open-svgify.vercel.app` | ops/public | Could | S | Blocked | SVG-5 | `docs/PROXIMOS-PASSOS.md` step 4; `public/sitemap.xml` uses `open-svgify.vercel.app` | Ícaro |
 
 ## Later (post-v1, unscheduled)
 

@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://svgify-two.vercel.app/</loc>
+    <loc>https://open-svgify.vercel.app/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://svgify-two.vercel.app/png-to-svg</loc>
+    <loc>https://open-svgify.vercel.app/png-to-svg</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://svgify-two.vercel.app/vectorize-logo</loc>
+    <loc>https://open-svgify.vercel.app/vectorize-logo</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://svgify-two.vercel.app/svg-converter</loc>
+    <loc>https://open-svgify.vercel.app/svg-converter</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://svgify-two.vercel.app/image-to-svg</loc>
+    <loc>https://open-svgify.vercel.app/image-to-svg</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://svgify-two.vercel.app/vs/pngtosvg</loc>
+    <loc>https://open-svgify.vercel.app/vs/pngtosvg</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://svgify-two.vercel.app/converta-logo-pra-svg</loc>
+    <loc>https://open-svgify.vercel.app/converta-logo-pra-svg</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

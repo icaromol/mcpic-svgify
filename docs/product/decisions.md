@@ -8,7 +8,7 @@ Each question carries a recommendation and the default in force, so work doesn't
 
 ### Q-001 — Custom domain now or later?
 
-Default in force: **stay on `svgify-two.vercel.app`** until the conversion-path e2e passes and the SEO pages are indexed; then buy `svgify.app` and update canonical, sitemap and robots in one change.
+Default in force: **stay on `open-svgify.vercel.app`** until the conversion-path e2e passes and the SEO pages are indexed; then buy `svgify.app` and update canonical, sitemap and robots in one change.
 
 Options: buy and point `svgify.app` now, or keep the Vercel URL.
 
@@ -75,6 +75,8 @@ Recommendation: AA with axe, because `@axe-core/playwright` is already a depende
 **Why:** static output, WASM served as `application/wasm` with immutable caching, CSP applied from `vercel.json`.
 **Decided by:** the maintainer, evidenced by `vercel.json`, `public/sitemap.xml` and the live deployment.
 **Affects:** SVG-5, SVG-14; Q-001.
+
+**Update (2026-12-13):** the Vercel project was renamed; production is now `open-svgify.vercel.app`. Canonical, sitemap and robots point there. `svgify-two.vercel.app` redirects.
 
 ### D-002 — Browser-only, no backend (2026-12-04)
 

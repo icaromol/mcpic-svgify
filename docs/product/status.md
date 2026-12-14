@@ -6,7 +6,7 @@ Updated: 2026-12-07
 
 **Shipped.** v1 `Must` 5 of 5 done · 0 in review · 0 in progress · 0 ready · 1 blocked (`SVG-14`). Post-v1 `Must` still open: `SVG-6`. Full list in [backlog.md](backlog.md).
 
-v1.0.0 is released and live at https://svgify-two.vercel.app. The remaining work is post-v1 hardening and go-public risk, not v1 scope.
+v1.0.0 is released and live at https://open-svgify.vercel.app. The remaining work is post-v1 hardening and go-public risk, not v1 scope.
 
 ## Now
 
@@ -36,7 +36,7 @@ In order. Build order, not a scope cut. Risk first: private-data leakage, then r
 
 Only items that block something. Questions with a default in force are in [decisions.md](decisions.md) and don't wait.
 
-- **SVG-14** (buy `svgify.app`, point DNS, update canonical/sitemap/robots) waits on Ícaro's purchase and DNS. Default in force: stay on `svgify-two.vercel.app`.
+- **SVG-14** (buy `svgify.app`, point DNS, update canonical/sitemap/robots) waits on Ícaro's purchase and DNS. Default in force: stay on `open-svgify.vercel.app`.
 - **SVG-12** (repository description, topics, social preview) waits on Ícaro because it is public metadata.
 - **SVG-6** needs Ícaro for the GitHub account and the private-data judgment; the default is to run it before the next push.
 
@@ -46,7 +46,7 @@ Newest first. Dates are absolute. Say what was read back or verified versus what
 
 ### 2026-12-05
 
-- Verified live: `https://svgify-two.vercel.app/` returns 200 with the CSP header, `/png-to-svg` returns 200, and `/assets/inkvec_wasm_bg-*.wasm` returns 200 `application/wasm` (curl).
+- Verified live: `https://open-svgify.vercel.app/` returns 200 with the CSP header, `/png-to-svg` returns 200, and `/assets/inkvec_wasm_bg-*.wasm` returns 200 `application/wasm` (curl).
 - Verified release: `gh release list` shows `v1.0.0` published 2026-12-05T18:46Z; PR #4 merged.
 - Verified merge: PR #3 squash `5b8d83f` is on `origin/main`; the five SEO pages and `public/sitemap.xml` exist there.
 - Verified repo state: `gh repo view` shows visibility PUBLIC, empty description, null topics. Local `main` is behind `origin/main` and `.coderabbit.yaml` is uncommitted.

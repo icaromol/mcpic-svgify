@@ -2,7 +2,7 @@
 
 Convert PNG, JPG, WEBP, GIF, BMP and AVIF images into clean, editable SVG entirely in your browser. No upload, no account, no watermark.
 
-**Status:** v1.0.0, live at https://svgify-two.vercel.app.
+**Status:** v1.0.0, live at https://open-svgify.vercel.app.
 
 ## Contributing
 

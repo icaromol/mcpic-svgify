@@ -19,7 +19,7 @@ Where the project runs, what it costs, and how to move it without a rewrite. Ski
 
 ## Decision
 
-D-003: Vercel at `svgify-two.vercel.app` until a custom domain is bought (SVG-14). Reason: the build is static, the WASM needs the right content type and immutable caching, and the CSP is applied from `vercel.json`. Exit path: `dist/` is plain static files, so moving means re-creating the headers and rewrites on the new host. No second target is built in CI yet, so that path is untested.
+D-003: Vercel at `open-svgify.vercel.app` until a custom domain is bought (SVG-14). Reason: the build is static, the WASM needs the right content type and immutable caching, and the CSP is applied from `vercel.json`. Exit path: `dist/` is plain static files, so moving means re-creating the headers and rewrites on the new host. No second target is built in CI yet, so that path is untested.
 
 ## Platform caveats
 

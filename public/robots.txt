@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://svgify-two.vercel.app/sitemap.xml
+Sitemap: https://open-svgify.vercel.app/sitemap.xml
