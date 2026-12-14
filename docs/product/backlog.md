@@ -10,7 +10,7 @@ IDs use the `SVG` prefix. IDs are permanent: never renumber or reuse one.
 
 What the README describes: convert PNG and JPG logos to editable SVG in the browser, no upload, no account, no watermark. **Shipped as v1.0.0 on 2026-12-05.** Every `Must` item below is `Done`; the open work is post-v1 hardening and go-public risk, not v1 scope.
 
-Progress: v1 `Must` 5 of 5 done. Post-v1: `SVG-6` done; open work is `SVG-60` to `SVG-62` (found by the SVG-6 pass) and `SVG-14` (`Could`, blocked).
+Progress: v1 `Must` 5 of 5 done. Post-v1: `SVG-6` done; open work is `SVG-60`, `SVG-61` and `SVG-63` to `SVG-70` (found by the SVG-6 pass and the first MCP host run) and `SVG-14` (`Could`, blocked).
 
 Statuses: `Idea`, `Ready`, `In progress`, `Review`, `Done`, `Blocked`, `Later`. Priority: `Must`, `Should`, `Could`. Size: `S`, `M`, `L` (split an `L` before it becomes `Ready`).
 
@@ -43,7 +43,15 @@ Not part of the v1 scope cut. Ordered by risk: private-data leakage first, then 
 | SVG-59 | Check in GitHub and Vercel settings what the API cannot show: secret scanning and push protection, fork-PR workflow approval, CodeQL, Vercel sensitive env vars and deploy protection | security | Should | S | Done | SVG-6 | Read back with `gh api` on 2026-12-14: secret scanning, push protection and Dependabot security updates are enabled. Fork-PR approval, Actions default permissions and the Vercel settings cannot be read by API; Ícaro reports he checked them | Ícaro |
 | SVG-60 | Strip build paths (`/home/icaro/.cargo/...`) from the vendored `inkvec_wasm_bg.wasm` | security | Could | S | Idea | | `strings src/vendor/inkvec/inkvec_wasm_bg.wasm` shows crate paths with the local username; shipped to every visitor | dev lane |
 | SVG-61 | Add a dependency-review workflow for pull requests | security | Could | S | Idea | | no `dependency-review` or scorecard workflow in `.github/workflows/`; Dependabot and `pnpm audit` already run | dev lane |
-| SVG-62 | MCP server: try it in a real MCP host, then decide on publishing | product | Later | M | Later | | `docs/product/specs/mcp-for-agents.md` open questions 1 and 2; only a test client has driven it | Ícaro |
+| SVG-62 | MCP server: try it in a real MCP host | product | Later | M | Done | | Claude Code 2.1.345 called `svgify_trace` on 2026-12-14: 99 nodes, same as the page; overwrite refusal and relative-path error came back verbatim. Spec open question 2 | Ícaro |
+| SVG-63 | MCP: let the caller leave the SVG out of the reply (`include_svg: false`), since a 2.3 KB SVG already goes into the model's context on every call | product | Could | S | Idea | SVG-62 | observed in the Claude Code run: the whole SVG was echoed | dev lane |
+| SVG-64 | MCP: try Claude Desktop and Cursor, and put a working config snippet per host in `mcp/README.md` | product | Should | S | Ready | SVG-62 | spec open question 2; only Claude Code tried | Ícaro |
+| SVG-65 | MCP: decide on publishing. An npm package needs a build to JS, a name, and the Apache-2.0 notice for the bundled engine | product | Later | M | Later | SVG-64 | spec open question 1; run from a checkout today | Ícaro |
+| SVG-66 | MCP: research discovery (directories, registries) with sources, and define "best for agents" as tasks, time to result and success rate | product | Later | M | Later | SVG-64 | spec open questions 4 and 5 | Ícaro |
+| SVG-67 | MCP: a second tool (node count without writing a file) and a remote server. Only on real demand; a remote server needs its own privacy statement first | product | Later | L | Later | SVG-65 | spec open questions 3 and 6 | Ícaro |
+| SVG-68 | `CODE_OF_CONDUCT.md` reports go to a GitHub noreply address, which cannot receive mail; use a real contact or GitHub's reporting route | security | Should | S | Ready | | line 49 of `CODE_OF_CONDUCT.md`; found while ticking the go-public checklist | Ícaro |
+| SVG-69 | Turn on CodeQL default setup (the checklist step 5); `code-scanning/default-setup` returns `not-configured` | security | Could | S | Idea | | `gh api repos/icaromol/svgify/code-scanning/default-setup` | Ícaro |
+| SVG-70 | Three to five good first issues (checklist step 8); there are none | community | Could | S | Idea | | `gh issue list --label "good first issue"` returns 0 | Ícaro |
 
 ## Later (post-v1, unscheduled)
 
@@ -53,7 +61,7 @@ Moving any of these into a milestone needs the owner's yes.
 | --- | --- | --- | --- | --- | --- |
 | SVG-15 | Decide post-60-day scope: batch, API or accounts | product | Later | `docs/PROXIMOS-PASSOS.md` risk section ("if in 60 days nobody asks for batch or API, the answer is no") | Ícaro |
 
-Next free ID: `SVG-63`. Paperclip already numbers its own tasks up to SVG-57, so these IDs continue from there.
+Next free ID: `SVG-71`. Paperclip already numbers its own tasks up to SVG-57, so these IDs continue from there.
 
 ---
 

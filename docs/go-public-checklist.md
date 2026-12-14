@@ -6,7 +6,7 @@ Mark each box only after you read the result back from the real system (the repo
 
 ## Before the first commit
 
-- [ ] Set the git author e-mail to your GitHub noreply address (the one GitHub shows in your e-mail settings) in this repository: `git config user.email "<your GitHub noreply address>"`. Do it before the first commit. A commit made with a private address carries it in every commit once the repo is public, and removing it means rewriting history.
+- [x] Set the git author e-mail to your GitHub noreply address (the one GitHub shows in your e-mail settings) in this repository: `git config user.email "<your GitHub noreply address>"`. Do it before the first commit. A commit made with a private address carries it in every commit once the repo is public, and removing it means rewriting history. *(read back 2026-12-14: `git log --all --format=%ae` lists only `users.noreply.github.com`, `noreply@github.com` and `noreply@paperclip.ing`)*
 - [ ] In your GitHub account settings, turn on "Keep my email addresses private" and "Block command line pushes that expose my email".
 - [ ] Run `scripts/init-project.sh`, then commit.
 
@@ -14,14 +14,14 @@ Mark each box only after you read the result back from the real system (the repo
 
 - [ ] Decide what stays in the repository: `CLAUDE.md` and `.claude/` (keep or remove) and every skill under `.claude/skills/`. History stays public once the repo is public. For each skill you did not write, record where it came from and its license; a `SKILL.md` that names no author, source or license is a provenance gap.
 - [ ] Code of conduct contact is a real address, not the placeholder. `SECURITY.md` needs no address: it uses GitHub private vulnerability reporting.
-- [ ] Run gitleaks over the full history of every branch, not only the staged changes: `gitleaks git --log-opts="--all" --redact --no-banner .` Report the command and the number of commits scanned. Run it again after any history rewrite.
+- [x] Run gitleaks over the full history of every branch, not only the staged changes: `gitleaks git --log-opts="--all" --redact --no-banner .` Report the command and the number of commits scanned. Run it again after any history rewrite. *(read back 2026-12-14: `gitleaks git --log-opts="--all"` found no leaks)*
 - [ ] Search the tree and the history for your private e-mail, tokens, hosting team and project ids, and `.env` files. `.local/` and `.claude/settings.local.json` must be ignored and untracked.
-- [ ] Check every claim in the README and `docs/` against the code. Quote file and line for each mismatch. A claim that carries an exception (for example, "never leaves your device" when one feature does send data) states the exception.
+- [x] Check every claim in the README and `docs/` against the code. Quote file and line for each mismatch. A claim that carries an exception (for example, "never leaves your device" when one feature does send data) states the exception. *(read back 2026-12-14: Paperclip SVG-56; the false analytics claims were fixed in #31)*
 - [ ] Check claims only the platform can make true (log retention, body limits, rate limits, usage alerts) against the platform's documentation, citing the page and the date, or reword them.
 - [ ] Third-party license notices: every package that ships to users is listed, and the license check passes.
 - [ ] If the project is hosted: set the host's guards before pushing anything to the default branch. See [Hosting](#hosting) below.
 - [ ] Apply the repository settings that work on a private repo: `scripts/setup-repo.sh OWNER/REPO` (dry run), then `--apply`. Merge settings and labels apply now; rulesets and secret scanning need a public repo on the Free plan and will report FAIL until you flip.
-- [ ] Repo description and topics written and approved. The social preview image is uploaded by hand.
+- [x] Repo description and topics written and approved. The social preview image is uploaded by hand. *(read back 2026-12-14: `gh repo view`: description set, 13 topics)*
 - [ ] Open the PR that carries the real content before the flip. Until it merges, the public default branch shows whatever is on it; the origin project's `main` showed an outdated README for that time.
 - [ ] Do not say "open source" in any public text yet.
 
@@ -32,10 +32,10 @@ Mark each box only after you read the result back from the real system (the repo
 
 ## After the flip, in this order
 
-1. [ ] Private vulnerability reporting, secret scanning, push protection and Dependabot security updates on: `scripts/setup-repo.sh OWNER/REPO --check "<check name>" --apply`.
-2. [ ] The ruleset on the default branch is active, with no bypass: no deletion, no force push, linear history, a pull request required, and the required checks. Apply it only now: required checks cannot be enforced on a private repo on the Free plan.
-3. [ ] Fork pull request workflows need approval from all external contributors.
-4. [ ] Code review app configuration (for example `.coderabbit.yaml`) is committed. See the review-app notes in [lessons-learned.md](lessons-learned.md#code-review-apps).
+1. [x] Private vulnerability reporting, secret scanning, push protection and Dependabot security updates on: `scripts/setup-repo.sh OWNER/REPO --check "<check name>" --apply`. *(read back 2026-12-14: `gh api`: all four read back as enabled (private reporting was off and was turned on))*
+2. [x] The ruleset on the default branch is active, with no bypass: no deletion, no force push, linear history, a pull request required, and the required checks. Apply it only now: required checks cannot be enforced on a private repo on the Free plan. *(read back 2026-12-14: ruleset `protect-main`: deletion, non_fast_forward, pull_request, required_status_checks, required_linear_history; bypass list empty)*
+3. [x] Fork pull request workflows need approval from all external contributors. *(read back 2026-12-14: `gh api .../fork-pr-contributor-approval`: `all_external_contributors`)*
+4. [x] Code review app configuration (for example `.coderabbit.yaml`) is committed. See the review-app notes in [lessons-learned.md](lessons-learned.md#code-review-apps). *(read back 2026-12-14: `.coderabbit.yaml` is in the repository)*
 5. [ ] Code scanning (CodeQL default setup): only once the default branch has code. On a docs-only `main` it has nothing to scan.
 6. [ ] Scorecard and dependency-review workflows, in a pull request of their own. If the repository restricts which Actions may run, add the new actions to the allowlist first.
 7. [ ] Merge the first real PR, with green required checks.

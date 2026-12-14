@@ -42,4 +42,4 @@ It writes the SVG to disk and returns the node count, the file sizes and the tim
 
 ## Tests
 
-`pnpm test` runs `mcp/mcp.test.ts`: the protocol, every accepted format, each error message and the stdio transport. Only a test client has been used so far; no real MCP host has been tried.
+`pnpm test` runs `mcp/mcp.test.ts`: the protocol, every accepted format, each error message and the stdio transport. Besides the test client, Claude Code 2.1.345 has called the tool (2026-12-14). No other host has been tried.

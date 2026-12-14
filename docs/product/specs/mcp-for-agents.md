@@ -11,7 +11,7 @@ An MCP (Model Context Protocol) server lets an AI assistant or agent call a tool
 - **A local stdio server** with one tool, `svgify_trace`. The host starts it on the user's machine and talks to it over stdin and stdout. See [`mcp/README.md`](../../../mcp/README.md) for the arguments.
 - **No dependencies.** The protocol part is about 70 lines (`initialize`, `ping`, `tools/list`, `tools/call`), so the project's dependency rules are untouched. The engine is the WASM file already in `src/vendor/inkvec`.
 - **Same output as the page** for PNG, JPG, WEBP, GIF and BMP: the same engine, mode and 1024 px cap. The sample PNG traces to the same node count in both.
-- **Tested with a test client only.** `mcp/mcp.test.ts` covers the protocol, each format, each error and the stdio transport. No real MCP host has been tried yet.
+- **Tests plus one real host.** `mcp/mcp.test.ts` covers the protocol, each format, each error and the stdio transport. On 2026-12-14 Claude Code 2.1.345 (`claude -p` with `--mcp-config`) called `svgify_trace` on the sample scene: it wrote the SVG, reported 99 nodes (the same as the page), refused to overwrite an existing file, and refused a relative path, each with the exact message. One host only; Claude Desktop and Cursor are untried.
 
 ## Privacy
 
@@ -37,7 +37,7 @@ Nothing on the landing page may mix the two promises. The landing's card says on
 ## Open questions
 
 1. **Publishing.** An npm package would need a build to JavaScript, a name, and a decision on the license notice for the bundled engine (Apache-2.0, see `src/vendor/inkvec/LICENSE`).
-2. **Real hosts.** Try it in at least one real MCP host and record what the host showed and what broke.
+2. **More hosts.** One real host works (Claude Code). Try Claude Desktop and Cursor and record what each showed and what broke. Observed in the first run: the reply carries the whole SVG (up to 20 KB) into the model's context; an option to leave it out would save tokens.
 3. **A second tool.** Only if an agent needs it: for example reporting the node count without writing a file.
 4. **Discovery.** How agents and directories find an MCP server. Research it with sources before claiming anything.
 5. **"Best for agents", measurably.** A set of tasks, the time to a result and the success rate. An adjective is not a criterion.
