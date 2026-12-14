@@ -1,10 +1,35 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { pageHeaders } from "./src/security-headers.ts";
 
 const page = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
+// `vite preview` knows nothing about vercel.json, so /png-to-svg would fall back to the
+// home page and every e2e test on a landing page would silently test the home page.
+// Apply the same rewrites here so the preview serves what production serves.
+const rewrites: { source: string; destination: string }[] = JSON.parse(
+  readFileSync(new URL("./vercel.json", import.meta.url), "utf8"),
+).rewrites;
+
+const vercelRewrites = (): Plugin => ({
+  name: "vercel-rewrites",
+  configurePreviewServer(server) {
+    server.middlewares.use((request, _response, next) => {
+      const [path = "", query] = (request.url ?? "").split("?");
+      const clean = path.length > 1 ? path.replace(/\/$/, "") : path;
+      const hit = rewrites.find((rule) => rule.source === clean);
+      if (hit) {
+        request.url = query ? `${hit.destination}?${query}` : hit.destination;
+      }
+      next();
+    });
+  },
+});
+
 export default defineConfig({
+  plugins: [vercelRewrites()],
   // Playwright runs against `vite preview`, so e2e tests run under the real CSP.
   preview: { headers: { ...pageHeaders } },
   build: {
