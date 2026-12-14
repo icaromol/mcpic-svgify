@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.3.0](https://github.com/icaromol/svgify/compare/v1.2.0...v1.3.0) (2026-12-14)
+
+
+### Features
+
+* **analytics:** install @vercel/analytics and inject it at the entrypoint ([#21](https://github.com/icaromol/svgify/issues/21)) ([11ceec3](https://github.com/icaromol/svgify/commit/11ceec3ec365ef53b04f77d028f64c67d679558e))
+* **landing:** add "How it works" stepper to home and pt-BR page ([#20](https://github.com/icaromol/svgify/issues/20)) ([a8a3717](https://github.com/icaromol/svgify/commit/a8a3717288cea055f193b3a1927521cf11118a82))
+* PWA manifest, expand smoke tests, clean up hero ([d9151b9](https://github.com/icaromol/svgify/commit/d9151b954cea76eab7ee768db33f3ccc77f114e0))
+* **ux:** show original→SVG file size in conversion details ([66bcaf6](https://github.com/icaromol/svgify/commit/66bcaf6853ac651fc72b8a47a5949830b8e8549a))
+
+
+### Bug Fixes
+
+* **ci:** make the vercel.json header sync test pass check ([#17](https://github.com/icaromol/svgify/issues/17)) ([3fc2bf3](https://github.com/icaromol/svgify/commit/3fc2bf3051c1f7bd5bcf1eafcaef855a51463365))
+* **ci:** point routes at the pages/ build output ([#15](https://github.com/icaromol/svgify/issues/15)) ([d1976fa](https://github.com/icaromol/svgify/commit/d1976fa263fceddea4f27deb9d08469936a984c9))
+* **security:** sync missing headers from security-headers.ts to vercel.json ([7799a81](https://github.com/icaromol/svgify/commit/7799a816e4c01f04d00aef9afff65281c98affe2))
+
 ## [1.2.0](https://github.com/icaromol/svgify/compare/v1.1.0...v1.2.0) (2026-12-08)
 
 
