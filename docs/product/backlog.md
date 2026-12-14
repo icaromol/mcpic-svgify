@@ -10,7 +10,7 @@ IDs use the `SVG` prefix. IDs are permanent: never renumber or reuse one.
 
 What the README describes: convert PNG and JPG logos to editable SVG in the browser, no upload, no account, no watermark. **Shipped as v1.0.0 on 2026-12-05.** Every `Must` item below is `Done`; the open work is post-v1 hardening and go-public risk, not v1 scope.
 
-Progress: v1 `Must` 5 of 5 done. Post-v1: `SVG-6` done; open work is `SVG-58` to `SVG-62` (found by the SVG-6 pass) and `SVG-14` (`Could`, blocked).
+Progress: v1 `Must` 5 of 5 done. Post-v1: `SVG-6` done; open work is `SVG-60` to `SVG-62` (found by the SVG-6 pass) and `SVG-14` (`Could`, blocked).
 
 Statuses: `Idea`, `Ready`, `In progress`, `Review`, `Done`, `Blocked`, `Later`. Priority: `Must`, `Should`, `Could`. Size: `S`, `M`, `L` (split an `L` before it becomes `Ready`).
 
@@ -39,8 +39,8 @@ Not part of the v1 scope cut. Ordered by risk: private-data leakage first, then 
 | SVG-11 | Sync README and status with the v1.0.0 release | docs | Should | S | Done | SVG-3 | `README.md` line 5 reads "v1.0.0, live at https://svgify-two.vercel.app"; changed in PR #5 squash `f6b8bcc` | pm |
 | SVG-12 | Set repository description, topics and social preview | ops/public | Should | S | Done | | `gh repo view --json description,repositoryTopics` returns empty description and null topics | Ícaro |
 | SVG-14 | Buy `svgify.app`, point DNS, update canonical/sitemap/robots from `open-svgify.vercel.app` | ops/public | Could | S | Blocked | SVG-5 | `docs/PROXIMOS-PASSOS.md` step 4; `public/sitemap.xml` uses `open-svgify.vercel.app` | Ícaro |
-| SVG-58 | Protect `main`: require a pull request and the CI checks, block force push and deletion (GitHub ruleset) | security | Should | S | Ready | SVG-6 | `gh api repos/icaromol/svgify/branches/main/protection` returns 404 "Branch not protected" (2026-12-14) | Ícaro (repo settings) |
-| SVG-59 | Check in GitHub and Vercel settings what the API cannot show: secret scanning and push protection, fork-PR workflow approval, CodeQL, Vercel sensitive env vars and deploy protection | security | Should | S | Ready | SVG-6 | Paperclip SVG-56, section "Não verifiquei"; none of these are readable with `gh` | Ícaro |
+| SVG-58 | Protect `main`: require a pull request and the CI checks, block force push and deletion (GitHub ruleset) | security | Should | S | Done | SVG-6 | Ruleset `protect-main` (active, id 29492931) created 2026-12-14: no deletion, no force push, pull request required (0 approvals), checks `Verify`, `E2E (Chromium)`, `Conventional Commits title`; `gh api repos/icaromol/svgify/rules/branches/main` lists the four rules | Ícaro (repo settings) |
+| SVG-59 | Check in GitHub and Vercel settings what the API cannot show: secret scanning and push protection, fork-PR workflow approval, CodeQL, Vercel sensitive env vars and deploy protection | security | Should | S | Done | SVG-6 | Read back with `gh api` on 2026-12-14: secret scanning, push protection and Dependabot security updates are enabled. Fork-PR approval, Actions default permissions and the Vercel settings cannot be read by API; Ícaro reports he checked them | Ícaro |
 | SVG-60 | Strip build paths (`/home/icaro/.cargo/...`) from the vendored `inkvec_wasm_bg.wasm` | security | Could | S | Idea | | `strings src/vendor/inkvec/inkvec_wasm_bg.wasm` shows crate paths with the local username; shipped to every visitor | dev lane |
 | SVG-61 | Add a dependency-review workflow for pull requests | security | Could | S | Idea | | no `dependency-review` or scorecard workflow in `.github/workflows/`; Dependabot and `pnpm audit` already run | dev lane |
 | SVG-62 | MCP server: try it in a real MCP host, then decide on publishing | product | Later | M | Later | | `docs/product/specs/mcp-for-agents.md` open questions 1 and 2; only a test client has driven it | Ícaro |

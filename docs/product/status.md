@@ -10,19 +10,17 @@ v1.0.0 is released and live at https://open-svgify.vercel.app. The remaining wor
 
 ## Now
 
-**Iteration goal (2026-12-14):** close the findings of the SVG-6 go-public pass, then decide what to do with the MCP prototype.
+**Iteration goal (2026-12-14):** the SVG-6 go-public findings are closed (SVG-58 and SVG-59 done). Next is the MCP prototype and the two small hardening items.
 
 | ID | Item | Owner | Status |
 | --- | --- | --- | --- |
-| SVG-58 | Protect `main` (ruleset) | Ícaro | Ready |
-| SVG-59 | Check GitHub and Vercel settings the API cannot show | Ícaro | Ready |
+| SVG-60 | Strip build paths from the vendored WASM | dev lane | Idea |
+| SVG-61 | Dependency-review workflow | dev lane | Idea |
 
 ## Next
 
-1. **SVG-60** — strip build paths from the vendored WASM.
-2. **SVG-61** — dependency-review workflow.
-3. **SVG-62** — try the MCP server in a real host, then decide on publishing.
-4. **SVG-14** — `svgify.app` domain (blocked on Ícaro).
+1. **SVG-62** — try the MCP server in a real host, then decide on publishing.
+2. **SVG-14** — `svgify.app` domain (blocked on Ícaro).
 
 ## Blocked / waiting on the owner
 
@@ -41,6 +39,7 @@ Newest first. Dates are absolute. Say what was read back or verified versus what
 - Re-ran SVG-6 with Paperclip agents (Paperclip SVG-55, SVG-56, SVG-57) on `c460fba`. Verified by Ícaro's session, not only reported: `gitleaks detect --log-opts=--all` found no leaks in 72 commits; `grep` showed three false public claims in `index.html` (lines 78, 101, 272) while `src/main.ts` calls `inject()` from `@vercel/analytics`; `strings` on the vendored WASM shows build paths with the local username.
 - Fixed the three claims (the page now says it counts page views with Vercel Web Analytics, without cookies) and the local path in `CLAUDE.md`. Added `SVG-58` to `SVG-62` for the rest.
 - The reviewer agent (opencode, `deepseek-v4-pro`) grew to about 6.5 GB and took down the Paperclip server; it is paused. The review was redone by the coordinator.
+- Merged PR #31 (copy fix and backlog sync). Created ruleset `protect-main` on `main` (SVG-58) and confirmed secret scanning, push protection and Dependabot security updates are on (SVG-59). Moved the Paperclip provider key out of the repo folder and `.bashrc`; it now lives only in `~/.paperclip/server.env`.
 - Merged PR #29 (use cases, result figures, local MCP prototype).
 
 ### 2026-12-05
