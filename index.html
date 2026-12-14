@@ -43,10 +43,10 @@
   </head>
   <body>
     <div class="page">
-      <div id="site-top"></div>
+      <div id="site-top" class="wrap"></div>
 
       <main>
-        <div class="hero-grid">
+        <div class="hero-grid wrap">
           <header class="hero">
             <h1>Convert your image to SVG</h1>
             <p class="lede">
@@ -61,7 +61,46 @@
           </div>
         </div>
 
-        <div class="copy">
+        <div class="copy wrap">
+          <section aria-labelledby="at-a-glance">
+            <h2 id="at-a-glance" class="visually-hidden">At a glance</h2>
+            <ul class="glance">
+              <li class="private">
+                <!-- glyph:lock --><svg class="glyph g7x7" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></svg><!-- /glyph -->
+                <h3>Your file stays on your device</h3>
+                <p>
+                  <span>Conversion runs in the tab, using WebAssembly and a Web Worker.</span>
+                  <span>Nothing is sent to a server.</span>
+                  <span>No analytics, cookies or third-party scripts.</span>
+                </p>
+              </li>
+              <li class="fast">
+                <!-- glyph:path --><svg class="glyph g7x7" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><rect x="0" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="2" y="5" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="5" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="4" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="3" width="1" height="1" fill-opacity="0.66"/><rect x="3" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="4" y="1" width="1" height="1" fill-opacity="0.34"/></svg><!-- /glyph -->
+                <h3>Output you can edit</h3>
+                <p>
+                  <span>Svgify fits geometric primitives instead of tracing every pixel.</span>
+                  <span>A clean logo can become dozens of nodes instead of thousands.</span>
+                </p>
+              </li>
+              <li class="formats">
+                <!-- glyph:picture --><svg class="glyph g7x5" viewBox="0 0 7 5" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="6" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/></svg><!-- /glyph -->
+                <h3>Works with any image</h3>
+                <p>
+                  <span>PNG, JPG, WEBP, GIF, BMP or AVIF, decoded by your own browser.</span>
+                  <span>A GIF uses its first frame. If your browser cannot decode a format, the page tells you before tracing.</span>
+                </p>
+              </li>
+              <li class="free">
+                <!-- glyph:code --><svg class="glyph g7x5" viewBox="0 0 7 5" aria-hidden="true" focusable="false"><rect x="2" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="4" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="5" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="5" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1" fill-opacity="0.34"/><rect x="4" y="4" width="1" height="1"/></svg><!-- /glyph -->
+                <h3>Free and open source</h3>
+                <p>
+                  <span>MIT licensed. No account, no watermark, no tracking.</span>
+                  <span>Read the source or fork it for a different tracing mode. <a href="https://github.com/icaromol/svgify">View on GitHub</a></span>
+                </p>
+              </li>
+            </ul>
+          </section>
+
           <section class="ruled" aria-labelledby="how-it-works">
             <div class="how">
               <div class="section-head">
@@ -73,37 +112,181 @@
                   <h3>Drop</h3>
                   <span>Drag, paste or open a PNG, JPG, WEBP, GIF, BMP or AVIF image.</span>
                   <details class="step-more">
-                    <summary aria-label="Read more about Drop">Read more<svg class="glyph step-arrow g5x3" viewBox="0 0 5 3" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="4" y="0" width="1" height="1" fill-opacity="0.34"/></svg></summary>
+                    <summary aria-label="Read more about Drop">Read more<!-- glyph:step-arrow --><svg class="glyph step-arrow g5x3" viewBox="0 0 5 3" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="4" y="0" width="1" height="1" fill-opacity="0.34"/></svg><!-- /glyph --></summary>
                     <p>Drop a file on the page, paste it from the clipboard, or choose it with the file button. A GIF uses its first frame. If your browser cannot decode the format, the page tells you before tracing.</p>
                   </details>
                 </li>
                 <li>
-                  <svg class="glyph chevron g3x5" viewBox="0 0 3 5" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="0" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="2" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="3" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="4" width="1" height="1" fill-opacity="0.34"/></svg>
+                  <!-- glyph:chevron --><svg class="glyph chevron g3x5" viewBox="0 0 3 5" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="0" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="2" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="3" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="4" width="1" height="1" fill-opacity="0.34"/></svg><!-- /glyph -->
                   <span class="tally" aria-hidden="true"><i></i><i></i></span>
                   <h3>Trace</h3>
                   <span>Inkvec runs locally on your device, with no upload.</span>
                   <details class="step-more">
-                    <summary aria-label="Read more about Trace">Read more<svg class="glyph step-arrow g5x3" viewBox="0 0 5 3" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="4" y="0" width="1" height="1" fill-opacity="0.34"/></svg></summary>
+                    <summary aria-label="Read more about Trace">Read more<!-- glyph:step-arrow --><svg class="glyph step-arrow g5x3" viewBox="0 0 5 3" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="4" y="0" width="1" height="1" fill-opacity="0.34"/></svg><!-- /glyph --></summary>
                     <p>The image is scaled so its longest side is at most 1024 px, then traced in a Web Worker with Inkvec. The file never leaves the tab: there is no server to send it to, and the page makes no third-party requests.</p>
                   </details>
                 </li>
                 <li>
-                  <svg class="glyph chevron g3x5" viewBox="0 0 3 5" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="0" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="2" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="3" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="4" width="1" height="1" fill-opacity="0.34"/></svg>
+                  <!-- glyph:chevron --><svg class="glyph chevron g3x5" viewBox="0 0 3 5" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="0" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="2" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="3" width="1" height="1" fill-opacity="0.66"/><rect x="0" y="4" width="1" height="1" fill-opacity="0.34"/></svg><!-- /glyph -->
                   <span class="tally" aria-hidden="true"><i></i><i></i><i></i></span>
                   <h3>Download</h3>
                   <span>Download the clean SVG and edit it in your vector program.</span>
                   <details class="step-more">
-                    <summary aria-label="Read more about Download">Read more<svg class="glyph step-arrow g5x3" viewBox="0 0 5 3" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="4" y="0" width="1" height="1" fill-opacity="0.34"/></svg></summary>
+                    <summary aria-label="Read more about Download">Read more<!-- glyph:step-arrow --><svg class="glyph step-arrow g5x3" viewBox="0 0 5 3" aria-hidden="true" focusable="false"><rect x="0" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.66"/><rect x="4" y="0" width="1" height="1" fill-opacity="0.34"/></svg><!-- /glyph --></summary>
                     <p>Compare the original with the SVG preview and check the node count before you save. A clean logo can be dozens of nodes; a complex image can pass 500, where the page warns you that the file may be hard to edit. The output is a standard SVG. We have not verified how every editor opens it, so check curves and corners after you import.</p>
                   </details>
                 </li>
               </ol>
             </div>
           </section>
+
+
+          <section class="ruled" aria-labelledby="what-stays-on-your-device">
+            <div class="device">
+              <div class="main">
+                <h2 id="what-stays-on-your-device">What stays on your device</h2>
+                <p>
+                  Your image never leaves your device. Your browser decodes it, Inkvec
+                  traces it in a Web Worker, and your browser builds the SVG you
+                  download. There is no upload step and no server-side storage.
+                </p>
+                <p>
+                  The page loads its own files and nothing else: no analytics, no
+                  cookies, no third-party scripts. Its content security policy stops it
+                  from connecting to any other address.
+                </p>
+                <h3>No exception</h3>
+                <blockquote>
+                  Svgify cannot open an image from a link, so no image ever passes
+                  through a server.
+                </blockquote>
+              </div>
+              <div class="check">
+                <h3 id="check-it-yourself">Check it yourself</h3>
+                <ol class="check-steps">
+                  <li><span>Open a private window, then your browser's developer tools and the Network tab.</span></li>
+                  <li><span>Drop an image, wait for the trace and download the SVG.</span></li>
+                  <li><span>No request should carry your image. That covers only your session.</span></li>
+                </ol>
+                <p>Requests for the page's own files are normal. A request that carries your image would not be.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="band" aria-labelledby="when-it-works">
+            <div class="band-grid">
+              <div class="text">
+                <h2 id="when-it-works">When the trace works, and when it does not</h2>
+                <p>
+                  Svgify traces shapes; it does not redraw. It follows the pixels you
+                  give it, so flat colours and clear edges work best.
+                </p>
+                <p>
+                  Images are downscaled so the longest side is at most 1024 px before
+                  tracing, so detail smaller than that is lost. Above 500 nodes the
+                  page warns you, because a file that large is slow to edit.
+                </p>
+                <p>
+                  Logos, icons and flat illustrations: great result. Photos, gradients,
+                  shadows and anti-aliased text: unpredictable, and usually a large,
+                  messy file. Use it for logos.
+                </p>
+              </div>
+              <!-- glyph:trace --><svg class="band-art" viewBox="0 0 19 9" aria-hidden="true" focusable="false" fill="currentColor" shape-rendering="crispEdges"><rect x="2" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="6" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1" fill-opacity="0.34"/><rect x="6" y="6" width="1" height="1" fill-opacity="0.34"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1" fill-opacity="0.34"/><circle cx="14.5" cy="4.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1" shape-rendering="geometricPrecision"/></svg><!-- /glyph -->
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="faq">
+            <div class="faq">
+              <div class="section-head">
+                <h2 id="faq">Questions</h2>
+              </div>
+              <div class="faq-list">
+                <details>
+                  <summary>Is my file uploaded to a server?</summary>
+                  <p>
+                    No. Everything runs in the browser tab with WebAssembly and a
+                    Web Worker. The page makes no third-party requests.
+                  </p>
+                </details>
+                <details>
+                  <summary>Does it work with photos or gradients?</summary>
+                  <p>
+                    Results vary. It is built for logos, icons and flat
+                    illustrations. Photos, gradients and shadows usually produce
+                    large, messy files.
+                  </p>
+                </details>
+                <details>
+                  <summary>How many nodes will the SVG have?</summary>
+                  <p>
+                    It depends on the image. A clean logo can be dozens of nodes;
+                    a complex image can pass 500, where the page warns you that
+                    the file may be hard to edit.
+                  </p>
+                </details>
+                <details>
+                  <summary>Which formats are accepted?</summary>
+                  <p>
+                    PNG, JPG, WEBP, GIF, BMP and AVIF. Input formats depend on
+                    your browser's own decoder; AVIF is not available everywhere.
+                  </p>
+                </details>
+                <details>
+                  <summary>Is it open source?</summary>
+                  <p>
+                    Yes, MIT. The Inkvec tracing engine is Apache-2.0. The source
+                    is on
+                    <a href="https://github.com/icaromol/svgify">GitHub</a>.
+                  </p>
+                </details>
+                <details>
+                  <summary>Do I need an account?</summary>
+                  <p>
+                    No. There is no account, no cloud history and no built-in
+                    editor. Those are not behind a paywall; they do not exist.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="docs">
+            <div class="section-head">
+              <h2 id="docs">Source and documentation</h2>
+            </div>
+            <ul class="ways">
+              <li>
+                <span class="lead"><!-- glyph:code --><svg class="glyph g7x5" viewBox="0 0 7 5" aria-hidden="true" focusable="false"><rect x="2" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="4" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="5" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="5" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1" fill-opacity="0.34"/><rect x="4" y="4" width="1" height="1"/></svg><!-- /glyph --></span>
+                <h3><a href="https://github.com/icaromol/svgify">Repository</a></h3>
+                <p>github.com/icaromol/svgify</p>
+              </li>
+              <li>
+                <span class="lead"><!-- glyph:bolt --><svg class="glyph g7x7" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><!-- /glyph --></span>
+                <h3><a href="https://github.com/icaromol/svgify#readme">README</a></h3>
+                <p>What it does, how to run it, and the license.</p>
+              </li>
+              <li>
+                <span class="lead"><!-- glyph:path --><svg class="glyph g7x7" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><rect x="0" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="2" y="5" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="5" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="4" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="3" width="1" height="1" fill-opacity="0.66"/><rect x="3" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="4" y="1" width="1" height="1" fill-opacity="0.34"/></svg><!-- /glyph --></span>
+                <h3><a href="https://github.com/icaromol/svgify/tree/main/docs">Documentation</a></h3>
+                <p>Architecture decisions, quality notes and hosting.</p>
+              </li>
+              <li>
+                <span class="lead"><!-- glyph:lock --><svg class="glyph g7x7" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></svg><!-- /glyph --></span>
+                <h3><a href="https://github.com/icaromol/svgify/blob/main/SECURITY.md">Security</a></h3>
+                <p>How to report a vulnerability privately.</p>
+              </li>
+            </ul>
+          </section>
+
+          <div class="closing">
+            <!-- glyph:mark --><svg class="closing-mark" viewBox="0 0 7 7" aria-hidden="true" focusable="false" fill="currentColor" shape-rendering="crispEdges"><rect x="0" y="6" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="0" y="5" width="1" height="1" fill-opacity="0.34"/><rect x="1" y="4" width="1" height="1" fill-opacity="0.34"/><rect x="2" y="3" width="1" height="1" fill-opacity="0.34"/><rect x="3" y="2" width="1" height="1" fill-opacity="0.34"/><rect x="4" y="1" width="1" height="1" fill-opacity="0.34"/><rect x="5" y="0" width="1" height="1" fill-opacity="0.34"/><rect x="0" y="4" width="1" height="1" fill-opacity="0.2"/><rect x="1" y="3" width="1" height="1" fill-opacity="0.2"/><rect x="2" y="2" width="1" height="1" fill-opacity="0.2"/><rect x="3" y="1" width="1" height="1" fill-opacity="0.2"/><rect x="4" y="0" width="1" height="1" fill-opacity="0.2"/></svg><!-- /glyph -->
+            <p>To start, drop an image anywhere on this page or press <kbd>Ctrl+V</kbd> (<kbd>Cmd+V</kbd> on a Mac).</p>
+          </div>
         </div>
       </main>
 
-      <footer class="site-footer">
+      <footer class="site-footer wrap">
         <div id="site-footer-nav"></div>
         <p class="footer-note">Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no
         account.</p>

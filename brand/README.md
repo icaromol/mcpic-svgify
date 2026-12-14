@@ -8,6 +8,8 @@ Origin of the logos: drawn for this project by the design agent (SVG-20) as orig
 
 | Path | What it is |
 | --- | --- |
+| `glyphs.json`, `scripts/build-glyphs.mjs` | Pixel glyph library and the script that renders it into the HTML. See `TEMPLATES.md` |
+| `TEMPLATES.md` | The shared design system: tokens, glyphs, components, section skeletons, how to start a new product |
 | `logos/logo-horizontal-black.svg`, `logo-horizontal-white.svg` | Mark and wordmark on one line |
 | `logos/logo-stacked-black.svg`, `logo-stacked-white.svg` | Mark above the wordmark |
 | `logos/mark-black.svg`, `mark-white.svg` | The mark alone |

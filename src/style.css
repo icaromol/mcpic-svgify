@@ -7,8 +7,8 @@
    the error/notice status colors in ui/theme.css (see brand/README.md). */
 
 .page {
-  width: min(100% - 2 * var(--gutter), var(--page-max));
-  margin-inline: auto;
+  /* Full width, like Blur My Image: the content width comes from .wrap on the
+     blocks inside, so full-bleed pieces (the dark band) can reach the edges. */
   padding-bottom: var(--space-4);
 }
 
@@ -59,7 +59,10 @@ main ul {
   padding-left: 1.4em;
 }
 
-main li + li {
+/* Plain prose lists only. Lists with a class (.glance, .stepper, .ways) own their
+   spacing, as in Blur My Image; this rule used to push every cell after the first
+   down by one step. */
+main :is(ul, ol):not([class]) > li + li {
   margin-top: var(--space-2);
 }
 

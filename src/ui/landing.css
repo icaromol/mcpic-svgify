@@ -1,6 +1,5 @@
 /* Generic layout ported from Blur My Image's src/ui/landing.css, same class names,
    so the two sites read as siblings. Svgify-only pieces live in src/style.css. */
-
 .page {
   position: relative;
   overflow-x: clip;
@@ -12,7 +11,6 @@
 }
 
 /* ---------- Shared header ---------- */
-
 .site-top {
   display: flex;
   align-items: center;
@@ -130,7 +128,6 @@
 }
 
 /* ---------- Hero and running copy ---------- */
-
 .hero,
 .copy {
   font-size: var(--step-0);
@@ -199,7 +196,6 @@
 }
 
 /* ---------- Hero grid ---------- */
-
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -234,7 +230,6 @@
 }
 
 /* ---------- Prose ---------- */
-
 .prose {
   display: grid;
   gap: var(--space-3);
@@ -278,7 +273,6 @@
 }
 
 /* ---------- Pixel glyphs ---------- */
-
 .glyph {
   --block: 0.3125rem;
   display: block;
@@ -302,8 +296,7 @@
   height: calc(var(--block) * 5);
 }
 
-/* ---------- Bento ---------- */
-
+/* At a glance: bento, one dark cell for privacy. */
 .glance {
   display: grid;
   gap: var(--space-3);
@@ -320,6 +313,14 @@
   background: var(--surface);
 }
 
+.glance span {
+  display: block;
+}
+
+.glance span + span {
+  margin-top: var(--space-2);
+}
+
 .glance p {
   color: var(--text-muted);
 }
@@ -332,14 +333,50 @@
 
 .private p {
   color: var(--panel-muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.private h3 {
+  font-size: var(--step-2);
 }
 
 .private a {
   color: var(--panel-accent);
 }
 
-/* ---------- Step track ---------- */
+.glance .private .glyph {
+  --block: 0.75rem;
+  margin-bottom: var(--space-5);
+}
 
+.glance .formats {
+  position: relative;
+  overflow: hidden;
+}
+
+.glance .formats > * {
+  position: relative;
+}
+
+.glance .formats::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 45%;
+  background:
+    conic-gradient(
+      var(--ramp-1) 25%,
+      transparent 0 50%,
+      var(--ramp-1) 0 75%,
+      transparent 0
+    )
+    100% 0 / calc(var(--block) * 4) calc(var(--block) * 4);
+  -webkit-mask-image: linear-gradient(to left, #000, transparent);
+  mask-image: linear-gradient(to left, #000, transparent);
+}
+
+/* ---------- Step track ---------- */
 .stepper {
   display: grid;
   margin: 0 0 var(--space-6);
@@ -426,7 +463,6 @@
 }
 
 /* ---------- Index rows ---------- */
-
 .ways {
   margin: 0;
   padding: 0;
@@ -447,7 +483,6 @@
 }
 
 /* ---------- FAQ ---------- */
-
 .faq {
   display: grid;
   gap: var(--space-5);
@@ -495,8 +530,125 @@
   color: var(--text-muted);
 }
 
-/* ---------- Dark band ---------- */
+/* What stays on your device: text column + check panel. */
+.device {
+  display: grid;
+  gap: var(--space-6);
+}
 
+.device .main {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  max-width: var(--measure);
+}
+
+.device h3 {
+  margin-top: var(--space-4);
+}
+
+/* The callout: the mark's bar on the left, its blocks fading out before it. */
+.device blockquote {
+  position: relative;
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-4)
+    calc(var(--block) * 5 + var(--space-4));
+  background: var(--surface);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.device blockquote::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--block) * 4);
+  background:
+    linear-gradient(var(--ramp-1) 0 0) 0 50% / var(--block) var(--block)
+    no-repeat,
+    linear-gradient(var(--ramp-2) 0 0) var(--block) 50% / var(--block)
+    calc(var(--block) * 3) no-repeat,
+    linear-gradient(var(--ramp-3) 0 0) calc(var(--block) * 2) 50% / var(--block)
+    calc(var(--block) * 5) no-repeat,
+    linear-gradient(var(--ramp-4) 0 0) calc(var(--block) * 3) 0 / var(--block)
+    100% no-repeat;
+}
+
+.check {
+  align-self: start;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.check h3 {
+  margin: 0;
+}
+
+.check ol {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: check;
+}
+
+.check li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: var(--space-3);
+  counter-increment: check;
+}
+
+.check li::before {
+  content: counter(check);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-ui-mono);
+  font-weight: 700;
+}
+
+.check > p {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
+/* Closing line. */
+.closing {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.closing p {
+  max-width: 24ch;
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.closing kbd {
+  font-size: 0.7em;
+  vertical-align: 0.12em;
+}
+
+.closing-mark {
+  display: block;
+  width: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+  height: auto;
+  color: var(--text);
+}
+
+/* The one dark band: the page's honest limits. Full-bleed through .band::after. */
 .copy > section.band {
   position: relative;
   padding-block: var(--space-7);
@@ -533,22 +685,6 @@
   color: var(--panel-muted);
 }
 
-.band-grid {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.band .text {
-  display: grid;
-  gap: var(--space-4);
-  max-width: var(--measure);
-}
-
-.band h2 {
-  font-size: var(--step-3);
-  letter-spacing: -0.03em;
-}
-
 .band p:last-child {
   color: var(--panel-text);
   font-size: var(--step-1);
@@ -559,8 +695,15 @@
   color: var(--panel-accent);
 }
 
-/* ---------- Comparison ---------- */
+.band-art {
+  display: block;
+  width: 100%;
+  max-width: clamp(12rem, 4rem + 20vw, 30rem);
+  height: auto;
+  color: var(--panel-text);
+}
 
+/* ---------- Comparison ---------- */
 /* The Blur's effect figures, reused as two columns of labeled lines. */
 .effects {
   display: grid;
@@ -597,7 +740,6 @@
 }
 
 /* ---------- Footer ---------- */
-
 .site-footer {
   margin-top: var(--space-8);
   padding-block: var(--space-5) var(--space-7);
@@ -623,12 +765,7 @@
 }
 
 /* ---------- Tablet ---------- */
-
 @media (min-width: 48rem) {
-  .glance {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .stepper {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -654,10 +791,37 @@
   .compare {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .glance {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .glance .private {
+    grid-column: 1 / -1;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-6);
+  }
+
+  .glance .private .glyph {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .glance .fast {
+    grid-area: 2 / 1;
+  }
+
+  .glance .free {
+    grid-area: 2 / 2;
+  }
+
+  .glance .formats {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
 }
 
 /* ---------- Desktop ---------- */
-
 @media (min-width: 64rem) {
   .hero-grid {
     grid-template-columns: repeat(12, 1fr);
@@ -671,20 +835,6 @@
 
   #app {
     grid-column: 7 / -1;
-  }
-
-  .band-grid {
-    grid-template-columns: repeat(12, 1fr);
-    column-gap: var(--space-5);
-    align-items: center;
-  }
-
-  .band .text {
-    grid-column: 1 / span 7;
-  }
-
-  .glance {
-    grid-template-columns: repeat(12, 1fr);
   }
 
   .ways li {
@@ -706,6 +856,71 @@
 
   .faq-list {
     grid-column: 5 / -1;
+  }
+
+  .glance {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .glance .private {
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 2;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto auto;
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .glance .private .glyph {
+    grid-row: auto;
+    margin-bottom: var(--space-6);
+  }
+
+  .glance .fast {
+    grid-area: 1 / 6 / auto / span 3;
+  }
+
+  .glance .free {
+    grid-area: 1 / 9 / auto / span 4;
+  }
+
+  .glance .formats {
+    grid-area: 2 / 6 / auto / -1;
+  }
+
+  .band-grid {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--space-5);
+    align-items: center;
+  }
+
+  .band .text {
+    grid-column: 1 / span 7;
+  }
+
+  .band-art {
+    grid-column: 9 / -1;
+    justify-self: end;
+  }
+
+  .closing {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: var(--space-6);
+  }
+
+  .device {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--space-5);
+  }
+
+  .device .main {
+    grid-column: 1 / span 7;
+  }
+
+  .device .check {
+    grid-column: 8 / -1;
+    position: sticky;
+    top: var(--space-5);
   }
 }
 

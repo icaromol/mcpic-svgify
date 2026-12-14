@@ -9,7 +9,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "check": "biome check --error-on-warnings . && tsc --build",
+    "glyphs": "node brand/scripts/build-glyphs.mjs",
+    "glyphs:check": "node brand/scripts/build-glyphs.mjs --check",
+    "check": "node brand/scripts/build-glyphs.mjs --check && biome check --error-on-warnings . && tsc --build",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test --project=chromium",
