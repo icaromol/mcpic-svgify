@@ -20,9 +20,8 @@ v1.0.0 is released and live at https://open-svgify.vercel.app. The remaining wor
 ## Next
 
 1. **SVG-60, 61, 69** — WASM build paths, dependency-review and scorecard, CodeQL.
-2. **SVG-63** — MCP `include_svg` option.
-3. **SVG-70** — good first issues.
-4. **SVG-14** — `svgify.app` domain (blocked on Ícaro).
+2. **SVG-70** — good first issues.
+3. **SVG-14** — `svgify.app` domain (blocked on Ícaro).
 
 ## Blocked / waiting on the owner
 

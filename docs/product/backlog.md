@@ -10,7 +10,7 @@ IDs use the `SVG` prefix. IDs are permanent: never renumber or reuse one.
 
 What the README describes: convert PNG and JPG logos to editable SVG in the browser, no upload, no account, no watermark. **Shipped as v1.0.0 on 2026-12-05.** Every `Must` item below is `Done`; the open work is post-v1 hardening and go-public risk, not v1 scope.
 
-Progress: v1 `Must` 5 of 5 done. Post-v1: `SVG-6` done; open work is `SVG-60`, `SVG-61` and `SVG-63` to `SVG-70` (found by the SVG-6 pass and the first MCP host run) and `SVG-14` (`Could`, blocked).
+Progress: v1 `Must` 5 of 5 done. Post-v1: `SVG-6` done; open work is `SVG-60`, `SVG-61` and `SVG-64` to `SVG-70` (found by the SVG-6 pass and the first MCP host run) and `SVG-14` (`Could`, blocked).
 
 Statuses: `Idea`, `Ready`, `In progress`, `Review`, `Done`, `Blocked`, `Later`. Priority: `Must`, `Should`, `Could`. Size: `S`, `M`, `L` (split an `L` before it becomes `Ready`).
 
@@ -44,7 +44,7 @@ Not part of the v1 scope cut. Ordered by risk: private-data leakage first, then 
 | SVG-60 | Strip build paths (`/home/icaro/.cargo/...`) from the vendored `inkvec_wasm_bg.wasm` | security | Could | S | Idea | | `strings src/vendor/inkvec/inkvec_wasm_bg.wasm` shows crate paths with the local username; shipped to every visitor | dev lane |
 | SVG-61 | Add a dependency-review workflow for pull requests | security | Could | S | Idea | | no `dependency-review` or scorecard workflow in `.github/workflows/`; Dependabot and `pnpm audit` already run | dev lane |
 | SVG-62 | MCP server: try it in a real MCP host | product | Later | M | Done | | Claude Code 2.1.345 called `svgify_trace` on 2026-12-14: 99 nodes, same as the page; overwrite refusal and relative-path error came back verbatim. Spec open question 2 | Ícaro |
-| SVG-63 | MCP: let the caller leave the SVG out of the reply (`include_svg: false`), since a 2.3 KB SVG already goes into the model's context on every call | product | Could | S | Idea | SVG-62 | observed in the Claude Code run: the whole SVG was echoed | dev lane |
+| SVG-63 | MCP: let the caller leave the SVG out of the reply (`include_svg: false`), since a 2.3 KB SVG already goes into the model's context on every call | product | Could | S | Done | SVG-62 | `include_svg: false` leaves the SVG out of the reply; unit test covers both cases; `mcp/README.md` documents it | dev lane |
 | SVG-64 | MCP: try Claude Desktop and Cursor, and put a working config snippet per host in `mcp/README.md` | product | Should | S | Ready | SVG-62 | spec open question 2; only Claude Code tried | Ícaro |
 | SVG-65 | MCP: decide on publishing. An npm package needs a build to JS, a name, and the Apache-2.0 notice for the bundled engine | product | Later | M | Later | SVG-64 | spec open question 1; run from a checkout today | Ícaro |
 | SVG-66 | MCP: research discovery (directories, registries) with sources, and define "best for agents" as tasks, time to result and success rate | product | Later | M | Later | SVG-64 | spec open questions 4 and 5 | Ícaro |

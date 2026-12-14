@@ -37,7 +37,7 @@ Nothing on the landing page may mix the two promises. The landing's card says on
 ## Open questions
 
 1. **Publishing.** An npm package would need a build to JavaScript, a name, and a decision on the license notice for the bundled engine (Apache-2.0, see `src/vendor/inkvec/LICENSE`).
-2. **More hosts.** One real host works (Claude Code). Try Claude Desktop and Cursor and record what each showed and what broke. Observed in the first run: the reply carries the whole SVG (up to 20 KB) into the model's context; an option to leave it out would save tokens.
+2. **More hosts.** One real host works (Claude Code). Try Claude Desktop and Cursor and record what each showed and what broke. Observed in the first run: the reply carries the whole SVG (up to 20 KB) into the model's context; the `include_svg: false` option (SVG-63) leaves it out.
 3. **A second tool.** Only if an agent needs it: for example reporting the node count without writing a file.
 4. **Discovery.** How agents and directories find an MCP server. Research it with sources before claiming anything.
 5. **"Best for agents", measurably.** A set of tasks, the time to a result and the success rate. An adjective is not a criterion.

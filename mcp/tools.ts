@@ -46,6 +46,11 @@ export const TRACE_TOOL = {
         type: "boolean",
         description: "Replace the output file if it exists. Defaults to false.",
       },
+      include_svg: {
+        type: "boolean",
+        description:
+          "Also return the SVG text in the reply (only when it is 20 KB or smaller). Defaults to true. Pass false to keep the SVG out of the conversation and read the file instead.",
+      },
     },
     required: ["path"],
     additionalProperties: false,
@@ -188,7 +193,7 @@ export async function traceFile(args: unknown): Promise<ToolResult> {
   const content: ToolResult["content"] = [
     { type: "text", text: JSON.stringify(summary, null, 2) },
   ];
-  if (svgBytes <= INLINE_LIMIT_BYTES) {
+  if (input.include_svg !== false && svgBytes <= INLINE_LIMIT_BYTES) {
     content.push({ type: "text", text: svg });
   }
   return { content };

@@ -32,8 +32,9 @@ It speaks MCP over stdio: one JSON message per line on stdin and stdout. To add 
 | `path` | yes | Absolute path of the image: PNG, JPG, WEBP, GIF or BMP, up to 25 MB |
 | `output_path` | no | Absolute path ending in `.svg`. Defaults to the image's path with `.svg` |
 | `overwrite` | no | Replace the output if it exists. Defaults to `false` |
+| `include_svg` | no | Return the SVG text in the reply when it is 20 KB or smaller. Defaults to `true`; pass `false` to keep it out of the conversation and read the file instead |
 
-It writes the SVG to disk and returns the node count, the file sizes and the time. If the SVG is 20 KB or smaller it is also returned in the reply. Above 500 nodes the reply carries the same warning as the page.
+It writes the SVG to disk and returns the node count, the file sizes and the time. If the SVG is 20 KB or smaller it is also returned in the reply, unless `include_svg` is `false`. Above 500 nodes the reply carries the same warning as the page.
 
 ## Differences from the web page
 

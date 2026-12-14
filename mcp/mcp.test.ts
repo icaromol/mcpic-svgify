@@ -127,6 +127,25 @@ describe("svgify_trace", () => {
     ).toBeUndefined();
   });
 
+  it("returns the SVG in the reply by default and leaves it out on request", async () => {
+    const args = { path: fixture("sample.png") };
+    const withSvg = await traceFile({
+      ...args,
+      output_path: join(dir, "inline.svg"),
+    });
+    expect(withSvg.content).toHaveLength(2);
+    expect(withSvg.content[1]?.text).toContain("<svg");
+
+    const without = await traceFile({
+      ...args,
+      output_path: join(dir, "quiet.svg"),
+      include_svg: false,
+    });
+    expect(without.isError).toBeUndefined();
+    expect(without.content).toHaveLength(1);
+    expect(await readFile(join(dir, "quiet.svg"), "utf8")).toContain("<svg");
+  });
+
   it("explains each way it can fail", async () => {
     const text = async (args: unknown) =>
       (await traceFile(args)).content[0]?.text ?? "";
