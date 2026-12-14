@@ -74,3 +74,24 @@ test("the MCP card says it is in development and links the spec", async ({
     card.getByRole("link", { name: "Read the MCP spec" }),
   ).toHaveAttribute("href", /docs\/product\/specs\/mcp-for-agents\.md$/);
 });
+
+// The page ships Vercel Web Analytics (src/main.ts). A privacy claim that says there is
+// no analytics would be false, so the claims and the code are tied together here.
+test("no page claims there is no analytics or tracking", async ({ page }) => {
+  for (const path of [
+    "/",
+    "/png-to-svg/",
+    "/vectorize-logo/",
+    "/svg-converter/",
+    "/image-to-svg/",
+    "/vs/pngtosvg/",
+    "/converta-logo-pra-svg/",
+  ]) {
+    await page.goto(path);
+    await expect(page.locator("body"), path).not.toContainText(
+      /no analytics|no tracking|sem analytics|sem rastreamento/i,
+    );
+  }
+  await page.goto("/");
+  await expect(page.locator("body")).toContainText("Vercel Web Analytics");
+});

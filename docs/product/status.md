@@ -1,36 +1,28 @@
 # Status
 
-Updated: 2026-12-07
+Updated: 2026-12-14
 
 ## Milestone: v1
 
-**Shipped.** v1 `Must` 5 of 5 done · 0 in review · 0 in progress · 0 ready · 1 blocked (`SVG-14`). Post-v1 `Must` still open: `SVG-6`. Full list in [backlog.md](backlog.md).
+**Shipped.** v1 `Must` 5 of 5 done. Post-v1 `Must` items: none open (`SVG-6` done on 2026-12-14). Full list in [backlog.md](backlog.md).
 
 v1.0.0 is released and live at https://open-svgify.vercel.app. The remaining work is post-v1 hardening and go-public risk, not v1 scope.
 
 ## Now
 
-**Iteration goal (2026-12-05 → 2026-12-12):** close the go-public risk and the reproducibility gaps before driving traffic to the released site.
+**Iteration goal (2026-12-14):** close the findings of the SVG-6 go-public pass, then decide what to do with the MCP prototype.
 
 | ID | Item | Owner | Status |
 | --- | --- | --- | --- |
-| SVG-6 | Go-public verification pass (gitleaks, private-data search, claims audit) | Ícaro + git owner | Open |
-| SVG-9 | Fix coverage config and add unit tests for pure logic | quality lane | Open |
-| SVG-7 | E2E test for the conversion path | quality lane | Open |
-| SVG-10 | Fill doc placeholders (`quality.md`, `tooling.md`, `hosting.md`, `CONTRIBUTING.md`) | quality lane | Open |
+| SVG-58 | Protect `main` (ruleset) | Ícaro | Ready |
+| SVG-59 | Check GitHub and Vercel settings the API cannot show | Ícaro | Ready |
 
 ## Next
 
-In order. Build order, not a scope cut. Risk first: private-data leakage, then reproducibility, then the rest.
-
-1. **SVG-6** — go-public verification. The repo is already public; run gitleaks over full history and search for private data before the next push. Needs Ícaro for the account and private-data judgment.
-2. **SVG-13** — commit `.coderabbit.yaml` and sync local `main` with `origin/main`. Small, unblocks every later commit.
-3. **SVG-9** — fix the coverage config (`src/core/**` does not exist) and add unit tests for pure logic.
-4. **SVG-7** — add the conversion-path e2e test so the Definition of Done has coverage for the user-visible path.
-5. **SVG-10** — fill the template placeholders in `quality.md`, `tooling.md`, `hosting.md` and `CONTRIBUTING.md`.
-6. **SVG-8** — axe accessibility check on the home and SEO pages.
-7. **SVG-11** — sync README with the v1.0.0 release.
-8. **SVG-12** — set repository description, topics and social preview (Ícaro).
+1. **SVG-60** — strip build paths from the vendored WASM.
+2. **SVG-61** — dependency-review workflow.
+3. **SVG-62** — try the MCP server in a real host, then decide on publishing.
+4. **SVG-14** — `svgify.app` domain (blocked on Ícaro).
 
 ## Blocked / waiting on the owner
 
@@ -43,6 +35,13 @@ Only items that block something. Questions with a default in force are in [decis
 ## Log
 
 Newest first. Dates are absolute. Say what was read back or verified versus what was reported by someone else.
+
+### 2026-12-14
+
+- Re-ran SVG-6 with Paperclip agents (Paperclip SVG-55, SVG-56, SVG-57) on `c460fba`. Verified by Ícaro's session, not only reported: `gitleaks detect --log-opts=--all` found no leaks in 72 commits; `grep` showed three false public claims in `index.html` (lines 78, 101, 272) while `src/main.ts` calls `inject()` from `@vercel/analytics`; `strings` on the vendored WASM shows build paths with the local username.
+- Fixed the three claims (the page now says it counts page views with Vercel Web Analytics, without cookies) and the local path in `CLAUDE.md`. Added `SVG-58` to `SVG-62` for the rest.
+- The reviewer agent (opencode, `deepseek-v4-pro`) grew to about 6.5 GB and took down the Paperclip server; it is paused. The review was redone by the coordinator.
+- Merged PR #29 (use cases, result figures, local MCP prototype).
 
 ### 2026-12-05
 

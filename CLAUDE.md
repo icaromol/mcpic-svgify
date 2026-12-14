@@ -44,7 +44,7 @@ Regra padrão já é "sem comentário, a menos que o porquê não seja óbvio" �
 
 ## Estrutura padrão de projeto open source (TEMPLATE)
 
-Todo projeto novo que vai virar open source começa de `/home/icaro/dev/_Template`. Ele é a nossa estrutura padrão: `LICENSE`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.github/` (CI, PR title, release-please, security, Dependabot, issue forms, PR template), `docs/go-public-checklist.md` e `docs/lessons-learned.md`, além de `scripts/init-project.sh` e `scripts/setup-repo.sh`.
+Todo projeto novo que vai virar open source começa da pasta `_Template`, na raiz dos projetos. Ele é a nossa estrutura padrão: `LICENSE`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.github/` (CI, PR title, release-please, security, Dependabot, issue forms, PR template), `docs/go-public-checklist.md` e `docs/lessons-learned.md`, além de `scripts/init-project.sh` e `scripts/setup-repo.sh`.
 
 - Projeto novo: copiar a pasta e rodar `scripts/init-project.sh` (ver o `README.md` do template). Não rodar nada dentro de `_Template`.
 - Antes do primeiro push, ler `docs/go-public-checklist.md` e `docs/lessons-learned.md`. A ordem e as lições ali valem para qualquer repo nosso.

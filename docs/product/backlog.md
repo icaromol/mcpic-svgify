@@ -2,7 +2,7 @@
 
 Single source of truth for work items. Statuses, priority and size are defined in `.claude/skills/pm/SKILL.md`. Current iteration and log live in [status.md](status.md); decisions in [decisions.md](decisions.md).
 
-Last synced with the code: 2026-12-10. `Review` items name their branch or PR; everything else refers to `main`.
+Last synced with the code: 2026-12-14. `Review` items name their branch or PR; everything else refers to `main`.
 
 IDs use the `SVG` prefix. IDs are permanent: never renumber or reuse one.
 
@@ -10,7 +10,7 @@ IDs use the `SVG` prefix. IDs are permanent: never renumber or reuse one.
 
 What the README describes: convert PNG and JPG logos to editable SVG in the browser, no upload, no account, no watermark. **Shipped as v1.0.0 on 2026-12-05.** Every `Must` item below is `Done`; the open work is post-v1 hardening and go-public risk, not v1 scope.
 
-Progress: v1 `Must` 5 of 5 done. Post-v1: `SVG-6` (`Must`) open, `SVG-14` (`Could`) blocked, the rest `Should`/`Later`.
+Progress: v1 `Must` 5 of 5 done. Post-v1: `SVG-6` done; open work is `SVG-58` to `SVG-62` (found by the SVG-6 pass) and `SVG-14` (`Could`, blocked).
 
 Statuses: `Idea`, `Ready`, `In progress`, `Review`, `Done`, `Blocked`, `Later`. Priority: `Must`, `Should`, `Could`. Size: `S`, `M`, `L` (split an `L` before it becomes `Ready`).
 
@@ -30,15 +30,20 @@ Not part of the v1 scope cut. Ordered by risk: private-data leakage first, then 
 
 | ID | Item | Area | Priority | Size | Status | Depends on | Evidence | Owner |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SVG-6 | Go-public verification pass: gitleaks over full history, search tree and history for private e-mail/tokens/`.env`, audit README claims against code | security | Must | M | Open | | repo is already PUBLIC (`gh repo view`); `docs/go-public-checklist.md` boxes unchecked | Ícaro + git owner |
+| SVG-6 | Go-public verification pass: gitleaks over full history, search tree and history for private e-mail/tokens/`.env`, audit README claims against code | security | Must | M | Done |  | Re-run on 2026-12-14 with Paperclip agents on `c460fba`: gitleaks over 72 commits and all refs clean, no sensitive files, only noreply author e-mails; reports in Paperclip SVG-55, SVG-56, SVG-57. The one false claim (no tracking, no analytics, while `@vercel/analytics` is on) was fixed in the PR that closes this item; `docs/go-public-checklist.md` boxes are still not ticked | Ícaro + git owner |
 | SVG-13 | Commit `.coderabbit.yaml`; sync local `main` with `origin/main` | ops | Should | S | Done | | PR #5 squash `f6b8bcc` tracks `.coderabbit.yaml`; `git status` clean and `main...origin/main` in sync (2026-12-07) | git owner |
-| SVG-9 | Fix coverage config: `vite.config.ts` points coverage at `src/core/**`, which does not exist; add unit tests for pure logic or point it at real code | quality | Should | S | Open | | `vite.config.ts` `coverage.include: ["src/core/**"]`; no `src/**/*.test.ts` exists | quality lane |
+| SVG-9 | Fix coverage config: `vite.config.ts` points coverage at `src/core/**`, which does not exist; add unit tests for pure logic or point it at real code | quality | Should | S | Done |  | `vite.config.ts` coverage now includes `src/security-headers.ts`, `scripts/spdx-allowed.mjs`, `mcp/protocol.ts`, `mcp/tools.ts`; 58 tests pass; PR #8 | quality lane |
 | SVG-7 | Add an e2e test for the conversion path (upload PNG, preview appears, download enabled) | quality | Should | M | Done | SVG-1 | `e2e/convert.spec.ts` (download, previews, replace, errors, drop, paste, pt-BR, privacy); formats in `e2e/formats.spec.ts`. Large-result warning (>500 nodes) not covered, needs a fixture | quality lane |
-| SVG-10 | Fill template placeholders in `docs/quality.md`, `docs/tooling.md`, `docs/hosting.md` and `CONTRIBUTING.md` (Setup, non-goals) | docs | Should | M | Open | | files still contain "Fill in", empty tables and placeholder text | quality lane |
-| SVG-8 | Add an automated accessibility check (axe) on the home page and the SEO pages | quality | Should | S | Open | SVG-2 | `@axe-core/playwright` is a devDependency; no test imports it | quality lane |
+| SVG-10 | Fill template placeholders in `docs/quality.md`, `docs/tooling.md`, `docs/hosting.md` and `CONTRIBUTING.md` (Setup, non-goals) | docs | Should | M | Done |  | No "Fill in" placeholders left in `docs/quality.md`, `docs/tooling.md`, `docs/hosting.md`, `CONTRIBUTING.md`; PR #8 | quality lane |
+| SVG-8 | Add an automated accessibility check (axe) on the home page and the SEO pages | quality | Should | S | Done | SVG-2 | `e2e/a11y.spec.ts` runs axe on the home page and the SEO pages; PR #8 | quality lane |
 | SVG-11 | Sync README and status with the v1.0.0 release | docs | Should | S | Done | SVG-3 | `README.md` line 5 reads "v1.0.0, live at https://svgify-two.vercel.app"; changed in PR #5 squash `f6b8bcc` | pm |
 | SVG-12 | Set repository description, topics and social preview | ops/public | Should | S | Done | | `gh repo view --json description,repositoryTopics` returns empty description and null topics | Ícaro |
 | SVG-14 | Buy `svgify.app`, point DNS, update canonical/sitemap/robots from `open-svgify.vercel.app` | ops/public | Could | S | Blocked | SVG-5 | `docs/PROXIMOS-PASSOS.md` step 4; `public/sitemap.xml` uses `open-svgify.vercel.app` | Ícaro |
+| SVG-58 | Protect `main`: require a pull request and the CI checks, block force push and deletion (GitHub ruleset) | security | Should | S | Ready | SVG-6 | `gh api repos/icaromol/svgify/branches/main/protection` returns 404 "Branch not protected" (2026-12-14) | Ícaro (repo settings) |
+| SVG-59 | Check in GitHub and Vercel settings what the API cannot show: secret scanning and push protection, fork-PR workflow approval, CodeQL, Vercel sensitive env vars and deploy protection | security | Should | S | Ready | SVG-6 | Paperclip SVG-56, section "Não verifiquei"; none of these are readable with `gh` | Ícaro |
+| SVG-60 | Strip build paths (`/home/icaro/.cargo/...`) from the vendored `inkvec_wasm_bg.wasm` | security | Could | S | Idea | | `strings src/vendor/inkvec/inkvec_wasm_bg.wasm` shows crate paths with the local username; shipped to every visitor | dev lane |
+| SVG-61 | Add a dependency-review workflow for pull requests | security | Could | S | Idea | | no `dependency-review` or scorecard workflow in `.github/workflows/`; Dependabot and `pnpm audit` already run | dev lane |
+| SVG-62 | MCP server: try it in a real MCP host, then decide on publishing | product | Later | M | Later | | `docs/product/specs/mcp-for-agents.md` open questions 1 and 2; only a test client has driven it | Ícaro |
 
 ## Later (post-v1, unscheduled)
 
@@ -48,7 +53,7 @@ Moving any of these into a milestone needs the owner's yes.
 | --- | --- | --- | --- | --- | --- |
 | SVG-15 | Decide post-60-day scope: batch, API or accounts | product | Later | `docs/PROXIMOS-PASSOS.md` risk section ("if in 60 days nobody asks for batch or API, the answer is no") | Ícaro |
 
-Next free ID: `SVG-16`.
+Next free ID: `SVG-63`. Paperclip already numbers its own tasks up to SVG-57, so these IDs continue from there.
 
 ---
 
