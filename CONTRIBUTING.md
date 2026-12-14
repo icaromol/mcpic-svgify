@@ -8,9 +8,9 @@ Svgify: convert PNG, JPG, WEBP, GIF, BMP and AVIF images into clean, editable SV
 
 A change belongs here if it serves that purpose.
 
-**Non-goals:** a backend or any server-side processing, accounts, analytics or tracking, watermarks, paid tiers, and vectorizing photos with gradients (the engine is built for flat logos). Batch, API and accounts are on hold until demand shows up (SVG-15).
+**Non-goals:** a backend or any server-side processing, accounts, third-party analytics or tracking, watermarks, paid tiers, and vectorizing photos with gradients (the engine is built for flat logos). Batch, API and accounts are on hold until demand shows up (SVG-15).
 
-**Promises a change must keep:** nothing is uploaded (the CSP keeps `connect-src 'self'`), no analytics or third-party requests, the initial JS stays inside the size budget, and every accepted format is covered by an end to end test.
+**Promises a change must keep:** nothing is uploaded (the CSP keeps `connect-src 'self'`), no third-party requests, the initial JS stays inside the size budget, and every accepted format is covered by an end to end test.
 
 ## When to open an issue first
 

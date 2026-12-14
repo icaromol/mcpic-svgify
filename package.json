@@ -44,5 +44,8 @@
       "path": "dist/assets/*.js",
       "limit": "200 kB"
     }
-  ]
+  ],
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
 }

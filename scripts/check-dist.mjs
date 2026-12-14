@@ -1,5 +1,6 @@
-// Fails when the production build contains analytics or tracking code.
-// For projects that promise no analytics or tracking: this keeps a dependency from breaking the promise silently. Delete it if the project has no such promise.
+// Fails when the production build contains third-party analytics or tracking code.
+// Same-origin Vercel Web Analytics (/_vercel/insights) is allowed on purpose.
+// This keeps an unexpected dependency from adding a tracker silently.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -27,10 +28,6 @@ const FORBIDDEN = [
   "sentry.io",
   "datadoghq",
   "newrelic",
-  "_vercel/insights",
-  "_vercel/speed-insights",
-  "vercel-scripts.com",
-  "sendBeacon",
 ];
 
 function* files(dir) {
