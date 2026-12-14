@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.4.0](https://github.com/icaromol/svgify/compare/v1.3.0...v1.4.0) (2026-12-14)
+
+
+### Features
+
+* **landing:** port the Blur My Image pixel design, add glyph templates and privacy section ([#22](https://github.com/icaromol/svgify/issues/22)) ([b3ff952](https://github.com/icaromol/svgify/commit/b3ff9526a2f80096ea2545e49d292f3dc8523bc6))
+
+
+### Bug Fixes
+
+* **copy:** drop the no-tracking claim from the pt-BR page (follow-up to [#21](https://github.com/icaromol/svgify/issues/21)) ([#24](https://github.com/icaromol/svgify/issues/24)) ([9c0bef1](https://github.com/icaromol/svgify/commit/9c0bef1e12202980d9364408be2c4d11b571f24f))
+* **e2e:** serve landing pages in the preview the way vercel.json does ([#26](https://github.com/icaromol/svgify/issues/26)) ([baf91e9](https://github.com/icaromol/svgify/commit/baf91e9fc8f122c9cea6187e4b0eda45069db211))
+
 ## [1.3.0](https://github.com/icaromol/svgify/compare/v1.2.0...v1.3.0) (2026-12-14)
 
 
