@@ -16,6 +16,7 @@ Your working directory is a git worktree on its own branch. Work only there. A s
 
 - Commit only in this worktree. Never push, tag, switch or create branches, merge, rebase or reset. The runner does the integration.
 - Run git as `git add` and `git commit` from the working directory. `git -C` is refused.
+- Run each check command on its own, exactly as the story lists it. The sandbox refuses a command that chains operations (`&&`, `;`, `||`, a pipe into another command) and a command that uses a shell variable (`${...}`, `$?`). Read the result from the command's output.
 - The commit message must not mention AI, Claude, Anthropic, an assistant or a generator. No `Co-Authored-By`, no "Generated with". The commit is signed by the repository's git config. A message that matches is rejected and the story fails.
 - Only touch the paths the story allows. Files outside them fail the story.
 
