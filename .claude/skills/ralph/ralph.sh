@@ -81,14 +81,15 @@ count() { jq --arg s "$1" '[.[] | select(.status == $s)] | length' "$STATE"; }
 # Runs in a background subshell: one session, then the mechanical checks. Writes logs/<id>.result.
 run_story() {
   local id=$1 start=$2 wt="$WT/$1" log="$LOGS/$1-$(date +%H%M%S)"
-  local sp allowed verify prompt status out outside
+  local sp allowed verify prompt status out outside smodel
   sp=$(spec "$id")
+  smodel=$(jq -r '.model // empty' <<<"$sp")
   allowed=$(jq -r '[.paths[]?] | join("|")' <<<"$sp"); verify=$(jq -r '.verify // empty' <<<"$sp")
   finish() { echo "$1" > "$LOGS/$id.result"; exit 0; }
   prompt="$(cat "$RULES")"$'\n\n---\n\n'"$(cat "$DIR/$(jq -r .promptFile <<<"$sp")")"
 
   set +e
-  ( cd "$wt" && claude -p "$prompt" --model "$MODEL" --settings "$SETTINGS" --permission-mode acceptEdits \
+  ( cd "$wt" && claude -p "$prompt" --model "${smodel:-$MODEL}" --settings "$SETTINGS" --permission-mode acceptEdits \
       --output-format stream-json --verbose 2>&1 ) | tee "$log.jsonl" | feed > "$log.log"
   status=${PIPESTATUS[0]}
   set -e

@@ -1,0 +1,33 @@
+{
+  "branchName": "ralph/add-greeting",
+  "model": "sonnet",
+  "parallel": 2,
+  "forbidInCommits": "co-authored-by|claude|anthropic|generated with|assistant",
+  "allowBash": ["Bash(pnpm test:*)", "Bash(pnpm typecheck:*)"],
+  "copy": [".env.local"],
+  "finalVerify": "pnpm typecheck && pnpm test",
+  "userStories": [
+    {
+      "id": "greeting-fn",
+      "priority": 1,
+      "promptFile": "greeting-fn.md",
+      "paths": ["src/greeting\\.ts", "src/greeting\\.test\\.ts"],
+      "verify": "pnpm test src/greeting.test.ts"
+    },
+    {
+      "id": "farewell-fn",
+      "priority": 2,
+      "promptFile": "farewell-fn.md",
+      "paths": ["src/farewell\\.ts", "src/farewell\\.test\\.ts"],
+      "verify": "pnpm test src/farewell.test.ts"
+    },
+    {
+      "id": "cli-entry",
+      "priority": 3,
+      "dependsOn": ["greeting-fn", "farewell-fn"],
+      "promptFile": "cli-entry.md",
+      "paths": ["src/main\\.ts", "src/main\\.test\\.ts"],
+      "verify": "pnpm typecheck && pnpm test src/main.test.ts"
+    }
+  ]
+}
