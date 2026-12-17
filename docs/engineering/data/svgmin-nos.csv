@@ -1,0 +1,111 @@
+logo,modo,passo,nos,cubicas,bytes,segmentos,residual
+Pepsi-Emblema.jpg,quality,sem svgmin,14,2,1079,,1.022
+Pepsi-Emblema.jpg,quality,lossless,14,2,538,14>14,1.022
+Pepsi-Emblema.jpg,quality,tol=0.25,12,0,464,14>12,1.020
+Pepsi-Emblema.jpg,quality,tol=0.5,11,0,450,14>11,1.024
+Pepsi-Emblema.jpg,quality,tol=1,8,1,396,14>8,1.151
+Pepsi-Emblema.jpg,fast,sem svgmin,61,44,2685,,0.768
+Pepsi-Emblema.jpg,fast,lossless,61,44,1725,61>60,0.768
+Pepsi-Emblema.jpg,fast,tol=0.25,27,3,627,61>27,0.757
+Pepsi-Emblema.jpg,fast,tol=0.5,25,3,574,61>25,0.797
+Pepsi-Emblema.jpg,fast,tol=1,25,0,525,61>25,0.772
+Arcos-dourados-do-macdonalds.jpeg,quality,sem svgmin,27,8,1466,,1.749
+Arcos-dourados-do-macdonalds.jpeg,quality,lossless,27,8,837,27>26,1.749
+Arcos-dourados-do-macdonalds.jpeg,quality,tol=0.25,25,8,697,27>23,1.766
+Arcos-dourados-do-macdonalds.jpeg,quality,tol=0.5,23,3,620,27>21,1.828
+Arcos-dourados-do-macdonalds.jpeg,quality,tol=1,18,2,532,27>16,1.957
+Arcos-dourados-do-macdonalds.jpeg,fast,sem svgmin,431,368,16464,,1.661
+Arcos-dourados-do-macdonalds.jpeg,fast,lossless,431,368,10136,431>430,1.661
+Arcos-dourados-do-macdonalds.jpeg,fast,tol=0.25,208,99,3305,431>207,1.698
+Arcos-dourados-do-macdonalds.jpeg,fast,tol=0.5,147,29,1747,431>144,1.810
+Arcos-dourados-do-macdonalds.jpeg,fast,tol=1,133,9,1311,431>131,2.106
+chanel-logotipo.png,quality,sem svgmin,36,14,1645,,0.166
+chanel-logotipo.png,quality,lossless,36,14,1012,36>34,0.166
+chanel-logotipo.png,quality,tol=0.25,24,1,669,36>23,0.166
+chanel-logotipo.png,quality,tol=0.5,19,1,585,36>19,0.166
+chanel-logotipo.png,quality,tol=1,19,0,553,36>18,0.169
+chanel-logotipo.png,fast,sem svgmin,43,29,2026,,0.166
+chanel-logotipo.png,fast,lossless,43,29,1306,43>42,0.166
+chanel-logotipo.png,fast,tol=0.25,29,7,724,43>29,0.167
+chanel-logotipo.png,fast,tol=0.5,19,5,629,43>20,0.169
+chanel-logotipo.png,fast,tol=1,17,1,557,43>17,0.170
+adidas-2.jpg,quality,sem svgmin,205,52,5742,,0.700
+adidas-2.jpg,quality,lossless,205,52,3632,202>191,0.700
+adidas-2.jpg,quality,tol=0.25,189,34,3278,202>175,0.700
+adidas-2.jpg,quality,tol=0.5,159,36,2694,202>146,0.698
+adidas-2.jpg,quality,tol=1,144,24,2232,202>135,0.697
+adidas-2.jpg,fast,sem svgmin,201,105,6753,,0.699
+adidas-2.jpg,fast,lossless,201,105,4475,201>191,0.699
+adidas-2.jpg,fast,tol=0.25,181,45,3173,201>167,0.700
+adidas-2.jpg,fast,tol=0.5,167,33,2683,201>154,0.698
+adidas-2.jpg,fast,tol=1,152,32,2340,201>141,0.712
+images.jpg,quality,sem svgmin,149,53,5225,,1.608
+images.jpg,quality,lossless,149,53,3516,149>142,1.608
+images.jpg,quality,tol=0.25,130,53,3815,149>124,1.609
+images.jpg,quality,tol=0.5,100,34,2013,149>93,1.620
+images.jpg,quality,tol=1,83,27,1680,149>77,1.831
+images.jpg,fast,sem svgmin,177,134,6934,,1.665
+images.jpg,fast,lossless,177,134,4779,177>176,1.665
+images.jpg,fast,tol=0.25,107,44,2229,177>102,1.664
+images.jpg,fast,tol=0.5,89,38,1745,177>83,1.699
+images.jpg,fast,tol=1,70,29,1398,177>66,2.123
+bb19b75c7489d8dadb8b1b709bb8ee65.png,quality,sem svgmin,127,34,8292,,2.294
+bb19b75c7489d8dadb8b1b709bb8ee65.png,quality,lossless,127,34,6882,124>117,2.294
+bb19b75c7489d8dadb8b1b709bb8ee65.png,quality,tol=0.25,128,33,6656,124>113,2.295
+bb19b75c7489d8dadb8b1b709bb8ee65.png,quality,tol=0.5,117,25,6240,124>106,2.296
+bb19b75c7489d8dadb8b1b709bb8ee65.png,quality,tol=1,112,20,6098,124>102,2.295
+bb19b75c7489d8dadb8b1b709bb8ee65.png,fast,sem svgmin,1392,550,39605,,1.073
+bb19b75c7489d8dadb8b1b709bb8ee65.png,fast,lossless,1392,550,20085,1392>1218,1.073
+bb19b75c7489d8dadb8b1b709bb8ee65.png,fast,tol=0.25,1235,195,13412,1392>1027,1.072
+bb19b75c7489d8dadb8b1b709bb8ee65.png,fast,tol=0.5,1116,172,10754,1392>914,1.081
+bb19b75c7489d8dadb8b1b709bb8ee65.png,fast,tol=1,1018,128,8832,1392>792,1.205
+image20_d44dab16-bef6-4cbe-96bf-bbb656638ba3.jpg,quality,sem svgmin,485,119,11862,,0.697
+image20_d44dab16-bef6-4cbe-96bf-bbb656638ba3.jpg,quality,lossless,485,119,8393,484>455,0.697
+image20_d44dab16-bef6-4cbe-96bf-bbb656638ba3.jpg,quality,tol=0.25,346,58,4904,484>319,0.723
+image20_d44dab16-bef6-4cbe-96bf-bbb656638ba3.jpg,quality,tol=0.5,282,45,3950,484>252,0.781
+image20_d44dab16-bef6-4cbe-96bf-bbb656638ba3.jpg,quality,tol=1,257,31,3311,484>233,1.832
+image20_d44dab16-bef6-4cbe-96bf-bbb656638ba3.jpg,fast,sem svgmin,513,361,18135,,0.610
+image20_d44dab16-bef6-4cbe-96bf-bbb656638ba3.jpg,fast,lossless,513,361,12667,513>499,0.610
+image20_d44dab16-bef6-4cbe-96bf-bbb656638ba3.jpg,fast,tol=0.25,305,66,4710,513>295,0.675
+image20_d44dab16-bef6-4cbe-96bf-bbb656638ba3.jpg,fast,tol=0.5,262,37,3639,513>245,0.754
+image20_d44dab16-bef6-4cbe-96bf-bbb656638ba3.jpg,fast,tol=1,242,29,3011,513>224,1.692
+angry-yellow-duck-mascot-logo-on-shield-emblem-free-png.png,quality,sem svgmin,336,134,10602,,0.467
+angry-yellow-duck-mascot-logo-on-shield-emblem-free-png.png,quality,lossless,336,134,7663,331>318,0.467
+angry-yellow-duck-mascot-logo-on-shield-emblem-free-png.png,quality,tol=0.25,308,111,6398,331>283,0.473
+angry-yellow-duck-mascot-logo-on-shield-emblem-free-png.png,quality,tol=0.5,259,90,5155,331>237,0.468
+angry-yellow-duck-mascot-logo-on-shield-emblem-free-png.png,quality,tol=1,234,71,4261,331>211,0.488
+angry-yellow-duck-mascot-logo-on-shield-emblem-free-png.png,fast,sem svgmin,723,453,24622,,0.433
+angry-yellow-duck-mascot-logo-on-shield-emblem-free-png.png,fast,lossless,723,453,15153,723>681,0.433
+angry-yellow-duck-mascot-logo-on-shield-emblem-free-png.png,fast,tol=0.25,571,172,9164,723>517,0.441
+angry-yellow-duck-mascot-logo-on-shield-emblem-free-png.png,fast,tol=0.5,468,144,7030,723>412,0.434
+angry-yellow-duck-mascot-logo-on-shield-emblem-free-png.png,fast,tol=1,420,79,5395,723>357,0.494
+imagesstarbucks.jpg,quality,sem svgmin,1729,213,37177,,2.271
+imagesstarbucks.jpg,quality,lossless,1729,213,19772,1680>1511,2.271
+imagesstarbucks.jpg,quality,tol=0.25,1323,188,16442,1680>1108,2.266
+imagesstarbucks.jpg,quality,tol=0.5,1177,103,13481,1680>965,2.275
+imagesstarbucks.jpg,quality,tol=1,1065,94,12068,1680>845,2.364
+imagesstarbucks.jpg,fast,sem svgmin,472,348,18227,,2.185
+imagesstarbucks.jpg,fast,lossless,472,348,12557,472>455,2.185
+imagesstarbucks.jpg,fast,tol=0.25,333,119,6372,472>313,2.186
+imagesstarbucks.jpg,fast,tol=0.5,277,100,5210,472>258,2.193
+imagesstarbucks.jpg,fast,tol=1,249,70,4486,472>230,2.248
+morgan.jpg,quality,sem svgmin,1950,123,37722,,1.442
+morgan.jpg,quality,lossless,1950,123,17505,1849>1646,1.442
+morgan.jpg,quality,tol=0.25,1555,116,15183,1849>1254,1.437
+morgan.jpg,quality,tol=0.5,1441,62,12926,1849>1137,1.422
+morgan.jpg,quality,tol=1,1372,52,11681,1849>1071,1.613
+morgan.jpg,fast,sem svgmin,514,297,17519,,1.384
+morgan.jpg,fast,lossless,514,297,10410,514>465,1.384
+morgan.jpg,fast,tol=0.25,414,93,5580,514>344,1.387
+morgan.jpg,fast,tol=0.5,365,71,4336,514>301,1.405
+morgan.jpg,fast,tol=1,355,40,3449,514>280,1.860
+logotipo-legal-do-mascote-do-velho_1051-3351.jpg,quality,sem svgmin,4703,259,86019,,2.175
+logotipo-legal-do-mascote-do-velho_1051-3351.jpg,quality,lossless,4703,259,38739,4588>4216,2.175
+logotipo-legal-do-mascote-do-velho_1051-3351.jpg,quality,tol=0.25,2912,241,28560,4588>2448,2.165
+logotipo-legal-do-mascote-do-velho_1051-3351.jpg,quality,tol=0.5,2537,167,24010,4588>2072,2.174
+logotipo-legal-do-mascote-do-velho_1051-3351.jpg,quality,tol=1,2355,98,20851,4588>1891,2.459
+logotipo-legal-do-mascote-do-velho_1051-3351.jpg,fast,sem svgmin,1517,952,51043,,2.290
+logotipo-legal-do-mascote-do-velho_1051-3351.jpg,fast,lossless,1517,952,33325,1517>1427,2.290
+logotipo-legal-do-mascote-do-velho_1051-3351.jpg,fast,tol=0.25,1033,292,14822,1517>932,2.274
+logotipo-legal-do-mascote-do-velho_1051-3351.jpg,fast,tol=0.5,902,174,11261,1517>795,2.318
+logotipo-legal-do-mascote-do-velho_1051-3351.jpg,fast,tol=1,860,96,8991,1517>736,2.634
