@@ -75,11 +75,11 @@ One line, consistent with what the product can prove today:
 
 > **Svgify turns a flat PNG/JPG logo into a clean, editable SVG with far fewer nodes — entirely in your browser, free, no account, nothing uploaded.**
 
-Why each clause is defensible: "fewer nodes" is measured against VTracer-based free tools (`NOS-EDITAVEIS.md`, Pepsi 17 vs 903); "in your browser / nothing uploaded" is architectural (WASM, `WASM-OK.md`); "free, no account" matches the category floor and beats the paywalled download of `vectorizer.ai`/`Vector Magic`. **Do not** say "opens clean in Illustrator" (untested) or "most faithful" (we are not — `LOGOS-REAIS.md`).
+Why each clause is defensible: "fewer nodes" is measured against VTracer-based free tools (`NOS-EDITAVEIS.md`, Pepsi 16 vs 1,018); "in your browser / nothing uploaded" is architectural (WASM, `WASM-OK.md`); "free, no account" matches the category floor and beats the paywalled download of `vectorizer.ai`/`Vector Magic`. **Do not** say "opens clean in Illustrator" (untested) or "most faithful" (we are not — `LOGOS-REAIS.md`).
 
 ## Messaging pillars
 
-1. **Fewer nodes, so you can actually edit it.** Proof: 31-logo corpus, Pepsi 17 vs 903 nodes, McDonald's 27 vs 1,063 (`NOS-EDITAVEIS.md`). Scope it honestly: flat logos, not photos.
+1. **Fewer nodes, so you can actually edit it.** Proof: 31-logo corpus, Pepsi 16 vs 1,018 nodes, McDonald's 27 vs 1,063 (`NOS-EDITAVEIS.md`). Scope it honestly: flat logos, not photos.
 2. **Nothing leaves your browser.** Verifiable in DevTools; no upload, no 24-hour server copy. Contrast `convertio`/`freeconvert` server retention and `vectorizer.ai` 24h retention.
 3. **Free, no account, no watermark, no download paywall.** Direct contrast with `vectorizer.ai` and `Vector Magic`, which charge to download.
 4. **Honest about limits.** When a logo is complex (gradients, photos, fine text) the result is heavy; say so instead of shipping a broken file. `NOS-EDITAVEIS.md` recommends warning the user on complex results.
@@ -92,7 +92,7 @@ Change a persona only when new evidence supports it, and record what changed and
 
 - `research/SVGIFY-CONCORRENTES.md` (marketing repo) — consolidated competitor map, 2026-12-07.
 - `research/PNGTOSVG-DESCOBERTA.md` — pngtosvg.com traction and demand figure, 2026-12-04.
-- `research/NOS-EDITAVEIS.md` — node counts (Pepsi 17 vs 903), 2026-12-04.
+- `research/NOS-EDITAVEIS.md` — node counts (Pepsi 16 vs 1,018, recount; original research 2026-12-04).
 - `research/LOGOS-REAIS-vetorizacao.md` — colour fidelity results, 2026-12-04.
 - `research/WASM-OK.md` — browser-side processing proof, 2026-12-04.
 - https://vectorizer.ai/ — value proposition, limits, retention, use cases.
