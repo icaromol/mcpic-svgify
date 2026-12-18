@@ -21,7 +21,7 @@ image ──► Web Worker ──► Inkvec (WebAssembly) ──► SVG ──�
 
 - The trace runs on your device in a Web Worker. There is no upload step and no server-side storage.
 - The page counts page views with Vercel Web Analytics. It never receives your image, only which page was opened.
-- The initial JavaScript budget is 50 kB and the total JavaScript budget is 200 kB, enforced in CI by `size-limit`. The Inkvec engine itself is a separate 5.1 MB WebAssembly file, loaded when you convert.
+- The initial JavaScript budget is 50 kB and the total JavaScript budget is 200 kB, enforced in CI by `size-limit`. The Inkvec engine itself is a separate 5.3 MB WebAssembly file, loaded when you convert.
 
 ## Use it from an AI agent (MCP, prototype)
 
