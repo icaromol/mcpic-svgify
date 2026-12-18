@@ -1,13 +1,57 @@
 # Svgify
 
-Convert PNG, JPG, WEBP, GIF, BMP and AVIF images into clean, editable SVG entirely in your browser. No upload, no account, no watermark.
+Turn a PNG, JPG, WEBP, GIF, BMP or AVIF image into a clean, editable SVG, entirely in your browser. No upload, no account, no watermark.
 
-**Status:** v1.0.0, live at https://open-svgify.vercel.app.
+**Live:** https://open-svgify.vercel.app (English, and [pt-BR](https://open-svgify.vercel.app/converta-logo-pra-svg))
+**Status:** v1.4.0. Free and open source ([MIT](LICENSE)).
 
-## Contributing
+## What it is for
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go through [SECURITY.md](SECURITY.md). By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
+Svgify is built for **flat logos, icons and simple illustrations**. It traces them with [Inkvec](src/vendor/inkvec/) and aims for few nodes, so the SVG you download is one you can actually open and edit.
+
+On the same Pepsi logo, a VTracer-based converter produces 1,018 nodes and Svgify produces 16. Across a 31-logo test corpus, 14 Inkvec files opened with fewer than 150 nodes and none of the VTracer ones did. Counts are of path nodes in the downloaded SVGs. `node scripts/measure-nodes.mjs` re-counts them offline and checks the Pepsi and McDonald's logos against the published numbers within a tolerance of 4 nodes (see [`docs/engineering/reducao-de-pontos.md`](docs/engineering/reducao-de-pontos.md)).
+
+**What it is not.** Photos and images with gradients or fine text produce large, heavy files, and the page warns you above 500 nodes. Colour fidelity is not Svgify's strength: VTracer is more faithful on colour. Svgify trades some of that for an editable file.
+
+## How it works
+
+```
+image ──► Web Worker ──► Inkvec (WebAssembly) ──► SVG ──► preview, node count, download
+```
+
+- The trace runs on your device in a Web Worker. There is no upload step and no server-side storage.
+- The page counts page views with Vercel Web Analytics. It never receives your image, only which page was opened.
+- The initial JavaScript budget is 50 kB and the total JavaScript budget is 200 kB, enforced in CI by `size-limit`. The Inkvec engine itself is a separate 5.1 MB WebAssembly file, loaded when you convert.
+
+## Use it from an AI agent (MCP, prototype)
+
+A local [MCP](https://modelcontextprotocol.io) server turns an image file into an SVG with the same engine, with one tool, `svgify_trace`. It runs on your machine over stdio, reads the file from disk and sends it nowhere.
+
+**Prototype: not published to npm yet.** You run it from a checkout (Node 24 or newer). It has been tried in Claude Code; Claude Desktop and Cursor are not tested yet. Setup, arguments and limits are in [`mcp/README.md`](mcp/README.md), the design in [`docs/product/specs/mcp-for-agents.md`](docs/product/specs/mcp-for-agents.md).
+
+## Run it locally
+
+Needs Node 24 or newer and pnpm 12.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `pnpm check` | Biome (warnings are errors) and the TypeScript build |
+| `pnpm test` | Unit tests (Vitest) |
+| `pnpm test:e2e` | Playwright on Chromium; builds and serves the site first |
+| `pnpm build` | Production build into `dist/` |
+| `pnpm size` | Bundle budgets, run after a build |
+
+## Project
+
+- **Roadmap and decisions:** [`docs/product/backlog.md`](docs/product/backlog.md) and [`docs/product/decisions.md`](docs/product/decisions.md).
+- **Browser-only by design.** There is no backend ([D-002](docs/product/decisions.md)). Anything that would need one is a separate decision.
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go through [SECURITY.md](SECURITY.md). By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The bundled Inkvec engine is Apache-2.0; see [`src/vendor/inkvec/LICENSE`](src/vendor/inkvec/LICENSE) and [`NOTICE`](src/vendor/inkvec/NOTICE).
