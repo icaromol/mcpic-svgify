@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
-// The seven pages of the site, light and dark, at the three widths the design
+// The nine pages of the site, light and dark, at the three widths the design
 // brief calls out. These tests guard the design contract: colours come from the
 // brand kit, the page never scrolls sideways, the theme selector works and
 // persists, and keyboard focus stays visible on the first screen.
@@ -15,6 +15,8 @@ const pages = [
   "/image-to-svg/",
   "/vs/pngtosvg/",
   "/converta-logo-pra-svg/",
+  "/converter-png-para-svg/",
+  "/transformar-imagem-em-svg/",
 ];
 
 const viewports = [

@@ -10,6 +10,8 @@ const pages = [
   "/image-to-svg/",
   "/vs/pngtosvg/",
   "/converta-logo-pra-svg/",
+  "/converter-png-para-svg/",
+  "/transformar-imagem-em-svg/",
 ];
 
 for (const path of pages) {

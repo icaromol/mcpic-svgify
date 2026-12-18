@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Converta PNG em SVG editável, no navegador. Solte o logo ou ícone e baixe um vetor com poucos nós. Sem upload, sem conta, sem marca d'água."
+    />
+    <link rel="canonical" href="https://open-svgify.vercel.app/converter-png-para-svg" />
+    <link rel="alternate" hreflang="pt-BR" href="https://open-svgify.vercel.app/converter-png-para-svg" />
+    <link rel="alternate" hreflang="en" href="https://open-svgify.vercel.app/png-to-svg" />
+    <link rel="alternate" hreflang="x-default" href="https://open-svgify.vercel.app/png-to-svg" />
+    <title>Converter PNG para SVG grátis, no navegador | Svgify</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <div id="site-top" class="wrap"></div>
+
+      <main>
+        <div class="hero-grid wrap">
+          <header class="hero">
+            <h1>Converter PNG para SVG</h1>
+            <p class="lede">
+              Tem um logo ou um ícone só em PNG e precisa dele em vetor? Solta o
+              arquivo aqui e baixa um SVG feito de formas que dá pra editar. O
+              PNG é vetorizado no seu navegador e não é enviado pra lugar
+              nenhum.
+            </p>
+            <p class="note">
+              PNG, JPG, WEBP, GIF, BMP ou AVIF vira SVG. De graça, nesta aba.
+            </p>
+          </header>
+
+          <div id="app">
+            <div id="converter"></div>
+          </div>
+        </div>
+
+        <div class="copy wrap">
+          <section class="ruled" aria-labelledby="como-converter">
+            <div class="section-head">
+              <h2 id="como-converter">Como converter PNG para SVG em três passos</h2>
+            </div>
+            <div class="prose">
+              <ol class="use-steps">
+                <li>
+                  Solta o PNG na caixa aí em cima. Se preferir, clica pra
+                  escolher o arquivo ou cola a imagem com <kbd>Ctrl+V</kbd>.
+                </li>
+                <li>
+                  Espera a prévia. O original e o SVG aparecem lado a lado, com
+                  a contagem de nós e o tamanho do arquivo.
+                </li>
+                <li>Baixe o SVG. Ele sai com o mesmo nome do seu PNG.</li>
+              </ol>
+              <p>
+                Não tem cadastro nem fila. Como esse conversor de PNG para SVG
+                roda no seu computador, quem define a velocidade é a sua
+                máquina, não um servidor do outro lado.
+              </p>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="por-que-editavel">
+            <div class="section-head">
+              <h2 id="por-que-editavel">Por que o SVG sai editável</h2>
+            </div>
+            <div class="prose">
+              <p>
+                Um PNG é uma grade de pixels. Um SVG guarda formas e caminhos.
+                Pra converter PNG em SVG, o programa precisa achar as bordas da
+                imagem e desenhar caminhos em cima delas.
+              </p>
+              <p>
+                A maioria dos vetorizadores automáticos segue cada degrauzinho
+                de pixel. De longe o resultado parece certo. Só que um logo
+                simples vira milhares de pontos, e mexer nisso à mão é um
+                sofrimento. O Svgify usa o Inkvec, que encaixa formas
+                geométricas na imagem. Um logo limpo costuma virar algumas
+                dezenas de formas em vez de milhares de pontos.
+              </p>
+              <p>
+                No nosso teste, o emblema da Pepsi saiu com 16 nós no Svgify
+                contra 1.018 no VTracer. Foi o melhor caso, não a média. Quando
+                o resultado passa de 500 nós, a página avisa antes do download.
+                Quase sempre é sinal de ruído, degradê ou detalhe fino demais
+                na imagem de origem.
+              </p>
+            </div>
+          </section>
+
+          <section class="band" aria-labelledby="quando-funciona">
+            <div class="band-grid">
+              <div class="text">
+                <h2 id="quando-funciona">
+                  Quando transformar PNG em SVG dá certo, e quando não dá
+                </h2>
+                <p>
+                  Funciona bem com logo, ícone, letreiro e ilustração chapada.
+                  O que essas imagens têm em comum são poucas cores sólidas e
+                  borda bem definida. Foto não é pra isso. Sombra suave, degradê
+                  e textura também não. Essas imagens precisam de muitas cores,
+                  e o SVG sai pesado e difícil de editar.
+                </p>
+                <p>
+                  Use o maior PNG que você tiver. Aquele logo pequeno, baixado
+                  de um site e comprimido, já perdeu o detalhe da borda antes
+                  de chegar no vetorizador. O SVG herda essa perda, e nenhuma
+                  ferramenta inventa o que não está lá.
+                </p>
+                <p>
+                  Depois de baixar, abra o arquivo no seu editor e dê zoom nas
+                  curvas e nos cantos. O resultado é uma aproximação, então
+                  detalhe pequeno pode mudar.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="png-ou-svg">
+            <div class="section-head">
+              <h2 id="png-ou-svg">PNG ou SVG: qual guardar</h2>
+            </div>
+            <div class="prose">
+              <p>
+                Guarde o SVG quando a imagem é um logo ou um ícone que vai parar
+                num cartão, numa fachada ou numa tela de alta resolução. O vetor
+                aumenta sem borrar, e dá pra trocar a cor sem redesenhar nada.
+              </p>
+              <p>
+                Guarde o PNG quando é foto ou print de tela. Ali a cor muda de
+                pixel pra pixel, e um vetor ficaria maior e menos fiel que o
+                original. E se você ainda tem o arquivo vetorial original do
+                logo, fique com ele. Vetorizar serve pra quando esse arquivo se
+                perdeu e só sobrou a imagem.
+              </p>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="outras-conversoes">
+            <div class="section-head">
+              <h2 id="outras-conversoes">Outras conversões</h2>
+            </div>
+            <div class="prose">
+              <p>
+                Se o seu caso é um logo, a página
+                <a href="/converta-logo-pra-svg">vetorizar logo em SVG</a> conta
+                o que ajuda o logo a sair bem. A versão em inglês dela é
+                <a href="/vectorize-logo" lang="en">Vectorize a logo</a>.
+              </p>
+              <p>
+                O <a href="/svg-converter" lang="en">SVG converter</a> fala de
+                JPG, WEBP, GIF, BMP e AVIF. O
+                <a href="/image-to-svg" lang="en">Image to SVG</a> explica como
+                uma imagem qualquer vira vetor. Essas duas páginas estão em
+                inglês.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer wrap">
+        <div id="site-footer-nav"></div>
+        <p class="footer-note">
+          A vetorização acontece no seu navegador, com o Inkvec (Apache-2.0). O
+          arquivo não sai do seu computador. <a href="/">Voltar ao conversor</a>.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

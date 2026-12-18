@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Transforme imagem em SVG no navegador. PNG, JPG ou WEBP vira vetor editável, com a contagem de nós à vista. O arquivo não é enviado pra lugar nenhum."
+    />
+    <link rel="canonical" href="https://open-svgify.vercel.app/transformar-imagem-em-svg" />
+    <link rel="alternate" hreflang="pt-BR" href="https://open-svgify.vercel.app/transformar-imagem-em-svg" />
+    <link rel="alternate" hreflang="en" href="https://open-svgify.vercel.app/image-to-svg" />
+    <link rel="alternate" hreflang="x-default" href="https://open-svgify.vercel.app/image-to-svg" />
+    <title>Transformar imagem em SVG grátis, no navegador | Svgify</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <div id="site-top" class="wrap"></div>
+
+      <main>
+        <div class="hero-grid wrap">
+          <header class="hero">
+            <h1>Transformar imagem em SVG</h1>
+            <p class="lede">
+              Um logo que chegou pelo WhatsApp, um ícone salvo de um site, um
+              desenho escaneado. Tudo isso é imagem feita de pixels. Solta o
+              arquivo aqui e o Svgify redesenha a imagem com formas, que é do que
+              um SVG é feito. A imagem é vetorizada no seu navegador e não é
+              enviada pra servidor nenhum.
+            </p>
+            <p class="note">
+              PNG, JPG, WEBP, GIF, BMP ou AVIF vira SVG. Direto nesta aba.
+            </p>
+          </header>
+
+          <div id="app">
+            <div id="converter"></div>
+          </div>
+        </div>
+
+        <div class="copy wrap">
+          <section class="ruled" aria-labelledby="pixels-e-formas">
+            <div class="section-head">
+              <h2 id="pixels-e-formas">Como uma imagem vira SVG</h2>
+            </div>
+            <div class="prose">
+              <p>
+                Uma imagem comum, seja PNG ou JPG, é uma grade de quadradinhos
+                coloridos. Cada pixel guarda uma cor e mais nada. Lá dentro não
+                existe a ideia de "círculo" ou de "letra A". Existe só um monte
+                de pontos que, vistos de longe, formam o desenho.
+              </p>
+              <p>
+                O SVG funciona ao contrário. Ele guarda formas: uma curva que
+                sai daqui, vai até ali e é pintada de vermelho. Por isso ele
+                aumenta sem borrar. E dá pra trocar a cor de uma parte sem
+                mexer no resto.
+              </p>
+              <p>
+                Transformar imagem em SVG é passar de um jeito pro outro. O
+                programa junta os pixels de cor parecida, acha onde uma mancha
+                termina e a outra começa, e desenha um caminho em cima dessa
+                borda. O Svgify faz isso com o Inkvec, que tenta encaixar formas
+                geométricas em vez de seguir cada degrau de pixel.
+              </p>
+              <p>
+                Cada ponto que define uma curva se chama nó. Quanto menos nós,
+                mais fácil de editar depois. No nosso teste, o emblema da Pepsi
+                saiu com 16 nós aqui e com 1.018 no VTracer. Esse foi o melhor
+                caso, não a média.
+              </p>
+            </div>
+          </section>
+
+          <section class="band" aria-labelledby="o-que-converte-bem">
+            <div class="band-grid">
+              <div class="text">
+                <h2 id="o-que-converte-bem">Que imagem vira um bom SVG, e qual não vira</h2>
+                <p>
+                  O que vetoriza bem tem poucas cores e borda nítida. Logo
+                  chapado, ícone, desenho a traço, letreiro, ilustração sem
+                  sombra. Nesses casos o SVG sai leve, e você abre no editor e
+                  consegue mexer.
+                </p>
+                <p>
+                  Foto é outra história. Quem procura como transformar foto em
+                  SVG costuma imaginar um vetor bonito, e não é isso que sai.
+                  Uma foto tem milhares de tons que mudam devagar de um pixel
+                  pro outro. Pra imitar isso com formas, o programa precisa de
+                  uma quantidade enorme delas. O arquivo fica pesado e é quase
+                  impossível de editar. Com degradê acontece a mesma coisa,
+                  mesmo num desenho simples.
+                </p>
+                <p>
+                  Quando o resultado passa de 500 nós, a página avisa antes do
+                  download. Se o que você tem é uma foto, deixe ela em JPG ou
+                  PNG mesmo. É o formato certo pra ela.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="formatos">
+            <div class="section-head">
+              <h2 id="formatos">JPG, PNG e os outros formatos</h2>
+            </div>
+            <div class="prose">
+              <p>
+                Dá pra converter imagem para SVG a partir de PNG, JPG, JPEG,
+                WEBP, GIF, BMP ou AVIF. Se for um GIF animado, só o primeiro
+                quadro entra. Antes de vetorizar, a imagem é reduzida pra no
+                máximo 1024 px no lado maior.
+              </p>
+              <p>
+                Dá pra transformar JPG em SVG, mas vale saber de uma coisa. O
+                JPG comprime a imagem e deixa uma sujeirinha em volta das
+                bordas, aqueles pontinhos que aparecem quando você dá zoom. O
+                vetorizador enxerga essa sujeira como cor de verdade e gasta
+                formas com ela. Se você tem a mesma imagem em PNG, use o PNG.
+              </p>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="traco-melhor">
+            <div class="section-head">
+              <h2 id="traco-melhor">Como conseguir um traço melhor</h2>
+            </div>
+            <div class="prose">
+              <p>
+                Comece pelo maior arquivo que você tiver. Imagem pequena já
+                perdeu o detalhe da borda, e nenhum vetorizador inventa o que
+                não está lá. Se a única cópia é um print minúsculo, vale caçar
+                uma versão maior antes.
+              </p>
+              <p>
+                Repare no fundo. Fundo liso, de uma cor só, não atrapalha. Fundo
+                com textura, sombra ou foto atrás vira um monte de formas que
+                você não queria. Recorte a imagem pra ficar só com o que
+                interessa.
+              </p>
+              <p>
+                Quanto menos cores, melhor. Um desenho de três cores tende a
+                sair limpo. Já uma sombra suave em volta das letras vira uma
+                camada pra cada tom de cinza. Às vezes compensa tirar essa
+                sombra num editor de imagem antes de converter.
+              </p>
+              <p>
+                Depois, compare o original com a prévia e confira a contagem de
+                nós. Abra o SVG baixado no seu editor e dê zoom nas curvas e nos
+                cantos. O resultado é uma aproximação, então detalhe pequeno
+                pode mudar.
+              </p>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="outras-paginas">
+            <div class="section-head">
+              <h2 id="outras-paginas">Outras páginas</h2>
+            </div>
+            <div class="prose">
+              <p>
+                Se a sua imagem é PNG, a página
+                <a href="/converter-png-para-svg">converter PNG para SVG</a>
+                fala só desse formato. A versão em inglês dela é
+                <a href="/png-to-svg" lang="en">PNG to SVG</a>.
+              </p>
+              <p>
+                Se é um logo, <a href="/converta-logo-pra-svg">vetorizar logo
+                em SVG</a> conta o que ajuda um logo a sair bem. Em inglês, ela
+                é <a href="/vectorize-logo" lang="en">Vectorize a logo</a>. E
+                esta página em inglês é
+                <a href="/image-to-svg" lang="en">Image to SVG</a>.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer wrap">
+        <div id="site-footer-nav"></div>
+        <p class="footer-note">
+          A imagem é vetorizada aqui no seu navegador, com o Inkvec
+          (Apache-2.0), e não sai do seu computador.
+          <a href="/">Voltar ao conversor</a>.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

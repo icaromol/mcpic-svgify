@@ -27,6 +27,14 @@
     {
       "source": "/converta-logo-pra-svg",
       "destination": "/pages/converta-logo-pra-svg/index.html"
+    },
+    {
+      "source": "/converter-png-para-svg",
+      "destination": "/pages/converter-png-para-svg/index.html"
+    },
+    {
+      "source": "/transformar-imagem-em-svg",
+      "destination": "/pages/transformar-imagem-em-svg/index.html"
     }
   ],
   "headers": [

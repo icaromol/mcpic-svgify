@@ -25,6 +25,8 @@ const landingPages = [
   { path: "/vectorize-logo/", title: "Vectorize a Logo" },
   { path: "/vs/pngtosvg/", title: "Svgify vs pngtosvg.com" },
   { path: "/converta-logo-pra-svg/", title: "Vetorizar logo" },
+  { path: "/converter-png-para-svg/", title: "Converter PNG" },
+  { path: "/transformar-imagem-em-svg/", title: "Transformar imagem" },
 ];
 
 for (const { path, title } of landingPages) {
@@ -86,6 +88,8 @@ test("no page claims there is no analytics or tracking", async ({ page }) => {
     "/image-to-svg/",
     "/vs/pngtosvg/",
     "/converta-logo-pra-svg/",
+    "/converter-png-para-svg/",
+    "/transformar-imagem-em-svg/",
   ]) {
     await page.goto(path);
     await expect(page.locator("body"), path).not.toContainText(

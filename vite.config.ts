@@ -43,6 +43,12 @@ export default defineConfig({
         "image-to-svg": page("pages/image-to-svg/index.html"),
         "vs-pngtosvg": page("pages/vs/pngtosvg/index.html"),
         "converta-logo-pra-svg": page("pages/converta-logo-pra-svg/index.html"),
+        "converter-png-para-svg": page(
+          "pages/converter-png-para-svg/index.html",
+        ),
+        "transformar-imagem-em-svg": page(
+          "pages/transformar-imagem-em-svg/index.html",
+        ),
       },
     },
   },

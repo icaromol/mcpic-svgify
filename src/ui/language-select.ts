@@ -1,9 +1,13 @@
 // Svgify ships one static page per language, not a runtime i18n. The selector
-// moves between the pages that exist: the PT-BR site is the logo landing, and
-// its English counterpart is /vectorize-logo.
+// moves a landing page to its twin; any other page falls back to the logo pair.
 
-const PT_PAGE = "/converta-logo-pra-svg";
-const EN_PAGE = "/vectorize-logo";
+export const LANGUAGE_PAIRS = [
+  { en: "/vectorize-logo", pt: "/converta-logo-pra-svg" },
+  { en: "/png-to-svg", pt: "/converter-png-para-svg" },
+  { en: "/image-to-svg", pt: "/transformar-imagem-em-svg" },
+] as const;
+
+const DEFAULT_PAIR = LANGUAGE_PAIRS[0];
 
 const locales = [
   { id: "en", label: "EN" },
@@ -19,8 +23,12 @@ function currentLocale(): LocaleId {
 }
 
 function targetFor(locale: LocaleId): string {
-  if (locale === "pt-BR") return PT_PAGE;
-  return currentLocale() === "pt-BR" ? EN_PAGE : window.location.pathname;
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const from = currentLocale() === "pt-BR" ? "pt" : "en";
+  const to = locale === "pt-BR" ? "pt" : "en";
+  if (from === to) return window.location.pathname;
+  const pair = LANGUAGE_PAIRS.find((p) => p[from] === path) ?? DEFAULT_PAIR;
+  return pair[to];
 }
 
 export function createLanguageSelect(): HTMLElement {

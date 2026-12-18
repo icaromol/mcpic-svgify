@@ -5,6 +5,11 @@ const guides = [
   { href: "/image-to-svg", label: "Image to SVG" },
   { href: "/vs/pngtosvg", label: "Svgify vs pngtosvg" },
   { href: "/converta-logo-pra-svg", label: "Logo pra SVG (PT)" },
+  { href: "/converter-png-para-svg", label: "Converter PNG para SVG (PT)" },
+  {
+    href: "/transformar-imagem-em-svg",
+    label: "Transformar imagem em SVG (PT)",
+  },
 ];
 
 export function mountFooter(root: HTMLElement): void {

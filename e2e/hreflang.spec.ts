@@ -1,7 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-const en = "https://open-svgify.vercel.app/vectorize-logo";
-const pt = "https://open-svgify.vercel.app/converta-logo-pra-svg";
+const origin = "https://open-svgify.vercel.app";
+
+const pairs = [
+  { en: "/vectorize-logo", pt: "/converta-logo-pra-svg" },
+  { en: "/png-to-svg", pt: "/converter-png-para-svg" },
+  { en: "/image-to-svg", pt: "/transformar-imagem-em-svg" },
+];
 
 async function alternates(page: import("@playwright/test").Page) {
   return page
@@ -13,14 +18,29 @@ async function alternates(page: import("@playwright/test").Page) {
     );
 }
 
-test("the EN and PT-BR logo pages declare each other with hreflang", async ({
-  page,
-}) => {
-  const expected = { en, "pt-BR": pt, "x-default": en };
+for (const { en, pt } of pairs) {
+  test(`${en} and ${pt} declare each other with hreflang`, async ({ page }) => {
+    const expected = {
+      en: origin + en,
+      "pt-BR": origin + pt,
+      "x-default": origin + en,
+    };
 
-  await page.goto("/vectorize-logo/");
-  expect(await alternates(page)).toEqual(expected);
+    await page.goto(`${en}/`);
+    expect(await alternates(page)).toEqual(expected);
 
-  await page.goto("/converta-logo-pra-svg/");
-  expect(await alternates(page)).toEqual(expected);
-});
+    await page.goto(`${pt}/`);
+    expect(await alternates(page)).toEqual(expected);
+  });
+
+  test(`the language selector takes ${en} to ${pt} and back`, async ({
+    page,
+  }) => {
+    await page.goto(`${en}/`);
+    await page.locator("#language-select").selectOption("pt-BR");
+    await expect(page).toHaveURL(new RegExp(`${pt}$`));
+
+    await page.locator("#language-select").selectOption("en");
+    await expect(page).toHaveURL(new RegExp(`${en}$`));
+  });
+}
