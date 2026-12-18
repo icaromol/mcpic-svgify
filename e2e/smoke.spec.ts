@@ -24,7 +24,7 @@ const landingPages = [
   { path: "/png-to-svg/", title: "PNG to SVG" },
   { path: "/vectorize-logo/", title: "Vectorize a Logo" },
   { path: "/vs/pngtosvg/", title: "Svgify vs pngtosvg.com" },
-  { path: "/converta-logo-pra-svg/", title: "Converta seu logo" },
+  { path: "/converta-logo-pra-svg/", title: "Vetorizar logo" },
 ];
 
 for (const { path, title } of landingPages) {
