@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.5.0](https://github.com/icaromol/svgify/compare/v1.4.0...v1.5.0) (2026-12-18)
+
+
+### Features
+
+* **landing:** add use cases, result figures and a local MCP prototype ([#29](https://github.com/icaromol/svgify/issues/29)) ([c460fba](https://github.com/icaromol/svgify/commit/c460fbaa2d8f85bf08f9258c7b8908800adc4894))
+* **mcp:** add include_svg so a caller can keep the SVG out of the reply ([#34](https://github.com/icaromol/svgify/issues/34)) ([9c2ae83](https://github.com/icaromol/svgify/commit/9c2ae833ff825d42393a7fb33fcd27559d0377e0))
+* **pt-br:** add two Portuguese landing pages for converting PNG and images to SVG ([#44](https://github.com/icaromol/svgify/issues/44)) ([4f811c8](https://github.com/icaromol/svgify/commit/4f811c86ddbc95251c391740689c54e78de3924a))
+
+
+### Bug Fixes
+
+* **copy:** stop claiming there is no analytics, and sync the backlog with the SVG-6 pass ([#31](https://github.com/icaromol/svgify/issues/31)) ([f02727d](https://github.com/icaromol/svgify/commit/f02727d7269a7496e6b0055656bd05a51d08cd67))
+* **pt-br:** add hreflang to the EN/PT logo pages and say vetorizar logo in the PT title ([#41](https://github.com/icaromol/svgify/issues/41)) ([8617644](https://github.com/icaromol/svgify/commit/86176440f9f81183213faa57d608d07a8f367672))
+* **pt-br:** correct Pepsi node counts on /converta-logo-pra-svg to 16 vs 1,018 ([#38](https://github.com/icaromol/svgify/issues/38)) ([5375c90](https://github.com/icaromol/svgify/commit/5375c90207bd7bb32e6278a9c7820a133560c372))
+
 ## [1.4.0](https://github.com/icaromol/svgify/compare/v1.3.0...v1.4.0) (2026-12-14)
 
 
