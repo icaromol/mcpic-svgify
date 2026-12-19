@@ -46,6 +46,8 @@ pnpm dev
 
 Run the checks before you push.
 
+The site counts page views with Vercel Web Analytics. To keep your own visits out of the count, open any page once with `?va-disable=1` (it is stored in that browser's `localStorage`; `?va-disable=0` turns it off). It has to be done in each browser you use.
+
 ## Branches
 
 Branch from `main`, one branch per change, named after the Conventional Commits type: `feat/short-name`, `fix/short-name`, `docs/short-name`. From a fork, the same names apply.
