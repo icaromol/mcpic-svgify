@@ -35,7 +35,7 @@ Each point is grounded in a literal competitor statement or a documented limitat
 - **Converters upload your file to a server and keep it for hours.** `convertio`: "Todas as conversões ocorrem na nuvem ... excluímos os arquivos ... após 24 horas" (https://convertio.co/pt/). `freeconvert`: "deleted automatically after 8 hours" (https://www.freeconvert.com/png-to-svg).
 - **Some require an account.** `krea.ai` and `svgai.org` run behind login (competitor notes, 2026-12-02).
 - **The free tools are generic, not specialised.** `convertio` covers 300+ formats (https://convertio.co/pt/); SVG is one of hundreds.
-- **Language and size gaps.** `Vector Magic` has no Portuguese (https://vectormagic.com/pricing); `picsvg.com` caps at 4 MB and has no pt-BR (https://picsvg.com).
+- **Language and size gaps.** `picsvg.com` caps at 4 MB and has no pt-BR (https://picsvg.com). `Vector Magic` is not a language gap: its site is fully in Portuguese and shows prices in BRL (https://pt.vectormagic.com/pricing). Only its desktop edition is limited to English, German, Spanish and French.
 - **Local software is free but heavy and manual.** Inkscape is free and offline but needs installing and manual `Simplify` to tame nodes (https://inkscape.org/doc/tutorials/tracing/tutorial-tracing.html).
 
 ## Segments, ranked
@@ -96,7 +96,7 @@ Change a persona only when new evidence supports it, and record what changed and
 - `research/LOGOS-REAIS-vetorizacao.md` — colour fidelity results, 2026-12-04.
 - `research/WASM-OK.md` — browser-side processing proof, 2026-12-04.
 - https://vectorizer.ai/ — value proposition, limits, retention, use cases.
-- https://vectormagic.com/pricing — paywalled download, no pt-BR.
+- https://pt.vectormagic.com/pricing — paywalled download (R$ 37,49 per month online, R$ 1.499 desktop licence). The site is in Portuguese; the desktop edition is not.
 - https://convertio.co/pt/ — cloud conversion, 24h retention, 300+ formats.
 - https://www.freeconvert.com/png-to-svg — free, no watermark, 8h retention, VTracer options.
 - https://cloudconvert.com/jpg-to-svg — tracing engine and options.
