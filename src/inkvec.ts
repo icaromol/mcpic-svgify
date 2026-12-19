@@ -21,8 +21,10 @@ interface PendingTrace {
 }
 
 const MAX_DIMENSION = 1024;
+const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
 
 let worker: Worker | undefined;
+let idleTimer: ReturnType<typeof setTimeout> | undefined;
 let nextId = 0;
 const pending = new Map<number, PendingTrace>();
 
@@ -45,6 +47,7 @@ function getWorker(): Worker {
     const request = pending.get(response.id);
     if (!request) return;
     pending.delete(response.id);
+    if (pending.size === 0) startIdleTimer();
     if (response.ok) {
       request.resolve({
         svg: response.svg,
@@ -58,6 +61,7 @@ function getWorker(): Worker {
 
   created.addEventListener("error", (event) => {
     failAll(event.message || "The vectorizer worker failed.");
+    stopIdleTimer();
     created.terminate();
     if (worker === created) worker = undefined;
   });
@@ -66,8 +70,24 @@ function getWorker(): Worker {
   return created;
 }
 
+function stopIdleTimer() {
+  clearTimeout(idleTimer);
+  idleTimer = undefined;
+}
+
+// The WASM never gives memory back, so an idle worker is terminated and created again on demand.
+function startIdleTimer() {
+  stopIdleTimer();
+  idleTimer = setTimeout(() => {
+    if (pending.size > 0) return;
+    worker?.terminate();
+    worker = undefined;
+  }, IDLE_TIMEOUT_MS);
+}
+
 export function cancelTrace() {
   if (pending.size === 0) return;
+  stopIdleTimer();
   worker?.terminate();
   worker = undefined;
   failAll("Cancelled");
