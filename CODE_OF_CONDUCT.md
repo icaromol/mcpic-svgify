@@ -46,7 +46,7 @@ We agree to restrict the following behaviors in our community. Instances, threat
 
 Tensions can occur between community members even when they are trying their best to collaborate. Not every conflict represents a code of conduct violation, and this Code of Conduct reinforces encouraged behaviors and norms that can help avoid conflicts and minimize harm.
 
-When an incident does occur, it is important to report it promptly. To report a possible violation, email **icaromol@users.noreply.github.com**. Include links to the comments, issues or pull requests involved and what happened. Reports are read only by the maintainer. If the report is about the maintainer, use GitHub's "Report content" on the comment or issue, or contact [GitHub Support](https://support.github.com/contact/report-abuse), and say that the project has a single maintainer.
+When an incident does occur, it is important to report it promptly. To report a possible violation, use GitHub's "Report content" on the comment, issue or pull request involved. If the report cannot be tied to one piece of content, or it needs to stay private, open a [private security advisory](https://github.com/icaromol/svgify/security/advisories/new) and say that it is a Code of Conduct report, not a vulnerability. Include links to what happened. Only the maintainer reads reports. If the report is about the maintainer, contact [GitHub Support](https://support.github.com/contact/report-abuse) and say that the project has a single maintainer.
 
 This project has one maintainer, who is also its only moderator. The maintainer will reply to every report within 7 days, and will investigate all reports of code of conduct violations, reviewing messages, logs, and recordings, or interviewing witnesses and other participants. The maintainer will keep investigation and enforcement actions as transparent as possible while prioritizing safety and confidentiality. In order to honor these values, enforcement actions are carried out in private with the involved parties, but communicating to the whole community may be part of a mutually agreed upon resolution.
 
@@ -77,7 +77,7 @@ This enforcement ladder is intended as a guideline. It does not limit the mainta
 
 ## Scope
 
-This Code of Conduct applies within all community spaces: this repository's issues, pull requests, reviews and comments, and any other channel the project officially runs. It also applies when an individual is officially representing the community in public or other spaces. Examples of representing our community include using the project's official email address, posting via an official social media account, or acting as an appointed representative at an online or offline event.
+This Code of Conduct applies within all community spaces: this repository's issues, pull requests, reviews and comments, and any other channel the project officially runs. It also applies when an individual is officially representing the community in public or other spaces. Examples of representing our community include posting via an official social media account, or acting as an appointed representative at an online or offline event.
 
 
 ## Attribution
@@ -89,7 +89,7 @@ Contributor Covenant is stewarded by the Organization for Ethical Source and lic
 Changes made to the original text:
 
 - Title shortened to "Code of Conduct".
-- Reporting: replaced the placeholder with an email contact, a 7-day response commitment, and a route for reports about the maintainer.
+- Reporting: replaced the placeholder with GitHub's own reporting routes, a 7-day response commitment, and a route for reports about the maintainer.
 - "Community Moderators" and "Community Managers" replaced with "the maintainer", because the project has one; added a sentence saying so.
 - Violating confidentiality: added posting files or images with personal data without consent.
 - Promotional materials: added a sentence on unrelated advertising in issues and pull requests.
