@@ -1,20 +1,23 @@
 import init, {
+  prepare,
   structure_json,
   trace_rgba_json,
 } from "./vendor/inkvec/inkvec_wasm.js";
 
+const MAX_DIMENSION = 1024;
 const TRACE_OPTIONS = JSON.stringify({ mode: "quality" });
+const BYTES_OPTIONS = JSON.stringify({
+  mode: "quality",
+  max_dim: MAX_DIMENSION,
+});
 
-interface TraceRequest {
-  id: number;
-  pixels: ArrayBuffer;
-  width: number;
-  height: number;
-}
+type TraceRequest =
+  | { id: number; bytes: ArrayBuffer }
+  | { id: number; pixels: ArrayBuffer; width: number; height: number };
 
 type TraceResponse =
   | { id: number; ok: true; svg: string; nodes: number; milliseconds: number }
-  | { id: number; ok: false; error: string };
+  | { id: number; ok: false; error: string; undecodable?: true };
 
 interface WorkerScope {
   addEventListener(
@@ -32,16 +35,41 @@ function loadEngine(): Promise<void> {
   return engine;
 }
 
-async function trace(
-  id: number,
-  pixels: Uint8Array,
-  width: number,
-  height: number,
-) {
+function traceBytes(bytes: Uint8Array): string {
+  const intake = prepare(bytes, BYTES_OPTIONS);
+  try {
+    return intake.trace();
+  } finally {
+    intake.free();
+  }
+}
+
+async function trace(request: TraceRequest) {
+  const { id } = request;
   try {
     await loadEngine();
     const started = performance.now();
-    const svg = trace_rgba_json(pixels, width, height, TRACE_OPTIONS);
+    let svg: string;
+    if ("bytes" in request) {
+      try {
+        svg = traceBytes(new Uint8Array(request.bytes));
+      } catch {
+        scope.postMessage({
+          id,
+          ok: false,
+          error: "undecodable",
+          undecodable: true,
+        });
+        return;
+      }
+    } else {
+      svg = trace_rgba_json(
+        new Uint8Array(request.pixels),
+        request.width,
+        request.height,
+        TRACE_OPTIONS,
+      );
+    }
     const milliseconds = performance.now() - started;
     const structure = JSON.parse(structure_json(svg)) as { nodes?: number };
     scope.postMessage({
@@ -61,6 +89,5 @@ async function trace(
 }
 
 scope.addEventListener("message", (event) => {
-  const { id, pixels, width, height } = event.data;
-  void trace(id, new Uint8Array(pixels), width, height);
+  void trace(event.data);
 });

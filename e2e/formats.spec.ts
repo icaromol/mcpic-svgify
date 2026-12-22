@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
@@ -35,6 +36,48 @@ for (const format of formats) {
     expect(uploads).toEqual([]);
   });
 }
+
+test("traces a JPEG from its bytes, not from the browser's decoded pixels", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.setInputFiles("#file", fixture("noisy-edges.jpg"));
+
+  await expect(page.locator("#result")).toBeVisible();
+  await expect(page.locator("#details")).toContainText("97 nodes");
+});
+
+test("still converts a JPEG the vectorizer cannot decode on its own", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.setInputFiles("#file", {
+    name: "mislabelled.jpg",
+    mimeType: "image/jpeg",
+    buffer: readFileSync(fixture("sample.avif")),
+  });
+
+  await expect(page.locator("#result")).toBeVisible();
+  await expect(page.locator("#details")).toContainText("nodes");
+  await expect(page.locator("#status")).toHaveText("");
+});
+
+test("a corrupt JPEG still reports a decode error and shows no result", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.setInputFiles("#file", {
+    name: "broken.jpg",
+    mimeType: "image/jpeg",
+    buffer: Buffer.from("this is not a real jpeg"),
+  });
+
+  await expect(page.locator("#status")).toContainText(
+    "Could not read this image",
+  );
+  await expect(page.locator("#result")).toBeHidden();
+  await expect(page.locator("#download")).toBeDisabled();
+});
 
 test("shows no complexity warning for a light result", async ({ page }) => {
   await page.goto("/");

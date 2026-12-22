@@ -10,7 +10,7 @@ import { expect, test } from "@playwright/test";
 
 declare global {
   interface Window {
-    __workers: { created: number; terminated: number; held: number };
+    __workers: { created: number; terminated: number; held?: number };
     __statusKinds: string[];
   }
 }

@@ -4,19 +4,16 @@ export interface TraceResult {
   milliseconds: number;
 }
 
-interface TraceRequest {
-  id: number;
-  pixels: ArrayBuffer;
-  width: number;
-  height: number;
-}
+type TraceRequest =
+  | { id: number; bytes: ArrayBuffer }
+  | { id: number; pixels: ArrayBuffer; width: number; height: number };
 
 type TraceResponse =
   | { id: number; ok: true; svg: string; nodes: number; milliseconds: number }
-  | { id: number; ok: false; error: string };
+  | { id: number; ok: false; error: string; undecodable?: true };
 
 interface PendingTrace {
-  resolve: (result: TraceResult) => void;
+  resolve: (result: TraceResult | undefined) => void;
   reject: (error: Error) => void;
 }
 
@@ -54,6 +51,8 @@ function getWorker(): Worker {
         nodes: response.nodes,
         milliseconds: response.milliseconds,
       });
+    } else if (response.undecodable) {
+      request.resolve(undefined);
     } else {
       request.reject(new Error(response.error));
     }
@@ -93,7 +92,32 @@ export function cancelTrace() {
   failAll("Cancelled");
 }
 
+function send(
+  request: TraceRequest,
+  transfer: ArrayBuffer,
+): Promise<TraceResult | undefined> {
+  const target = getWorker();
+  return new Promise((resolve, reject) => {
+    pending.set(request.id, { resolve, reject });
+    try {
+      target.postMessage(request, [transfer]);
+    } catch (error) {
+      pending.delete(request.id);
+      reject(error instanceof Error ? error : new Error(String(error)));
+    }
+  });
+}
+
 export async function traceImage(file: File): Promise<TraceResult> {
+  if (file.type === "image/jpeg") {
+    const bytes = await file.arrayBuffer();
+    const traced = await send({ id: ++nextId, bytes }, bytes);
+    if (traced) return traced;
+  }
+  return traceDecodedPixels(file);
+}
+
+async function traceDecodedPixels(file: File): Promise<TraceResult> {
   const bitmap = await createImageBitmap(file);
   try {
     const scale = Math.min(
@@ -113,20 +137,12 @@ export async function traceImage(file: File): Promise<TraceResult> {
     const image = context.getImageData(0, 0, width, height);
     const pixels = new Uint8Array(image.data);
 
-    const id = ++nextId;
-    const target = getWorker();
-    return await new Promise<TraceResult>((resolve, reject) => {
-      pending.set(id, { resolve, reject });
-      try {
-        target.postMessage(
-          { id, pixels: pixels.buffer, width, height } satisfies TraceRequest,
-          [pixels.buffer],
-        );
-      } catch (error) {
-        pending.delete(id);
-        reject(error instanceof Error ? error : new Error(String(error)));
-      }
-    });
+    const traced = await send(
+      { id: ++nextId, pixels: pixels.buffer, width, height },
+      pixels.buffer,
+    );
+    if (!traced) throw new Error("The vectorizer could not read this image.");
+    return traced;
   } finally {
     bitmap.close();
   }
