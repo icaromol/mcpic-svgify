@@ -1,4 +1,5 @@
 import init, {
+  type Intake,
   prepare,
   structure_json,
   trace_rgba_json,
@@ -35,12 +36,11 @@ function loadEngine(): Promise<void> {
   return engine;
 }
 
-function traceBytes(bytes: Uint8Array): string {
-  const intake = prepare(bytes, BYTES_OPTIONS);
+function readBytes(bytes: Uint8Array): Intake | undefined {
   try {
-    return intake.trace();
-  } finally {
-    intake.free();
+    return prepare(bytes, BYTES_OPTIONS);
+  } catch {
+    return undefined;
   }
 }
 
@@ -51,9 +51,8 @@ async function trace(request: TraceRequest) {
     const started = performance.now();
     let svg: string;
     if ("bytes" in request) {
-      try {
-        svg = traceBytes(new Uint8Array(request.bytes));
-      } catch {
+      const intake = readBytes(new Uint8Array(request.bytes));
+      if (!intake) {
         scope.postMessage({
           id,
           ok: false,
@@ -61,6 +60,11 @@ async function trace(request: TraceRequest) {
           undecodable: true,
         });
         return;
+      }
+      try {
+        svg = intake.trace();
+      } finally {
+        intake.free();
       }
     } else {
       svg = trace_rgba_json(
