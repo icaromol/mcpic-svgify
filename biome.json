@@ -7,7 +7,16 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!**/*.md", "!.claude", "!src/vendor", "!dist"]
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!**/*.astro",
+      "!.claude",
+      "!src/vendor",
+      "!dist",
+      "!dist-astro",
+      "!astro/.astro"
+    ]
   },
   "formatter": {
     "enabled": true,

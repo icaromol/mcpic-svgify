@@ -16,10 +16,12 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test --project=chromium",
     "test:e2e:all": "playwright test",
-    "build": "vite build",
+    "build": "node scripts/build.mjs",
     "preview": "vite preview",
     "size": "size-limit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "check:astro": "pnpm --filter svgify-astro check",
+    "check:inline": "node scripts/check-inline.selftest.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -38,7 +40,10 @@
   "size-limit": [
     {
       "name": "Initial JS",
-      "path": "dist/assets/main-*.js",
+      "path": [
+        "dist/assets/*.js",
+        "!dist/assets/trace-worker-*.js"
+      ],
       "limit": "50 kB"
     },
     {

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
+import indexHtml from "../astro/src/pages/index.astro?raw";
 import glyphsJson from "../brand/glyphs.json?raw";
 import {
   renderGlyph,
   syncGlyphs,
   // @ts-expect-error plain .mjs, without type declarations
 } from "../brand/scripts/build-glyphs.mjs";
-import indexHtml from "../index.html?raw";
 
 const glyphs = JSON.parse(glyphsJson);
 const names = Object.keys(glyphs).filter((name) => !name.startsWith("$"));
@@ -66,7 +66,7 @@ describe("syncGlyphs", () => {
   });
 });
 
-describe("index.html", () => {
+describe("home page", () => {
   it("has up-to-date glyph blocks (run `pnpm glyphs`)", () => {
     const html = indexHtml;
     expect(syncGlyphs(html, glyphs)).toBe(html);

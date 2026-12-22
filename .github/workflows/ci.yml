@@ -31,6 +31,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm check:astro
+      - run: pnpm check:inline
       - run: pnpm test:coverage
       - run: pnpm build
       - run: node scripts/check-dist.mjs

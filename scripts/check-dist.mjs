@@ -1,10 +1,12 @@
 // Fails when the production build contains third-party analytics or tracking code.
 // Same-origin Vercel Web Analytics (/_vercel/insights) is allowed on purpose.
 // This keeps an unexpected dependency from adding a tracker silently.
+import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const DIST = "dist";
+const ASTRO_DIST = "dist-astro";
 
 const FORBIDDEN = [
   "google-analytics",
@@ -83,3 +85,12 @@ if (broken.length > 0) {
   process.exit(1);
 }
 console.log(`Dist check passed: ${rewrites.length} rewrite targets exist.`);
+
+// The home page comes from Astro, which turns a short <script> or <style> in a .astro file into
+// inline code that the CSP only blocks in production. Fail here instead, on the HTML Astro emitted.
+const inline = spawnSync(
+  process.execPath,
+  ["scripts/check-inline.mjs", ASTRO_DIST],
+  { stdio: "inherit" },
+);
+if (inline.status !== 0) process.exit(inline.status ?? 1);

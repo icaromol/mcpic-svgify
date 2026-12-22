@@ -36,7 +36,6 @@ export default defineConfig({
     license: { fileName: "licenses.md" },
     rollupOptions: {
       input: {
-        index: page("index.html"),
         "png-to-svg": page("pages/png-to-svg/index.html"),
         "vectorize-logo": page("pages/vectorize-logo/index.html"),
         "privacy-check": page("pages/privacy-check/index.html"),

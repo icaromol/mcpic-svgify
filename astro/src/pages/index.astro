@@ -1,19 +1,15 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Convert a PNG, JPG, WEBP, GIF, BMP or AVIF image into a clean, editable SVG in your browser. No upload, no account, no watermark."
-    />
-    <link rel="canonical" href="https://open-svgify.vercel.app/" />
-    <meta
-      name="google-site-verification"
-      content="Bzv6LQQ4uje_AivUx5VN4BNxtfHtBxsycwDEESrAvQI"
-    />
-    <title>Svgify: Convert your image to SVG in your browser</title>
-    <script type="application/ld+json">
+---
+import BaseLayout from "../layouts/base-layout.astro";
+---
+
+<BaseLayout
+  lang="en"
+  title="Svgify: Convert your image to SVG in your browser"
+  description="Convert a PNG, JPG, WEBP, GIF, BMP or AVIF image into a clean, editable SVG in your browser. No upload, no account, no watermark."
+  canonical="https://open-svgify.vercel.app/"
+  verification="Bzv6LQQ4uje_AivUx5VN4BNxtfHtBxsycwDEESrAvQI"
+>
+    <script is:inline type="application/ld+json" slot="head">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
@@ -39,13 +35,6 @@
         ]
       }
     </script>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script src="/theme-init.js"></script>
-  </head>
-  <body>
     <div class="page">
       <div id="site-top" class="wrap"></div>
 
@@ -413,6 +402,4 @@
       </footer>
     </div>
 
-    <script type="module" src="/src/main.ts"></script>
-  </body>
-</html>
+</BaseLayout>
