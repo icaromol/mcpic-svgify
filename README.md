@@ -3,7 +3,7 @@
 Turn a PNG, JPG, WEBP, GIF, BMP or AVIF image into a clean, editable SVG, entirely in your browser. No upload, no account, no watermark.
 
 **Live:** https://open-svgify.vercel.app (English, and [pt-BR](https://open-svgify.vercel.app/converta-logo-pra-svg))
-**Status:** v1.4.0. Free and open source ([MIT](LICENSE)).
+**Status:** see the [latest release](https://github.com/icaromol/svgify/releases/latest). Free and open source ([MIT](LICENSE)).
 
 ## What it is for
 
