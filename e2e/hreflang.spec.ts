@@ -6,6 +6,7 @@ const pairs = [
   { en: "/vectorize-logo", pt: "/converta-logo-pra-svg" },
   { en: "/png-to-svg", pt: "/converter-png-para-svg" },
   { en: "/image-to-svg", pt: "/transformar-imagem-em-svg" },
+  { en: "/privacy-check", pt: "/verificar-privacidade" },
 ];
 
 async function alternates(page: import("@playwright/test").Page) {

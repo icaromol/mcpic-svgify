@@ -13,6 +13,10 @@
       "destination": "/pages/vectorize-logo/index.html"
     },
     {
+      "source": "/privacy-check",
+      "destination": "/pages/privacy-check/index.html"
+    },
+    {
       "source": "/svg-converter",
       "destination": "/pages/svg-converter/index.html"
     },
@@ -27,6 +31,10 @@
     {
       "source": "/converta-logo-pra-svg",
       "destination": "/pages/converta-logo-pra-svg/index.html"
+    },
+    {
+      "source": "/verificar-privacidade",
+      "destination": "/pages/verificar-privacidade/index.html"
     },
     {
       "source": "/converter-png-para-svg",

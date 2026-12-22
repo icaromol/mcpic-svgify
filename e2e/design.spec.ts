@@ -15,6 +15,8 @@ const pages = [
   "/image-to-svg/",
   "/vs/pngtosvg/",
   "/converta-logo-pra-svg/",
+  "/verificar-privacidade/",
+  "/privacy-check/",
   "/converter-png-para-svg/",
   "/transformar-imagem-em-svg/",
 ];

@@ -25,6 +25,8 @@ const landingPages = [
   { path: "/vectorize-logo/", title: "Vectorize a Logo" },
   { path: "/vs/pngtosvg/", title: "Svgify vs pngtosvg.com" },
   { path: "/converta-logo-pra-svg/", title: "Vetorizar logo" },
+  { path: "/verificar-privacidade/", title: "Confira a privacidade" },
+  { path: "/privacy-check/", title: "Check Svgify.s Privacy" },
   { path: "/converter-png-para-svg/", title: "Converter PNG" },
   { path: "/transformar-imagem-em-svg/", title: "Transformar imagem" },
 ];
@@ -88,6 +90,8 @@ test("no page claims there is no analytics or tracking", async ({ page }) => {
     "/image-to-svg/",
     "/vs/pngtosvg/",
     "/converta-logo-pra-svg/",
+    "/verificar-privacidade/",
+    "/privacy-check/",
     "/converter-png-para-svg/",
     "/transformar-imagem-em-svg/",
   ]) {

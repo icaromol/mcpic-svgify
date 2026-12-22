@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Check Svgify's privacy claim yourself: drop an image in a private window and look at the Network tab. What the check proves, and what it does not."
+    />
+    <link rel="canonical" href="https://open-svgify.vercel.app/privacy-check" />
+    <link rel="alternate" hreflang="en" href="https://open-svgify.vercel.app/privacy-check" />
+    <link rel="alternate" hreflang="pt-BR" href="https://open-svgify.vercel.app/verificar-privacidade" />
+    <link rel="alternate" hreflang="x-default" href="https://open-svgify.vercel.app/privacy-check" />
+    <title>Check Svgify's Privacy Yourself | Svgify</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <div id="site-top" class="wrap"></div>
+
+      <main>
+        <div class="hero-grid wrap">
+          <header class="hero">
+            <h1>Check the privacy claim yourself</h1>
+            <p class="lede">
+              One test, in your own browser: drop an image into Svgify and watch
+              the Network tab. No request should carry your image. That covers
+              only your session.
+            </p>
+            <p class="note">
+              A private window, your browser's developer tools and one image.
+            </p>
+          </header>
+
+          <div id="app">
+            <div id="converter"></div>
+          </div>
+        </div>
+
+        <div class="copy wrap">
+          <section class="ruled" aria-labelledby="the-check">
+            <div class="section-head">
+              <h2 id="the-check">The check</h2>
+            </div>
+            <ol class="check-steps">
+              <li><span>Open a private window and keep extensions off. Extensions make their own requests, and those would show up in the list.</span></li>
+              <li><span>Open Svgify, then your browser's developer tools (F12) and the Network tab. Clear the list.</span></li>
+              <li><span>Drop an image, wait for the result and download the SVG.</span></li>
+              <li><span>Read the list. The page's own files are normal. A request that carries your image would not be.</span></li>
+            </ol>
+          </section>
+
+          <section class="ruled" aria-labelledby="what-to-watch">
+            <div class="section-head">
+              <h2 id="what-to-watch">What to watch for</h2>
+            </div>
+            <div class="prose">
+              <p>
+                The warning sign is a request with a method other than GET, or a
+                request to another address, close to the moment you dropped the
+                image or downloaded the SVG. Svgify opens only files from your
+                device. It cannot open an image from a link, so there is no
+                address for it to fetch.
+              </p>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="how-it-enters">
+            <div class="section-head">
+              <h2 id="how-it-enters">How the image gets into Svgify</h2>
+            </div>
+            <div class="prose">
+              <p>
+                There are three ways to get the image in: the file picker, dragging a
+                file onto the window, and pasting with <kbd>Ctrl+V</kbd> (<kbd>Cmd+V</kbd>
+                on a Mac). All three take a file already on your computer. None of them
+                accepts an address, so Svgify does not fetch an image from anywhere.
+              </p>
+              <p>
+                While the image is being vectorized, the page shows a preview of the file
+                you chose, built in your browser. It is not sent anywhere else. The SVG you
+                download is also generated in the browser, from the image already there.
+              </p>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="what-page-loads">
+            <div class="section-head">
+              <h2 id="what-page-loads">What the page can load</h2>
+            </div>
+            <div class="prose">
+              <p>
+                The page loads only its own files: the code, the styles, the fonts and the
+                site's images. The site's security header limits which addresses the page
+                can connect to, and that header is defined in <code>vercel.json</code>. A
+                request from the page to another address would be blocked by that header.
+              </p>
+            </div>
+          </section>
+
+          <section class="band" aria-labelledby="what-it-proves">
+            <div class="band-grid">
+              <div class="text">
+                <h2 id="what-it-proves">What this check proves, and what it does not</h2>
+                <p>
+                  <strong>That covers only your session.</strong> The check shows
+                  what your browser did this time, with this image. It does not
+                  show what the site will do tomorrow, or what anyone else
+                  receives.
+                </p>
+                <p>
+                  The page's Content-Security-Policy header sets
+                  <code>default-src 'none'</code> and <code>connect-src 'self'</code>.
+                  The page may connect only to its own address. The header is
+                  defined in <code>vercel.json</code>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="analytics">
+            <div class="section-head">
+              <h2 id="analytics">Page views</h2>
+            </div>
+            <div class="prose">
+              <p>
+                The site counts page views with Vercel Web Analytics. It runs from
+                this site's own address and sets no cookies. Analytics never
+                receives your image.
+              </p>
+              <p>
+                To keep your own visits out of the count, open any page once with
+                <code>?va-disable=1</code>. It is stored in that browser's
+                <code>localStorage</code>, so do it in each browser you use.
+                <code>?va-disable=0</code> turns it back on.
+              </p>
+            </div>
+          </section>
+
+          <section class="ruled" aria-labelledby="related-pages">
+            <div class="section-head">
+              <h2 id="related-pages">Related pages</h2>
+            </div>
+            <div class="prose">
+              <p>
+                <a href="/verificar-privacidade" lang="pt-BR">Verificar a privacidade</a> is the Portuguese version of this page.
+                <a href="/vectorize-logo">Vectorize a logo</a> covers the logo workflow.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer wrap">
+        <div id="site-footer-nav"></div>
+        <p class="footer-note">
+          Runs entirely in your browser. No upload, no account. <a href="/">Back to the converter</a>.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

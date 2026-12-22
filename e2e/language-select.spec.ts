@@ -18,5 +18,6 @@ test("the selector map pairs each English landing page with a Portuguese one", (
     ["/vectorize-logo", "/converta-logo-pra-svg"],
     ["/png-to-svg", "/converter-png-para-svg"],
     ["/image-to-svg", "/transformar-imagem-em-svg"],
+    ["/privacy-check", "/verificar-privacidade"],
   ]);
 });
