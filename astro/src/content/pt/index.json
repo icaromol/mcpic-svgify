@@ -1,0 +1,24 @@
+{
+  "lang": "pt-BR",
+  "title": "Svgify: converta sua imagem em SVG no navegador",
+  "description": "Converta uma imagem PNG, JPG, WEBP, GIF, BMP ou AVIF em um SVG limpo e editável, no navegador. Sem upload, sem conta, sem marca d'água.",
+  "canonical": "https://open-svgify.vercel.app/pt",
+  "hreflang": [
+    {
+      "lang": "pt-BR",
+      "href": "https://open-svgify.vercel.app/pt"
+    },
+    {
+      "lang": "en",
+      "href": "https://open-svgify.vercel.app/"
+    },
+    {
+      "lang": "x-default",
+      "href": "https://open-svgify.vercel.app/"
+    }
+  ],
+  "jsonLd": "      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"Svgify\",\n        \"applicationCategory\": \"DesignApplication\",\n        \"operatingSystem\": \"Qualquer navegador moderno\",\n        \"url\": \"https://open-svgify.vercel.app/pt\",\n        \"inLanguage\": \"pt-BR\",\n        \"description\": \"Converte imagens PNG, JPG, WEBP, GIF, BMP e AVIF em SVG limpo e editável, inteiro no navegador.\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"BRL\"\n        },\n        \"featureList\": [\n          \"Conversão de PNG para SVG\",\n          \"Conversão de JPG para SVG\",\n          \"Conversão de WEBP para SVG\",\n          \"Conversão de GIF para SVG\",\n          \"Conversão de BMP para SVG\",\n          \"Conversão de AVIF para SVG\",\n          \"Roda localmente no navegador\",\n          \"Sem upload, sem conta e sem marca d'água\"\n        ]\n      }",
+  "h1": "Converta sua imagem em SVG",
+  "lede": "Qualquer formato: PNG, JPG, WEBP, GIF, BMP ou AVIF. Solte uma imagem e baixe um SVG editável. Ela é vetorizada no seu computador: nada é enviado e não precisa de conta.",
+  "footer": "Roda inteiro no seu navegador com o Inkvec (Apache-2.0). Sem upload e sem conta."
+}

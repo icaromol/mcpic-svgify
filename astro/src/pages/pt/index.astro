@@ -1,0 +1,7 @@
+---
+import LandingLayout from "../../layouts/landing-layout.astro";
+import page from "../../content/pt/index.json";
+import body from "../../content/pt/index.html?raw";
+---
+
+<LandingLayout {...page} body={body} />

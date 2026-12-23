@@ -9,7 +9,7 @@ import { chromium } from "@playwright/test";
 
 const base = process.env.BASE ?? "http://localhost:4173";
 // A page in another language gives result screenshots in that language:
-// BASE=http://localhost:4173/converta-logo-pra-svg SUFFIX=-pt
+// BASE=http://localhost:4173/pt/converta-logo-pra-svg SUFFIX=-pt
 const suffix = process.env.SUFFIX ?? "";
 const dir = fileURLToPath(new URL("../art/", import.meta.url));
 mkdirSync(`${dir}out`, { recursive: true });

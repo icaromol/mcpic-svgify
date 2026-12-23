@@ -9,16 +9,17 @@ import { expect, test } from "@playwright/test";
 
 const pages = [
   "/",
+  "/pt/",
   "/png-to-svg/",
   "/vectorize-logo/",
   "/svg-converter/",
   "/image-to-svg/",
   "/vs/pngtosvg/",
-  "/converta-logo-pra-svg/",
-  "/verificar-privacidade/",
+  "/pt/converta-logo-pra-svg/",
+  "/pt/verificar-privacidade/",
   "/privacy-check/",
-  "/converter-png-para-svg/",
-  "/transformar-imagem-em-svg/",
+  "/pt/converter-png-para-svg/",
+  "/pt/transformar-imagem-em-svg/",
 ];
 
 const viewports = [

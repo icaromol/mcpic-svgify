@@ -2,11 +2,11 @@
   "lang": "pt-BR",
   "title": "Confira a privacidade do Svgify você mesmo | Svgify",
   "description": "Confira você mesmo se o Svgify envia sua imagem: solte um arquivo numa janela privada e veja a aba Network. O que a checagem prova e o que não prova.",
-  "canonical": "https://open-svgify.vercel.app/verificar-privacidade",
+  "canonical": "https://open-svgify.vercel.app/pt/verificar-privacidade",
   "hreflang": [
     {
       "lang": "pt-BR",
-      "href": "https://open-svgify.vercel.app/verificar-privacidade"
+      "href": "https://open-svgify.vercel.app/pt/verificar-privacidade"
     },
     {
       "lang": "en",

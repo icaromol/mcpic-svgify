@@ -3,7 +3,7 @@
 
 usage: check_pagina.py <html> --slug <slug> --termo <termo-alvo> --gemea <slug-en> [--min-palavras N --max-palavras N]
 
-Reads the HTML Astro emits, not the source: run it on dist/<slug>.html after `pnpm build`.
+Reads the HTML Astro emits, not the source: run it on dist/pt/<slug>.html after `pnpm build`.
 Not part of CI. Run it by hand on the four PT pages (see docs/tooling.md).
 """
 import argparse, html, pathlib, re, sys
@@ -57,7 +57,7 @@ elif a.termo.lower() not in re.sub(r"<[^>]+>", "", h1s[0]).lower() and a.termo.s
     erros.append(f"<h1> sem o termo-alvo: {h1s[0].strip()!r}")
 elif re.sub(r"<[^>]+>|\s+", "", h1s[0]).isupper(): erros.append("<h1> escrito em CAIXA ALTA no HTML")
 
-url = f"{BASE}/{a.slug}"
+url = f"{BASE}/pt/{a.slug}"
 if tag(r'<link rel="canonical" href="(.*?)"') != url: erros.append(f"canonical deve ser {url}")
 alts = dict(re.findall(r'<link rel="alternate" hreflang="(.*?)" href="(.*?)"', s))
 esperado = {"pt-BR": url, "en": f"{BASE}/{a.gemea}", "x-default": f"{BASE}/{a.gemea}"}

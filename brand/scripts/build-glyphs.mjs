@@ -53,7 +53,8 @@ async function main() {
     ? files
     : [
         "astro/src/pages/index.astro",
-        "astro/src/content/converta-logo-pra-svg.html",
+        "astro/src/content/pt/converta-logo-pra-svg.html",
+        "astro/src/content/pt/index.html",
       ];
   const glyphs = JSON.parse(await readFile(`${root}brand/glyphs.json`, "utf8"));
   let stale = 0;

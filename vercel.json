@@ -3,6 +3,28 @@
   "framework": "vite",
   "buildCommand": "pnpm build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/converta-logo-pra-svg",
+      "destination": "/pt/converta-logo-pra-svg",
+      "statusCode": 301
+    },
+    {
+      "source": "/verificar-privacidade",
+      "destination": "/pt/verificar-privacidade",
+      "statusCode": 301
+    },
+    {
+      "source": "/converter-png-para-svg",
+      "destination": "/pt/converter-png-para-svg",
+      "statusCode": 301
+    },
+    {
+      "source": "/transformar-imagem-em-svg",
+      "destination": "/pt/transformar-imagem-em-svg",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     {
       "source": "/png-to-svg",
@@ -29,20 +51,24 @@
       "destination": "/vs/pngtosvg.html"
     },
     {
-      "source": "/converta-logo-pra-svg",
-      "destination": "/converta-logo-pra-svg.html"
+      "source": "/pt/converta-logo-pra-svg",
+      "destination": "/pt/converta-logo-pra-svg.html"
     },
     {
-      "source": "/verificar-privacidade",
-      "destination": "/verificar-privacidade.html"
+      "source": "/pt/verificar-privacidade",
+      "destination": "/pt/verificar-privacidade.html"
     },
     {
-      "source": "/converter-png-para-svg",
-      "destination": "/converter-png-para-svg.html"
+      "source": "/pt/converter-png-para-svg",
+      "destination": "/pt/converter-png-para-svg.html"
     },
     {
-      "source": "/transformar-imagem-em-svg",
-      "destination": "/transformar-imagem-em-svg.html"
+      "source": "/pt/transformar-imagem-em-svg",
+      "destination": "/pt/transformar-imagem-em-svg.html"
+    },
+    {
+      "source": "/pt",
+      "destination": "/pt.html"
     }
   ],
   "headers": [

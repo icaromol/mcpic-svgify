@@ -1,4 +1,4 @@
-// Proves the HTML comparison can fail: runs the real CLI on a page that must pass and on five
+// Proves the HTML comparison can fail: runs the real CLI on a page that must pass and on nine
 // copies, each with one planted defect. A comparison that was never seen failing proves nothing.
 import { spawnSync } from "node:child_process";
 import {
@@ -10,7 +10,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { PAGES } from "./compare-html.mjs";
+import { moveToPt, PAGES } from "./compare-html.mjs";
 
 const referenceDir = process.argv[2];
 if (!referenceDir) {
@@ -20,10 +20,8 @@ if (!referenceDir) {
   process.exit(2);
 }
 
-const source = readFileSync(
-  join(referenceDir, "pages", "vectorize-logo", "index.html"),
-  "utf8",
-);
+const read = (page) =>
+  readFileSync(join(referenceDir, `${page.replace(/^pt\//, "")}.html`), "utf8");
 
 const mustHave = (text, needle) => {
   if (!text.includes(needle))
@@ -31,11 +29,13 @@ const mustHave = (text, needle) => {
   return needle;
 };
 
+const PT = "pt/verificar-privacidade";
 const cases = [
-  ["passes: identical page", 0, (html) => html],
+  ["passes: identical pages", 0, "vectorize-logo", (html) => html],
   [
     "fails: one word changed in the text",
     1,
+    "vectorize-logo",
     (html) =>
       html.replace(
         mustHave(html, "scales without blur"),
@@ -45,11 +45,13 @@ const cases = [
   [
     "fails: one class removed",
     1,
+    "vectorize-logo",
     (html) => html.replace(mustHave(html, 'class="prose"'), ""),
   ],
   [
     "fails: a link points somewhere else",
     1,
+    "vectorize-logo",
     (html) =>
       html.replace(
         mustHave(html, 'href="/png-to-svg"'),
@@ -59,6 +61,7 @@ const cases = [
   [
     "fails: one section less",
     1,
+    "vectorize-logo",
     (html) => {
       const start = html.indexOf(
         mustHave(
@@ -73,10 +76,57 @@ const cases = [
   [
     "fails: one hreflang more",
     1,
+    "vectorize-logo",
     (html) =>
       html.replace(
         mustHave(html, '<link rel="alternate" hreflang="x-default"'),
         '<link rel="alternate" hreflang="es" href="https://open-svgify.vercel.app/x" /><link rel="alternate" hreflang="x-default"',
+      ),
+  ],
+  [
+    "fails: one word changed in a Portuguese page",
+    1,
+    PT,
+    (html) =>
+      html.replace(
+        mustHave(html, "Vetorizar logo em SVG"),
+        "Vetorizar logos em SVG",
+      ),
+  ],
+  [
+    "fails: canonical of a Portuguese page without /pt/",
+    1,
+    PT,
+    (html) =>
+      html.replace(
+        mustHave(
+          html,
+          '<link rel="canonical" href="https://open-svgify.vercel.app/pt/verificar-privacidade"',
+        ),
+        '<link rel="canonical" href="https://open-svgify.vercel.app/verificar-privacidade"',
+      ),
+  ],
+  [
+    "fails: hreflang pt-BR still points at the old url",
+    1,
+    PT,
+    (html) =>
+      html.replace(
+        mustHave(
+          html,
+          'hreflang="pt-BR" href="https://open-svgify.vercel.app/pt/verificar-privacidade"',
+        ),
+        'hreflang="pt-BR" href="https://open-svgify.vercel.app/verificar-privacidade"',
+      ),
+  ],
+  [
+    "fails: an internal link to a Portuguese page forgot /pt/",
+    1,
+    PT,
+    (html) =>
+      html.replace(
+        mustHave(html, 'href="/pt/converta-logo-pra-svg"'),
+        'href="/converta-logo-pra-svg"',
       ),
   ],
 ];
@@ -85,19 +135,13 @@ const root = mkdtempSync(join(tmpdir(), "compare-html-"));
 let wrong = 0;
 try {
   let n = 0;
-  for (const [name, expected, mutate] of cases) {
+  for (const [name, expected, target, mutate] of cases) {
     const candidate = join(root, String(n++));
     for (const page of PAGES) {
       const path = join(candidate, `${page}.html`);
       mkdirSync(dirname(path), { recursive: true });
-      const original = readFileSync(
-        join(referenceDir, "pages", page, "index.html"),
-        "utf8",
-      );
-      writeFileSync(
-        path,
-        page === "vectorize-logo" ? mutate(source) : original,
-      );
+      const original = moveToPt(read(page));
+      writeFileSync(path, page === target ? mutate(original) : original);
     }
     const { status } = spawnSync(
       process.execPath,

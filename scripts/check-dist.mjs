@@ -85,16 +85,16 @@ if (broken.length > 0) {
 }
 console.log(`Dist check passed: ${rewrites.length} rewrite targets exist.`);
 
-// Ten landing pages plus the home. A page that stops being emitted would otherwise pass every check.
+// Ten landing pages plus the two homes (EN and PT). A page that stops being emitted would otherwise pass every check.
 const pages = [...files(DIST)].filter((path) => path.endsWith(".html")).length;
-if (pages !== 11) {
-  console.error(`Expected 11 HTML pages in ${DIST}/, found ${pages}.`);
+if (pages !== 12) {
+  console.error(`Expected 12 HTML pages in ${DIST}/, found ${pages}.`);
   process.exit(1);
 }
 console.log(`Dist check passed: ${pages} HTML pages.`);
 
 // Astro turns a short <script> or <style> in a .astro file into inline code that the CSP only
-// blocks in production. Fail here instead, on the HTML Astro emitted (all 11 pages).
+// blocks in production. Fail here instead, on the HTML Astro emitted (all 12 pages).
 const inline = spawnSync(process.execPath, ["scripts/check-inline.mjs", DIST], {
   stdio: "inherit",
 });

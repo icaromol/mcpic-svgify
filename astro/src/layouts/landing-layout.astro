@@ -15,7 +15,7 @@ interface Props {
   jsonLd?: string;
   h1: string;
   lede: string;
-  note: string;
+  note?: string;
   footer: string;
   body: string;
 }
@@ -34,7 +34,7 @@ const { hreflang = [], jsonLd, h1, lede, note, footer, body, ...head } = Astro.p
         <header class="hero">
           <h1 set:html={h1} />
           <p class="lede" set:html={lede} />
-          <p class="note" set:html={note} />
+          {note && <p class="note" set:html={note} />}
         </header>
 
         <div id="app">

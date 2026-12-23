@@ -4,16 +4,17 @@ import { expect, test } from "@playwright/test";
 // Q-005: WCAG 2.1 AA, checked with axe on the home page and every SEO page.
 const pages = [
   "/",
+  "/pt/",
   "/png-to-svg/",
   "/vectorize-logo/",
   "/svg-converter/",
   "/image-to-svg/",
   "/vs/pngtosvg/",
-  "/converta-logo-pra-svg/",
-  "/verificar-privacidade/",
+  "/pt/converta-logo-pra-svg/",
+  "/pt/verificar-privacidade/",
   "/privacy-check/",
-  "/converter-png-para-svg/",
-  "/transformar-imagem-em-svg/",
+  "/pt/converter-png-para-svg/",
+  "/pt/transformar-imagem-em-svg/",
 ];
 
 for (const path of pages) {

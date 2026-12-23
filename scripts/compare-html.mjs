@@ -1,4 +1,7 @@
 // node scripts/compare-html.mjs <reference-dir> <candidate-dir>
+// The reference is a build of main (flat layout: <slug>.html). The four Portuguese pages moved to
+// pt/<slug>.html, so before comparing, their old URLs in the reference (canonical, hreflang, internal
+// links, JSON-LD url) are rewritten to the /pt/ URLs. A candidate that forgot a prefix still fails.
 // Proves that two builds emit the same pages. Every page is tokenized into tags (attributes
 // sorted), text (whitespace collapsed) and comments, then compared token by token. The body is
 // compared in order. The head is compared as a sorted set: the order of <meta> and <link> there
@@ -8,6 +11,13 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+export const PT_SLUGS = [
+  "converta-logo-pra-svg",
+  "verificar-privacidade",
+  "converter-png-para-svg",
+  "transformar-imagem-em-svg",
+];
+
 export const PAGES = [
   "png-to-svg",
   "vectorize-logo",
@@ -15,11 +25,23 @@ export const PAGES = [
   "svg-converter",
   "image-to-svg",
   "vs/pngtosvg",
-  "converta-logo-pra-svg",
-  "verificar-privacidade",
-  "converter-png-para-svg",
-  "transformar-imagem-em-svg",
+  ...PT_SLUGS.map((slug) => `pt/${slug}`),
 ];
+
+/** Rewrites the old Portuguese URLs of a main build to the /pt/ ones the candidate must have. */
+export function moveToPt(html) {
+  return PT_SLUGS.reduce(
+    (text, slug) =>
+      text.replace(
+        new RegExp(
+          String.raw`(https://open-svgify\.vercel\.app/|href="/)${slug}(?![\w-])`,
+          "g",
+        ),
+        `$1pt/${slug}`,
+      ),
+    html,
+  );
+}
 
 const RAW_TEXT = new Set(["script", "style"]);
 const TOKEN =
@@ -190,7 +212,10 @@ function main() {
   let failed = 0;
   console.log("page | differences");
   for (const page of PAGES) {
-    const referencePath = join(referenceDir, "pages", page, "index.html");
+    const referencePath = join(
+      referenceDir,
+      `${page.replace(/^pt\//, "")}.html`,
+    );
     const candidatePath = join(candidateDir, `${page}.html`);
     if (!existsSync(referencePath) || !existsSync(candidatePath)) {
       console.log(`${page} | MISSING ${referencePath} or ${candidatePath}`);
@@ -198,7 +223,7 @@ function main() {
       continue;
     }
     const problems = compare(
-      readFileSync(referencePath, "utf8"),
+      moveToPt(readFileSync(referencePath, "utf8")),
       readFileSync(candidatePath, "utf8"),
     );
     console.log(`${page} | ${problems.length}`);

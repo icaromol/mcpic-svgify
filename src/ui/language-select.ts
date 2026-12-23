@@ -2,13 +2,14 @@
 // moves a landing page to its twin; any other page falls back to the logo pair.
 
 export const LANGUAGE_PAIRS = [
-  { en: "/vectorize-logo", pt: "/converta-logo-pra-svg" },
-  { en: "/png-to-svg", pt: "/converter-png-para-svg" },
-  { en: "/image-to-svg", pt: "/transformar-imagem-em-svg" },
-  { en: "/privacy-check", pt: "/verificar-privacidade" },
+  { en: "/", pt: "/pt" },
+  { en: "/vectorize-logo", pt: "/pt/converta-logo-pra-svg" },
+  { en: "/png-to-svg", pt: "/pt/converter-png-para-svg" },
+  { en: "/image-to-svg", pt: "/pt/transformar-imagem-em-svg" },
+  { en: "/privacy-check", pt: "/pt/verificar-privacidade" },
 ] as const;
 
-const DEFAULT_PAIR = LANGUAGE_PAIRS[0];
+const DEFAULT_PAIR = LANGUAGE_PAIRS[1];
 
 const locales = [
   { id: "en", label: "EN" },

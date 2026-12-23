@@ -24,11 +24,12 @@ const landingPages = [
   { path: "/png-to-svg/", title: "PNG to SVG" },
   { path: "/vectorize-logo/", title: "Vectorize a Logo" },
   { path: "/vs/pngtosvg/", title: "Svgify vs pngtosvg.com" },
-  { path: "/converta-logo-pra-svg/", title: "Vetorizar logo" },
-  { path: "/verificar-privacidade/", title: "Confira a privacidade" },
+  { path: "/pt/", title: "converta sua imagem em SVG" },
+  { path: "/pt/converta-logo-pra-svg/", title: "Vetorizar logo" },
+  { path: "/pt/verificar-privacidade/", title: "Confira a privacidade" },
   { path: "/privacy-check/", title: "Check Svgify.s Privacy" },
-  { path: "/converter-png-para-svg/", title: "Converter PNG" },
-  { path: "/transformar-imagem-em-svg/", title: "Transformar imagem" },
+  { path: "/pt/converter-png-para-svg/", title: "Converter PNG" },
+  { path: "/pt/transformar-imagem-em-svg/", title: "Transformar imagem" },
 ];
 
 for (const { path, title } of landingPages) {
@@ -84,16 +85,17 @@ test("the MCP card says it is in development and links the spec", async ({
 test("no page claims there is no analytics or tracking", async ({ page }) => {
   for (const path of [
     "/",
+    "/pt/",
     "/png-to-svg/",
     "/vectorize-logo/",
     "/svg-converter/",
     "/image-to-svg/",
     "/vs/pngtosvg/",
-    "/converta-logo-pra-svg/",
-    "/verificar-privacidade/",
+    "/pt/converta-logo-pra-svg/",
+    "/pt/verificar-privacidade/",
     "/privacy-check/",
-    "/converter-png-para-svg/",
-    "/transformar-imagem-em-svg/",
+    "/pt/converter-png-para-svg/",
+    "/pt/transformar-imagem-em-svg/",
   ]) {
     await page.goto(path);
     await expect(page.locator("body"), path).not.toContainText(

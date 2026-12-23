@@ -21,7 +21,8 @@
     "size": "size-limit",
     "prepare": "husky",
     "check:astro": "pnpm --filter svgify-astro check",
-    "check:inline": "node scripts/check-inline.selftest.mjs"
+    "check:inline": "node scripts/check-inline.selftest.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

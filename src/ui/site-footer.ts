@@ -4,12 +4,13 @@ const guides = [
   { href: "/svg-converter", label: "SVG converter" },
   { href: "/image-to-svg", label: "Image to SVG" },
   { href: "/vs/pngtosvg", label: "Svgify vs pngtosvg" },
-  { href: "/converta-logo-pra-svg", label: "Logo pra SVG (PT)" },
+  { href: "/pt", label: "Svgify em português (PT)" },
+  { href: "/pt/converta-logo-pra-svg", label: "Logo pra SVG (PT)" },
   { href: "/privacy-check", label: "Privacy check" },
-  { href: "/verificar-privacidade", label: "Verificar privacidade (PT)" },
-  { href: "/converter-png-para-svg", label: "Converter PNG para SVG (PT)" },
+  { href: "/pt/verificar-privacidade", label: "Verificar privacidade (PT)" },
+  { href: "/pt/converter-png-para-svg", label: "Converter PNG para SVG (PT)" },
   {
-    href: "/transformar-imagem-em-svg",
+    href: "/pt/transformar-imagem-em-svg",
     label: "Transformar imagem em SVG (PT)",
   },
 ];
