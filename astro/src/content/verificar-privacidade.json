@@ -1,0 +1,24 @@
+{
+  "lang": "pt-BR",
+  "title": "Confira a privacidade do Svgify você mesmo | Svgify",
+  "description": "Confira você mesmo se o Svgify envia sua imagem: solte um arquivo numa janela privada e veja a aba Network. O que a checagem prova e o que não prova.",
+  "canonical": "https://open-svgify.vercel.app/verificar-privacidade",
+  "hreflang": [
+    {
+      "lang": "pt-BR",
+      "href": "https://open-svgify.vercel.app/verificar-privacidade"
+    },
+    {
+      "lang": "en",
+      "href": "https://open-svgify.vercel.app/privacy-check"
+    },
+    {
+      "lang": "x-default",
+      "href": "https://open-svgify.vercel.app/privacy-check"
+    }
+  ],
+  "h1": "Confira a privacidade você mesmo",
+  "lede": "Um teste, no seu próprio navegador: solte uma imagem no Svgify e olhe a aba Network. Nenhuma requisição deveria levar a sua imagem. Isso cobre só a sua sessão.",
+  "note": "Uma janela privada, as ferramentas do desenvolvedor e uma imagem.",
+  "footer": "Roda inteiro no seu navegador. Sem upload e sem conta. <a href=\"/\">Voltar ao conversor</a>."
+}

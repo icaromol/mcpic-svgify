@@ -1,47 +1,3 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Confira você mesmo se o Svgify envia sua imagem: solte um arquivo numa janela privada e veja a aba Network. O que a checagem prova e o que não prova."
-    />
-    <link rel="canonical" href="https://open-svgify.vercel.app/verificar-privacidade" />
-    <link rel="alternate" hreflang="pt-BR" href="https://open-svgify.vercel.app/verificar-privacidade" />
-    <link rel="alternate" hreflang="en" href="https://open-svgify.vercel.app/privacy-check" />
-    <link rel="alternate" hreflang="x-default" href="https://open-svgify.vercel.app/privacy-check" />
-    <title>Confira a privacidade do Svgify você mesmo | Svgify</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script src="/theme-init.js"></script>
-  </head>
-  <body>
-    <div class="page">
-      <div id="site-top" class="wrap"></div>
-
-      <main>
-        <div class="hero-grid wrap">
-          <header class="hero">
-            <h1>Confira a privacidade você mesmo</h1>
-            <p class="lede">
-              Um teste, no seu próprio navegador: solte uma imagem no Svgify e
-              olhe a aba Network. Nenhuma requisição deveria levar a sua imagem.
-              Isso cobre só a sua sessão.
-            </p>
-            <p class="note">
-              Uma janela privada, as ferramentas do desenvolvedor e uma imagem.
-            </p>
-          </header>
-
-          <div id="app">
-            <div id="converter"></div>
-          </div>
-        </div>
-
-        <div class="copy wrap">
           <section class="ruled" aria-labelledby="o-teste">
             <div class="section-head">
               <h2 id="o-teste">O teste</h2>
@@ -155,17 +111,3 @@
               </p>
             </div>
           </section>
-        </div>
-      </main>
-
-      <footer class="site-footer wrap">
-        <div id="site-footer-nav"></div>
-        <p class="footer-note">
-          Roda inteiro no seu navegador. Sem upload e sem conta. <a href="/">Voltar ao conversor</a>.
-        </p>
-      </footer>
-    </div>
-
-    <script type="module" src="/src/main.ts"></script>
-  </body>
-</html>

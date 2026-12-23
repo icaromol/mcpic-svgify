@@ -1,0 +1,53 @@
+---
+import BaseLayout from "./base-layout.astro";
+
+interface Hreflang {
+  lang: string;
+  href: string;
+}
+
+interface Props {
+  lang: string;
+  title: string;
+  description: string;
+  canonical: string;
+  hreflang?: Hreflang[];
+  jsonLd?: string;
+  h1: string;
+  lede: string;
+  note: string;
+  footer: string;
+  body: string;
+}
+
+const { hreflang = [], jsonLd, h1, lede, note, footer, body, ...head } = Astro.props;
+---
+
+<BaseLayout {...head}>
+  {hreflang.map((alt) => <link slot="head" rel="alternate" hreflang={alt.lang} href={alt.href} />)}
+  {jsonLd && <script is:inline type="application/ld+json" slot="head" set:html={jsonLd} />}
+  <div class="page">
+    <div id="site-top" class="wrap"></div>
+
+    <main>
+      <div class="hero-grid wrap">
+        <header class="hero">
+          <h1 set:html={h1} />
+          <p class="lede" set:html={lede} />
+          <p class="note" set:html={note} />
+        </header>
+
+        <div id="app">
+          <div id="converter"></div>
+        </div>
+      </div>
+
+      <div class="copy wrap" set:html={body} />
+    </main>
+
+    <footer class="site-footer wrap">
+      <div id="site-footer-nav"></div>
+      <p class="footer-note" set:html={footer} />
+    </footer>
+  </div>
+</BaseLayout>

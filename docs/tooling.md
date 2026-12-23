@@ -27,13 +27,26 @@ Creating or changing anything on a hosting provider needs the owner's go. Read-o
 - Anything public or outward-facing (a post, a deploy, a domain purchase) waits for the owner's approval.
 - Do not authenticate a server without a task that needs it.
 
-## Astro (home page)
+## Astro (all pages)
 
-The home page is built by Astro (`astro/`, pinned to an exact version). The other pages stay on Vite. `pnpm build` runs Vite into `dist/`, Astro into `dist-astro/`, then copies the home HTML and its hashed assets into `dist/`. Asset names carry content hashes, so the two builds cannot collide. Astro will own the rest of the site as it is ported (i18n routing is the reason it is here).
+Every page is built by Astro (`astro/`, pinned to an exact version). `pnpm build` is `astro build`, which writes straight into `dist/`: Vite no longer builds any page and only serves `pnpm preview` and runs Vitest. Astro will own i18n routing as the site grows, which is why it is here.
 
 - Two compilers on purpose: the root uses TypeScript 7, `astro/` uses TypeScript 6, because `astro check` does not run on TypeScript 7. Only `astro/package.json` declares TypeScript 6.
 - `astro check` (`pnpm check:astro`) is the linter for `.astro` files. Biome does not scan them: it reads the frontmatter wrongly and reports variables used by the template as unused. Everything else stays on Biome.
 - Debt, declared: Astro has announced that `astro check` will be discontinued. When it goes, replace it and drop the TypeScript 6 install.
 - Never write an inline `<script>` or `<style>` in a `.astro` file. Astro inlines short ones, and the CSP (`script-src 'self'`, `style-src 'self'`) blocks them in production only. `node scripts/check-dist.mjs` fails the build on any inline code in the Astro output, except the JSON-LD data block.
+- `licenses.md` is emitted by `vite.build.license` in `astro/astro.config.mjs` and `check-dist` requires it: the MIT licence of `@vercel/analytics` requires its notice to ship with the build.
 - Do not use Astro's `security.csp`: the stricter header from Vercel wins over the `<meta>`, so it adds nothing.
-- `astro.config.mjs` sets `build.assets: "assets"` so the `/assets/(.*)` cache rule in `vercel.json` applies, and `cssTarget` so the CSS matches the Vite pages byte for byte.
+- `astro.config.mjs` sets `build.assets: "assets"` so the `/assets/(.*)` cache rule in `vercel.json` applies, and `cssTarget` to Vite's own default targets, because Astro forces `esnext` and that drops the `-webkit-mask` and `light-dark()` fallbacks.
+
+## Landing pages (data and template)
+
+Each of the ten landing pages is `astro/src/content/<slug>.json` (head fields, hero, footer) plus `astro/src/content/<slug>.html` (the sections), and a short route in `astro/src/pages/<slug>.astro` that feeds both to `landing-layout.astro`. Plain JSON and raw HTML, not Astro content collections: a collection needs a schema and a loader, and ten pages with one shape need neither. The body is raw HTML because the Markdown renderer drops the `ruled`/`band` classes, `aria-labelledby`, `<span>` and `class="use-steps"` that the CSS depends on, and turns `'` into `’` (smartypants).
+
+- **Markdown only where the normalizer says 0.** Convert a body to Markdown only if `node scripts/compare-html.mjs <build-of-main> dist` still prints 0 differences for that page. Otherwise it stays raw HTML. "It looks the same" is not a result.
+- **Add a page:** copy a `content/<slug>.json` and `.html` and a route, add the rewrite (`/<slug>` to `/<slug>.html`) in `vercel.json`, add the slug to `PAGES` in `scripts/compare-html.mjs`, and bump the page count in `scripts/check-dist.mjs`. `hreflang` and `jsonLd` are optional: `svg-converter` and `vs/pngtosvg` have no `hreflang` on purpose.
+- **New page, other lists:** a new page also goes in `public/sitemap.xml` and in the manual page lists of the e2e specs (`a11y`, `design`, `hreflang`); nothing fails if you forget them.
+- **Compare against main:** build `origin/main` into a directory, then `node scripts/compare-html.mjs <that dist> dist`. It tokenizes both, sorts attributes, collapses whitespace and compares the body in order. The only accepted differences are the hashed script and stylesheet names and `crossorigin`. `node scripts/compare-html.selftest.mjs <that dist>` shows it failing on a changed word, a removed class, another `href`, a missing section and an extra `hreflang`.
+- **PT page check:** `python3 scripts/check-pagina-pt.py dist/<slug>.html --slug <slug> --termo "<term>" --gemea <en-slug>`. It is not in CI: run it by hand on the four PT pages. It reads the emitted HTML, so it looks for the `/assets/*.js` bundle where it used to look for `/src/main.ts`.
+- **Glyphs:** `brand/scripts/build-glyphs.mjs` rewrites the `<!-- glyph:... -->` blocks in `content/converta-logo-pra-svg.html` and in the home page. `pnpm glyphs:check` fails on a stale block.
+- **Trailing slash:** `/<slug>/` returns 404 on Vercel, as it did before the port. `pnpm preview` strips the slash, so the e2e specs that open `/<slug>/` do not see it.

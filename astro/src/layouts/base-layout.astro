@@ -18,7 +18,7 @@ const { title, description, canonical, lang, verification } = Astro.props;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {verification && <meta name="google-site-verification" content={verification} />}
-    <title>{title}</title>
+    <title set:html={title} />
     <slot name="head" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />

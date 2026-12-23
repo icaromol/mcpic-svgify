@@ -1,0 +1,24 @@
+{
+  "lang": "en",
+  "title": "Check Svgify's Privacy Yourself | Svgify",
+  "description": "Check Svgify's privacy claim yourself: drop an image in a private window and look at the Network tab. What the check proves, and what it does not.",
+  "canonical": "https://open-svgify.vercel.app/privacy-check",
+  "hreflang": [
+    {
+      "lang": "en",
+      "href": "https://open-svgify.vercel.app/privacy-check"
+    },
+    {
+      "lang": "pt-BR",
+      "href": "https://open-svgify.vercel.app/verificar-privacidade"
+    },
+    {
+      "lang": "x-default",
+      "href": "https://open-svgify.vercel.app/privacy-check"
+    }
+  ],
+  "h1": "Check the privacy claim yourself",
+  "lede": "One test, in your own browser: drop an image into Svgify and watch the Network tab. No request should carry your image. That covers only your session.",
+  "note": "A private window, your browser's developer tools and one image.",
+  "footer": "Runs entirely in your browser. No upload, no account. <a href=\"/\">Back to the converter</a>."
+}

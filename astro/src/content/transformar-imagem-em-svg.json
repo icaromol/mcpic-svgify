@@ -1,0 +1,24 @@
+{
+  "lang": "pt-BR",
+  "title": "Transformar imagem em SVG grátis, no navegador | Svgify",
+  "description": "Transforme imagem em SVG no navegador. PNG, JPG ou WEBP vira vetor editável, com a contagem de nós à vista. O arquivo não é enviado pra lugar nenhum.",
+  "canonical": "https://open-svgify.vercel.app/transformar-imagem-em-svg",
+  "hreflang": [
+    {
+      "lang": "pt-BR",
+      "href": "https://open-svgify.vercel.app/transformar-imagem-em-svg"
+    },
+    {
+      "lang": "en",
+      "href": "https://open-svgify.vercel.app/image-to-svg"
+    },
+    {
+      "lang": "x-default",
+      "href": "https://open-svgify.vercel.app/image-to-svg"
+    }
+  ],
+  "h1": "Transformar imagem em SVG",
+  "lede": "Um logo que chegou pelo WhatsApp, um ícone salvo de um site, um desenho escaneado. Tudo isso é imagem feita de pixels. Solta o arquivo aqui e o Svgify redesenha a imagem com formas, que é do que um SVG é feito. A imagem é vetorizada no seu navegador e não é enviada pra servidor nenhum.",
+  "note": "PNG, JPG, WEBP, GIF, BMP ou AVIF vira SVG. Direto nesta aba.",
+  "footer": "A imagem é vetorizada aqui no seu navegador, com o Inkvec (Apache-2.0), e não sai do seu computador. <a href=\"/\">Voltar ao conversor</a>."
+}

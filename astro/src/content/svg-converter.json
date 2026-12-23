@@ -1,0 +1,10 @@
+{
+  "lang": "en",
+  "title": "SVG Converter for PNG, JPG, WEBP and More | Svgify",
+  "description": "An SVG converter for PNG, JPG, WEBP, GIF, BMP and AVIF images that runs in your browser. Turn a bitmap into editable vector paths with no upload and no account.",
+  "canonical": "https://open-svgify.vercel.app/svg-converter",
+  "h1": "SVG converter",
+  "lede": "Svgify converts PNG, JPG, WEBP, GIF, BMP and AVIF images into SVG by tracing their shapes. The output is a vector file you can scale and edit, not a bitmap wrapped in an SVG tag. Everything runs in the browser, so the image stays on your computer.",
+  "note": "PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your browser.",
+  "footer": "Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no account. <a href=\"/\">Back to the converter</a>."
+}

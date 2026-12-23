@@ -6,7 +6,6 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const DIST = "dist";
-const ASTRO_DIST = "dist-astro";
 
 const FORBIDDEN = [
   "google-analytics",
@@ -71,8 +70,8 @@ if (hits.length > 0) {
 }
 console.log(`Dist check passed: ${scanned} files, no analytics references.`);
 
-// Vite emits nested inputs at pages/<name>/index.html, so a rewrite pointing at
-// a path that does not exist only breaks in production, not in the build.
+// Astro emits one <route>.html per page (build.format "file"). A rewrite pointing at a file
+// that does not exist only breaks in production, not in the build.
 const rewrites = JSON.parse(readFileSync("vercel.json", "utf8")).rewrites ?? [];
 const broken = rewrites
   .map((rewrite) => rewrite.destination)
@@ -86,11 +85,32 @@ if (broken.length > 0) {
 }
 console.log(`Dist check passed: ${rewrites.length} rewrite targets exist.`);
 
-// The home page comes from Astro, which turns a short <script> or <style> in a .astro file into
-// inline code that the CSP only blocks in production. Fail here instead, on the HTML Astro emitted.
-const inline = spawnSync(
-  process.execPath,
-  ["scripts/check-inline.mjs", ASTRO_DIST],
-  { stdio: "inherit" },
-);
+// Ten landing pages plus the home. A page that stops being emitted would otherwise pass every check.
+const pages = [...files(DIST)].filter((path) => path.endsWith(".html")).length;
+if (pages !== 11) {
+  console.error(`Expected 11 HTML pages in ${DIST}/, found ${pages}.`);
+  process.exit(1);
+}
+console.log(`Dist check passed: ${pages} HTML pages.`);
+
+// Astro turns a short <script> or <style> in a .astro file into inline code that the CSP only
+// blocks in production. Fail here instead, on the HTML Astro emitted (all 11 pages).
+const inline = spawnSync(process.execPath, ["scripts/check-inline.mjs", DIST], {
+  stdio: "inherit",
+});
 if (inline.status !== 0) process.exit(inline.status ?? 1);
+
+// The MIT licence of @vercel/analytics (bundled into the client script) requires its notice to ship
+// with the build. Vite only emits it when vite.build.license is set in astro/astro.config.mjs.
+const LICENSES = join(DIST, "licenses.md");
+const licenses = existsSync(LICENSES) ? readFileSync(LICENSES, "utf8") : "";
+const missing = ["@vercel/analytics", "Permission is hereby granted"].filter(
+  (needle) => !licenses.includes(needle),
+);
+if (missing.length > 0) {
+  console.error(
+    `${LICENSES} is missing or incomplete (lacks: ${missing.join(", ")}). Set vite.build.license in astro/astro.config.mjs.`,
+  );
+  process.exit(1);
+}
+console.log(`Dist check passed: ${LICENSES} carries the third-party licences.`);

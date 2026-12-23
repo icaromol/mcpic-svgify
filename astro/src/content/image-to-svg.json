@@ -1,0 +1,24 @@
+{
+  "lang": "en",
+  "title": "Image to SVG Converter in Your Browser | Svgify",
+  "description": "Convert an image to SVG in your browser. PNG, JPG, WEBP, GIF, BMP and AVIF become editable vector paths, with no upload and no account. Learn which images convert well.",
+  "canonical": "https://open-svgify.vercel.app/image-to-svg",
+  "hreflang": [
+    {
+      "lang": "en",
+      "href": "https://open-svgify.vercel.app/image-to-svg"
+    },
+    {
+      "lang": "pt-BR",
+      "href": "https://open-svgify.vercel.app/transformar-imagem-em-svg"
+    },
+    {
+      "lang": "x-default",
+      "href": "https://open-svgify.vercel.app/image-to-svg"
+    }
+  ],
+  "h1": "Image to SVG converter",
+  "lede": "An image is a grid of pixels. An SVG is a list of shapes. Converting one to the other means tracing the shapes in the image and writing them as paths. Svgify does that in your browser for PNG, JPG, WEBP, GIF, BMP and AVIF files, and it tells you how many nodes the result has.",
+  "note": "PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your browser.",
+  "footer": "Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no account. <a href=\"/\">Back to the converter</a>."
+}

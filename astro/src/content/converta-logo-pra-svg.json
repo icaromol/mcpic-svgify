@@ -1,0 +1,25 @@
+{
+  "lang": "pt-BR",
+  "title": "Vetorizar logo em SVG, grátis, no navegador | Svgify",
+  "description": "Vetorize seu logo em SVG editável, no navegador. PNG, JPG, WEBP, GIF, BMP ou AVIF vira vetor com poucos nós. Sem upload, sem conta, sem marca d'água.",
+  "canonical": "https://open-svgify.vercel.app/converta-logo-pra-svg",
+  "hreflang": [
+    {
+      "lang": "pt-BR",
+      "href": "https://open-svgify.vercel.app/converta-logo-pra-svg"
+    },
+    {
+      "lang": "en",
+      "href": "https://open-svgify.vercel.app/vectorize-logo"
+    },
+    {
+      "lang": "x-default",
+      "href": "https://open-svgify.vercel.app/vectorize-logo"
+    }
+  ],
+  "jsonLd": "      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"Svgify: converta seu logo pra SVG\",\n        \"applicationCategory\": \"DesignApplication\",\n        \"operatingSystem\": \"Qualquer navegador moderno\",\n        \"url\": \"https://open-svgify.vercel.app/converta-logo-pra-svg\",\n        \"inLanguage\": \"pt-BR\",\n        \"description\": \"Converte logos PNG, JPG, WEBP, GIF, BMP e AVIF em SVG editável, inteiro no navegador.\",\n        \"offers\": { \"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"BRL\" }\n      }",
+  "h1": "Vetorizar logo em SVG",
+  "lede": "Solta o arquivo do logo e baixa um SVG feito de formas editáveis. PNG, JPG, JPEG, WEBP, GIF, BMP ou AVIF. O logo é vetorizado no seu computador: nada é enviado, não precisa de conta e não tem marca d'água.",
+  "note": "Logo em PNG, JPG ou outro formato vira SVG editável. No navegador.",
+  "footer": "Roda inteiro no seu navegador com o Inkvec (Apache-2.0). Sem upload e sem conta. <a href=\"/\">Voltar ao conversor</a>."
+}

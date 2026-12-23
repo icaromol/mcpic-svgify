@@ -2,12 +2,28 @@
 """Checks a Portuguese SEO landing page of Svgify. Exit 0 = ok, 1 = failed (reasons on stdout).
 
 usage: check_pagina.py <html> --slug <slug> --termo <termo-alvo> --gemea <slug-en> [--min-palavras N --max-palavras N]
+
+Reads the HTML Astro emits, not the source: run it on dist/<slug>.html after `pnpm build`.
+Not part of CI. Run it by hand on the four PT pages (see docs/tooling.md).
 """
 import argparse, html, pathlib, re, sys
 
 BASE = "https://open-svgify.vercel.app"
 # Only figures that already exist in the repo may appear next to "nós".
-NOS_PERMITIDOS = {"16", "1.018", "1018", "150", "500", "27", "1.063", "1063"}
+NOS_PERMITIDOS = {
+    "16", "1.018", "1018", "150", "500", "27", "1.063", "1063",
+    # "este coracao tem 24 nos": astro/src/pages/index.astro ("This heart is 24 nodes").
+    "24",
+    # "cena de pixel art, 99 nos": astro/src/pages/index.astro; also docs/product/backlog.md SVG-62 and
+    # docs/product/specs/mcp-for-agents.md (svgify_trace on the same scene).
+    "99",
+    # Inkvec's mean over 31 logos. Canonical source: research/NUMEROS-CANONICOS.md and
+    # research/NOS-EDITAVEIS.md in the marketing repo (~/dev/marketing, github.com/icaromol/marketing),
+    # an analytic count of anchors. The harness docs/engineering/data/nos-por-logo.csv gives another
+    # number (546,5) because it counts by a different method (docs/engineering/reducao-de-pontos.md).
+    # The published figure follows the canonical source; the two are not comparable.
+    "716",
+}
 PROIBIDO = [r"sem analytics", r"sem rastreamento", r"no analytics", r"no tracking",
             r"co-authored", r"claude", r"chatgpt", r"gerado por ia", r"generated with"]
 
@@ -65,7 +81,8 @@ for rx in PROIBIDO:
     if re.search(rx, texto, re.I) or re.search(rx, s, re.I): erros.append(f"texto proibido: {rx}")
 if "/_vercel" in s or "gtag" in s or "fbq(" in s: erros.append("rastreador no HTML")
 if not re.search(r'<div id="converter"', s): erros.append('falta <div id="converter"> (o conversor)')
-if not re.search(r'src="/src/main\.ts"', s): erros.append("falta o script /src/main.ts")
+# The source pages load /src/main.ts; Astro bundles it, so the emitted HTML points at /assets/<hash>.js.
+if not re.search(r'<script[^>]*type="module"[^>]*src="/assets/[^"]+\.js"', s): erros.append("falta o <script type=module> do bundle em /assets/")
 
 if erros:
     print("FALHA:"); [print(" -", e) for e in erros]; sys.exit(1)

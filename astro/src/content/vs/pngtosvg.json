@@ -1,0 +1,10 @@
+{
+  "lang": "en",
+  "title": "Svgify vs pngtosvg.com: An Honest Comparison",
+  "description": "An honest comparison of Svgify and pngtosvg.com: features, privacy, price and where each tool is the better choice.",
+  "canonical": "https://open-svgify.vercel.app/vs/pngtosvg",
+  "h1": "Svgify vs pngtosvg.com",
+  "lede": "pngtosvg.com has been online since 2018 and offers more features than Svgify. If you need a palette editor, layers for a cutting machine or registration marks for layered cutting, it is the stronger tool. Svgify is built for one thing: producing an SVG with few enough nodes to edit, without uploading the file. This page explains where each one fits.",
+  "note": "PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your browser.",
+  "footer": "Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no account. <a href=\"/\">Back to the converter</a>."
+}

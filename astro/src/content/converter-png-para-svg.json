@@ -1,0 +1,24 @@
+{
+  "lang": "pt-BR",
+  "title": "Converter PNG para SVG grátis, no navegador | Svgify",
+  "description": "Converta PNG em SVG editável, no navegador. Solte o logo ou ícone e baixe um vetor com poucos nós. Sem upload, sem conta, sem marca d'água.",
+  "canonical": "https://open-svgify.vercel.app/converter-png-para-svg",
+  "hreflang": [
+    {
+      "lang": "pt-BR",
+      "href": "https://open-svgify.vercel.app/converter-png-para-svg"
+    },
+    {
+      "lang": "en",
+      "href": "https://open-svgify.vercel.app/png-to-svg"
+    },
+    {
+      "lang": "x-default",
+      "href": "https://open-svgify.vercel.app/png-to-svg"
+    }
+  ],
+  "h1": "Converter PNG para SVG",
+  "lede": "Tem um logo ou um ícone só em PNG e precisa dele em vetor? Solta o arquivo aqui e baixa um SVG feito de formas que dá pra editar. O PNG é vetorizado no seu navegador e não é enviado pra lugar nenhum.",
+  "note": "PNG, JPG, WEBP, GIF, BMP ou AVIF vira SVG. De graça, nesta aba.",
+  "footer": "A vetorização acontece no seu navegador, com o Inkvec (Apache-2.0). O arquivo não sai do seu computador. <a href=\"/\">Voltar ao conversor</a>."
+}

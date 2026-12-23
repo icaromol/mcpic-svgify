@@ -1,0 +1,24 @@
+{
+  "lang": "en",
+  "title": "Vectorize a Logo into Editable SVG | Svgify",
+  "description": "Vectorize a logo into an editable SVG in your browser. Fewer nodes, no upload, no account. See what makes a logo trace well and what to avoid.",
+  "canonical": "https://open-svgify.vercel.app/vectorize-logo",
+  "hreflang": [
+    {
+      "lang": "en",
+      "href": "https://open-svgify.vercel.app/vectorize-logo"
+    },
+    {
+      "lang": "pt-BR",
+      "href": "https://open-svgify.vercel.app/converta-logo-pra-svg"
+    },
+    {
+      "lang": "x-default",
+      "href": "https://open-svgify.vercel.app/vectorize-logo"
+    }
+  ],
+  "h1": "Vectorize a logo",
+  "lede": "Drop a PNG, JPG, WEBP, GIF, BMP or AVIF logo and download an SVG made of editable shapes. The file is traced on your machine, so a client logo is not sent to a server. You get the node count before you download, which tells you whether the result is practical to edit.",
+  "note": "PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your browser.",
+  "footer": "Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no account. <a href=\"/\">Back to the converter</a>."
+}

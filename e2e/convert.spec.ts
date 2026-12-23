@@ -159,7 +159,7 @@ test("accepts an image pasted from the clipboard", async ({
 test("the pt-BR page converts and speaks Portuguese", async ({ page }) => {
   //  has no vercel.json rewrites: /converta-logo-pra-svg/ would fall
   // back to the English home page here, so go to the built file directly.
-  await page.goto("/pages/converta-logo-pra-svg/index.html");
+  await page.goto("/converta-logo-pra-svg");
   await convert(page);
   await expect(page.locator("#download")).toContainText("Baixar sample.svg");
   await expect(page.locator("#details")).toContainText("nós");

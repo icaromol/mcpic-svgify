@@ -6,43 +6,43 @@
   "rewrites": [
     {
       "source": "/png-to-svg",
-      "destination": "/pages/png-to-svg/index.html"
+      "destination": "/png-to-svg.html"
     },
     {
       "source": "/vectorize-logo",
-      "destination": "/pages/vectorize-logo/index.html"
+      "destination": "/vectorize-logo.html"
     },
     {
       "source": "/privacy-check",
-      "destination": "/pages/privacy-check/index.html"
+      "destination": "/privacy-check.html"
     },
     {
       "source": "/svg-converter",
-      "destination": "/pages/svg-converter/index.html"
+      "destination": "/svg-converter.html"
     },
     {
       "source": "/image-to-svg",
-      "destination": "/pages/image-to-svg/index.html"
+      "destination": "/image-to-svg.html"
     },
     {
       "source": "/vs/pngtosvg",
-      "destination": "/pages/vs/pngtosvg/index.html"
+      "destination": "/vs/pngtosvg.html"
     },
     {
       "source": "/converta-logo-pra-svg",
-      "destination": "/pages/converta-logo-pra-svg/index.html"
+      "destination": "/converta-logo-pra-svg.html"
     },
     {
       "source": "/verificar-privacidade",
-      "destination": "/pages/verificar-privacidade/index.html"
+      "destination": "/verificar-privacidade.html"
     },
     {
       "source": "/converter-png-para-svg",
-      "destination": "/pages/converter-png-para-svg/index.html"
+      "destination": "/converter-png-para-svg.html"
     },
     {
       "source": "/transformar-imagem-em-svg",
-      "destination": "/pages/transformar-imagem-em-svg/index.html"
+      "destination": "/transformar-imagem-em-svg.html"
     }
   ],
   "headers": [

@@ -1,0 +1,24 @@
+{
+  "lang": "en",
+  "title": "PNG to SVG Converter: Free and Private | Svgify",
+  "description": "Convert a PNG to SVG in your browser. Drop a logo or icon and download an editable SVG with no upload, no account and no watermark.",
+  "canonical": "https://open-svgify.vercel.app/png-to-svg",
+  "hreflang": [
+    {
+      "lang": "en",
+      "href": "https://open-svgify.vercel.app/png-to-svg"
+    },
+    {
+      "lang": "pt-BR",
+      "href": "https://open-svgify.vercel.app/converter-png-para-svg"
+    },
+    {
+      "lang": "x-default",
+      "href": "https://open-svgify.vercel.app/png-to-svg"
+    }
+  ],
+  "h1": "PNG to SVG converter",
+  "lede": "A PNG is a grid of pixels. An SVG is a set of shapes and paths. Svgify traces the edges in your PNG and writes those paths into an SVG file you can open in Illustrator, Figma or Inkscape. The tracing runs in this tab, so the image is never uploaded.",
+  "note": "PNG, JPG, WEBP, GIF, BMP and AVIF to clean, editable SVG. In your browser.",
+  "footer": "Runs entirely in your browser with Inkvec (Apache-2.0). No upload, no account. <a href=\"/\">Back to the converter</a>."
+}

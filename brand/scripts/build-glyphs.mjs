@@ -51,7 +51,10 @@ async function main() {
   const files = process.argv.slice(2).filter((a) => !a.startsWith("--"));
   const targets = files.length
     ? files
-    : ["astro/src/pages/index.astro", "pages/converta-logo-pra-svg/index.html"];
+    : [
+        "astro/src/pages/index.astro",
+        "astro/src/content/converta-logo-pra-svg.html",
+      ];
   const glyphs = JSON.parse(await readFile(`${root}brand/glyphs.json`, "utf8"));
   let stale = 0;
   for (const file of targets) {

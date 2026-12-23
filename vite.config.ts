@@ -1,13 +1,10 @@
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { pageHeaders } from "./src/security-headers.ts";
 
-const page = (path: string) => fileURLToPath(new URL(path, import.meta.url));
-
-// `vite preview` knows nothing about vercel.json, so /png-to-svg would fall back to the
-// home page and every e2e test on a landing page would silently test the home page.
+// `vite preview` knows nothing about vercel.json, so /png-to-svg would 404 (Astro emits
+// png-to-svg.html) and every e2e test on a landing page would silently test nothing.
 // Apply the same rewrites here so the preview serves what production serves.
 const rewrites: { source: string; destination: string }[] = JSON.parse(
   readFileSync(new URL("./vercel.json", import.meta.url), "utf8"),
@@ -32,27 +29,6 @@ export default defineConfig({
   plugins: [vercelRewrites()],
   // Playwright runs against `vite preview`, so e2e tests run under the real CSP.
   preview: { headers: { ...pageHeaders } },
-  build: {
-    license: { fileName: "licenses.md" },
-    rollupOptions: {
-      input: {
-        "png-to-svg": page("pages/png-to-svg/index.html"),
-        "vectorize-logo": page("pages/vectorize-logo/index.html"),
-        "privacy-check": page("pages/privacy-check/index.html"),
-        "svg-converter": page("pages/svg-converter/index.html"),
-        "image-to-svg": page("pages/image-to-svg/index.html"),
-        "vs-pngtosvg": page("pages/vs/pngtosvg/index.html"),
-        "converta-logo-pra-svg": page("pages/converta-logo-pra-svg/index.html"),
-        "verificar-privacidade": page("pages/verificar-privacidade/index.html"),
-        "converter-png-para-svg": page(
-          "pages/converter-png-para-svg/index.html",
-        ),
-        "transformar-imagem-em-svg": page(
-          "pages/transformar-imagem-em-svg/index.html",
-        ),
-      },
-    },
-  },
   test: {
     include: ["src/**/*.test.ts", "mcp/**/*.test.ts"],
     passWithNoTests: true,

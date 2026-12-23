@@ -7,7 +7,7 @@ test("PT-BR logo landing converts a PNG in the browser", async ({ page }) => {
     if (/^https?:/.test(r.url()) && !r.url().startsWith("http://localhost"))
       requests.push(r.url());
   });
-  await page.goto("/pages/converta-logo-pra-svg/");
+  await page.goto("/converta-logo-pra-svg");
   await expect(page.locator("h1")).toHaveText("Vetorizar logo em SVG");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await page
@@ -25,7 +25,7 @@ test("PT-BR logo landing has the use cases and the MCP card, in Portuguese", asy
   page,
   request,
 }) => {
-  await page.goto("/pages/converta-logo-pra-svg/");
+  await page.goto("/converta-logo-pra-svg");
   await expect(
     page.getByRole("heading", { name: "Use do seu jeito" }),
   ).toBeVisible();

@@ -16,7 +16,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test --project=chromium",
     "test:e2e:all": "playwright test",
-    "build": "node scripts/build.mjs",
+    "build": "pnpm --filter svgify-astro build",
     "preview": "vite preview",
     "size": "size-limit",
     "prepare": "husky",
