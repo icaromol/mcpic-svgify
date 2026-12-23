@@ -12,6 +12,7 @@
       "!**/*.md",
       "!**/*.astro",
       "!.claude",
+      "!docs/engineering/data",
       "!src/vendor",
       "!dist",
       "!dist-astro",
