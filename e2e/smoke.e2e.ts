@@ -80,9 +80,21 @@ test("the MCP card says it is in development and links the spec", async ({
   ).toHaveAttribute("href", /docs\/product\/specs\/mcp-for-agents\.md$/);
 });
 
-// The page ships Vercel Web Analytics (src/main.ts). A privacy claim that says there is
-// no analytics would be false, so the claims and the code are tied together here.
-test("no page claims there is no analytics or tracking", async ({ page }) => {
+// The open code carries no cookies, analytics or telemetry (README). This ties that to
+// what every page really does in the browser.
+test("no page sets cookies, loads analytics or calls another origin", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const origin = new URL(baseURL as string).origin;
+  const unexpected: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.protocol === "blob:" || url.protocol === "data:") return;
+    if (url.origin !== origin || url.pathname.startsWith("/_vercel/"))
+      unexpected.push(url.href);
+  });
   for (const path of [
     "/",
     "/pt/",
@@ -98,10 +110,11 @@ test("no page claims there is no analytics or tracking", async ({ page }) => {
     "/pt/transformar-imagem-em-svg/",
   ]) {
     await page.goto(path);
+    await page.waitForLoadState("networkidle");
     await expect(page.locator("body"), path).not.toContainText(
-      /no analytics|no tracking|sem analytics|sem rastreamento/i,
+      /web analytics|va-disable/i,
     );
   }
-  await page.goto("/");
-  await expect(page.locator("body")).toContainText("Vercel Web Analytics");
+  expect(unexpected).toEqual([]);
+  expect(await context.cookies()).toEqual([]);
 });

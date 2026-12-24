@@ -24,8 +24,7 @@ NOS_PERMITIDOS = {
     # The published figure follows the canonical source; the two are not comparable.
     "716",
 }
-PROIBIDO = [r"sem analytics", r"sem rastreamento", r"no analytics", r"no tracking",
-            r"co-authored", r"claude", r"chatgpt", r"gerado por ia", r"generated with"]
+PROIBIDO = [r"co-authored", r"claude", r"chatgpt", r"gerado por ia", r"generated with"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("arquivo"); ap.add_argument("--slug", required=True)

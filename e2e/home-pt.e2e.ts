@@ -88,13 +88,9 @@ test("the Portuguese home keeps the privacy promise of the English one", async (
   await expect(page.locator(device)).toContainText(
     "nunca sai do seu dispositivo",
   );
-  await expect(page.locator(device)).toContainText("não grava cookies");
   await expect(page.locator(device)).toContainText("Content-Security-Policy");
   await expect(page.locator(device)).toContainText(
     "Isso cobre só a sua sessão",
-  );
-  await expect(page.locator("body")).not.toContainText(
-    /sem analytics|sem rastreamento/i,
   );
 });
 

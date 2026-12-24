@@ -1,15 +1,10 @@
-import { inject } from "@vercel/analytics";
 import { createElement } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
-import { applyOptOutParam, beforeSend } from "./analytics";
 import { SvgEditor } from "./react/svg-editor";
 import { mountFooter } from "./ui/site-footer";
 import { mountHeader } from "./ui/site-header";
 import "./style.css";
-
-applyOptOutParam();
-inject({ beforeSend });
 
 const top = document.getElementById("site-top");
 if (top) mountHeader(top);

@@ -8,7 +8,7 @@ Svgify: convert PNG, JPG, WEBP, GIF, BMP and AVIF images into clean, editable SV
 
 A change belongs here if it serves that purpose.
 
-**Non-goals:** a backend or any server-side processing, accounts, third-party analytics or tracking, watermarks, paid tiers, and vectorizing photos with gradients (the engine is built for flat logos). Batch, API and accounts are on hold until demand shows up (SVG-15).
+**Non-goals:** a backend or any server-side processing, accounts, cookies, analytics or telemetry, watermarks, paid tiers, and vectorizing photos with gradients (the engine is built for flat logos). Batch, API and accounts are on hold until demand shows up (SVG-15).
 
 **Promises a change must keep:** nothing is uploaded (the CSP keeps `connect-src 'self'`), no third-party requests, the initial JS stays inside the size budget, and every accepted format is covered by an end to end test.
 
@@ -46,8 +46,6 @@ pnpm dev
 | `pnpm size` | The bundle budgets, run after a build |
 
 Run the checks before you push.
-
-The site counts page views with Vercel Web Analytics. To keep your own visits out of the count, open any page once with `?va-disable=1` (it is stored in that browser's `localStorage`; `?va-disable=0` turns it off). It has to be done in each browser you use.
 
 ## Branches
 

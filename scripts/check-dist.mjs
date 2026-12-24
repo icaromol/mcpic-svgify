@@ -1,5 +1,4 @@
-// Fails when the production build contains third-party analytics or tracking code.
-// Same-origin Vercel Web Analytics (/_vercel/insights) is allowed on purpose.
+// Fails when the production build contains analytics or tracking code, same-origin included.
 // This keeps an unexpected dependency from adding a tracker silently.
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -29,6 +28,9 @@ const FORBIDDEN = [
   "sentry.io",
   "datadoghq",
   "newrelic",
+  "_vercel/insights",
+  "vercel/analytics",
+  "va-disable",
 ];
 
 function* files(dir) {
@@ -100,11 +102,11 @@ const inline = spawnSync(process.execPath, ["scripts/check-inline.mjs", DIST], {
 });
 if (inline.status !== 0) process.exit(inline.status ?? 1);
 
-// The MIT licence of @vercel/analytics (bundled into the client script) requires its notice to ship
+// The MIT licence of React (bundled into the client script) requires its notice to ship
 // with the build. Vite only emits it when vite.build.license is set in astro/astro.config.mjs.
 const LICENSES = join(DIST, "licenses.md");
 const licenses = existsSync(LICENSES) ? readFileSync(LICENSES, "utf8") : "";
-const missing = ["@vercel/analytics", "Permission is hereby granted"].filter(
+const missing = ["react-dom", "Permission is hereby granted"].filter(
   (needle) => !licenses.includes(needle),
 );
 if (missing.length > 0) {

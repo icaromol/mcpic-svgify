@@ -165,8 +165,7 @@ test("the pt-BR page converts and speaks Portuguese", async ({ page }) => {
   await expect(page.locator("#details")).toContainText("nós");
 });
 
-// Web Analytics is on (#21), so a beacon is expected. The promise that stays true
-// is: the image is never sent, and nothing leaves the site's own origin.
+// The image is never sent, and nothing leaves the page's own origin.
 test("conversion sends no image data and talks only to its own origin", async ({
   page,
   baseURL,

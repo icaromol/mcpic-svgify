@@ -48,7 +48,6 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vercel/analytics": "2.0.1",
     "@vitest/coverage-v8": "5.1.2",
     "husky": "9.1.7",
     "react": "19.3.1",

@@ -35,7 +35,7 @@ Every page is built by Astro (`astro/`, pinned to an exact version). `pnpm build
 - `astro check` (`pnpm check:astro`) is the linter for `.astro` files. Biome does not scan them: it reads the frontmatter wrongly and reports variables used by the template as unused. Everything else stays on Biome.
 - Debt, declared: Astro has announced that `astro check` will be discontinued. When it goes, replace it and drop the TypeScript 6 install.
 - Never write an inline `<script>` or `<style>` in a `.astro` file. Astro inlines short ones, and the CSP (`script-src 'self'`, `style-src 'self'`) blocks them in production only. `node scripts/check-dist.mjs` fails the build on any inline code in the Astro output, except the JSON-LD data block.
-- `licenses.md` is emitted by `vite.build.license` in `astro/astro.config.mjs` and `check-dist` requires it: the MIT licence of `@vercel/analytics` requires its notice to ship with the build.
+- `licenses.md` is emitted by `vite.build.license` in `astro/astro.config.mjs` and `check-dist` requires it: the MIT licence of the bundled React requires its notice to ship with the build.
 - Do not use Astro's `security.csp`: the stricter header from Vercel wins over the `<meta>`, so it adds nothing.
 - `astro.config.mjs` sets `build.assets: "assets"` so the `/assets/(.*)` cache rule in `vercel.json` applies, and `cssTarget` to Vite's own default targets, because Astro forces `esnext` and that drops the `-webkit-mask` and `light-dark()` fallbacks.
 
