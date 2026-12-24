@@ -27,7 +27,25 @@ image ──► Web Worker ──► Inkvec (WebAssembly) ──► SVG ──�
 
 A local [MCP](https://modelcontextprotocol.io) server turns an image file into an SVG with the same engine, with one tool, `svgify_trace`. It runs on your machine over stdio, reads the file from disk and sends it nowhere.
 
-**Prototype: not published to npm yet.** You run it from a checkout (Node 26 or newer). It has been tried in Claude Code; Claude Desktop and Cursor are not tested yet. Setup, arguments and limits are in [`mcp/README.md`](mcp/README.md), the design in [`docs/product/specs/mcp-for-agents.md`](docs/product/specs/mcp-for-agents.md).
+**Prototype.** You run the server from a checkout (Node 26 or newer). It has been tried in Claude Code; Claude Desktop and Cursor are not tested yet. Setup, arguments and limits are in [`mcp/README.md`](mcp/README.md), the design in [`docs/product/specs/mcp-for-agents.md`](docs/product/specs/mcp-for-agents.md).
+
+## Use it as a package
+
+The engine and the MCP tool, without the web page and without the stdio server. Needs Node 26 or newer.
+
+```sh
+npm install @mcpic/svgify
+```
+
+```js
+import { tools } from "@mcpic/svgify/mcp";
+
+const trace = tools.find((tool) => tool.name === "svgify_trace");
+const result = await trace.run({ path: "/absolute/path/to/logo.png" });
+console.log(result.content[0].text);
+```
+
+This writes `logo.svg` next to the image. The engine alone is the `@mcpic/svgify` entry.
 
 ## Run it locally
 

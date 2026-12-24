@@ -1,7 +1,22 @@
 {
   "name": "@mcpic/svgify",
   "version": "1.5.0",
-  "private": true,
+  "description": "Turn a logo or icon image into a clean, editable SVG on your own machine: the Inkvec engine and an MCP tool.",
+  "keywords": [
+    "svg",
+    "vectorize",
+    "image-to-svg",
+    "raster-to-vector",
+    "tracing",
+    "wasm",
+    "mcp",
+    "model-context-protocol"
+  ],
+  "homepage": "https://open-svgify.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/icaromol/mcpic-svgify.git"
+  },
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "exports": {
@@ -17,6 +32,9 @@
   "files": [
     "dist-core"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "packageManager": "pnpm@12.18.0",
   "engines": {
     "node": ">=26"
@@ -33,6 +51,7 @@
     "build": "pnpm --filter svgify-astro build",
     "preview": "vite preview",
     "size": "size-limit",
+    "prepack": "tsdown",
     "prepare": "husky && tsdown",
     "check:astro": "pnpm --filter svgify-astro check",
     "check:inline": "node scripts/check-inline.selftest.mjs",
