@@ -22,7 +22,7 @@ What a change has to meet before it merges. CI enforces most of it; the rest is 
 
 ## Accessibility
 
-Target: WCAG 2.1 AA (Q-005). `e2e/a11y.spec.ts` runs axe (`@axe-core/playwright`) with the `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa` tags on the home page and every SEO page; any violation fails CI. By hand, before a release: keyboard-only upload and download, and a screen reader pass over the result region. Automated checks do not cover everything, so the manual pass stays.
+Target: WCAG 2.1 AA (Q-005). `e2e/a11y.e2e.ts` runs axe (`@axe-core/playwright`) with the `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa` tags on the home page and every SEO page; any violation fails CI. By hand, before a release: keyboard-only upload and download, and a screen reader pass over the result region. Automated checks do not cover everything, so the manual pass stays.
 
 ## Performance
 
@@ -78,6 +78,7 @@ Workflows have read-only permissions, pin every action to a full commit SHA and 
 | `index.html`, `<route>/index.html` | The home page and each flat static SEO page; each mounts the converter |
 | `src/converter.ts` | The upload, preview and download UI, with EN and PT-BR strings keyed off `<html lang>` |
 | `src/inkvec.ts`, `src/trace-worker.ts` | Tracing with the Inkvec WASM module in a Web Worker |
+| `src/core/` | The engine (`@mcpic/svgify`): Inkvec behind plain data, no DOM; `pnpm build:core` writes `dist-core/` |
 | `src/vendor/` | The vendored Inkvec build |
 | `security-headers.ts` | Pure logic for the headers that `vercel.json` applies |
 | `scripts/` | `check-dist.mjs`, `check-licenses.mjs`, repo setup helpers |

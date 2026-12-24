@@ -2,6 +2,7 @@
 node_modules/
 dist/
 dist-astro/
+dist-core/
 astro/.astro/
 dist-ssr/
 *.local

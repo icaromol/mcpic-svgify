@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, type Page, test } from "@playwright/test";
 
-// SVG-7: the conversion path beyond "a format converts" (see formats.spec.ts).
+// SVG-7: the conversion path beyond "a format converts" (see formats.e2e.ts).
 
 function fixture(file: string): string {
   return fileURLToPath(new URL(`./fixtures/${file}`, import.meta.url));

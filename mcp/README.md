@@ -4,7 +4,7 @@ A local MCP server that turns an image file into an editable SVG with the same I
 
 ## Run it
 
-Needs Node 24 or later (it runs the TypeScript files directly) and a checkout of this repository.
+Needs Node 26 or later (it runs the TypeScript files directly) and a checkout of this repository.
 
 ```sh
 node mcp/server.ts

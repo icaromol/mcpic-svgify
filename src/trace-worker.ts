@@ -1,16 +1,10 @@
-import init, {
-  type Intake,
-  prepare,
-  structure_json,
-  trace_rgba_json,
-} from "./vendor/inkvec/inkvec_wasm.js";
-
-const MAX_DIMENSION = 1024;
-const TRACE_OPTIONS = JSON.stringify({ mode: "quality" });
-const BYTES_OPTIONS = JSON.stringify({
-  mode: "quality",
-  max_dim: MAX_DIMENSION,
-});
+import {
+  countNodes,
+  loadEngine,
+  traceBytes,
+  traceRgba,
+  UndecodableError,
+} from "./core/trace";
 
 type TraceRequest =
   | { id: number; bytes: ArrayBuffer }
@@ -29,61 +23,37 @@ interface WorkerScope {
 }
 
 const scope = self as unknown as WorkerScope;
-let engine: Promise<void> | undefined;
-
-function loadEngine(): Promise<void> {
-  engine ??= init().then(() => undefined);
-  return engine;
-}
-
-function readBytes(bytes: Uint8Array): Intake | undefined {
-  try {
-    return prepare(bytes, BYTES_OPTIONS);
-  } catch {
-    return undefined;
-  }
-}
-
 async function trace(request: TraceRequest) {
   const { id } = request;
   try {
     await loadEngine();
     const started = performance.now();
-    let svg: string;
-    if ("bytes" in request) {
-      const intake = readBytes(new Uint8Array(request.bytes));
-      if (!intake) {
-        scope.postMessage({
-          id,
-          ok: false,
-          error: "undecodable",
-          undecodable: true,
-        });
-        return;
-      }
-      try {
-        svg = intake.trace();
-      } finally {
-        intake.free();
-      }
-    } else {
-      svg = trace_rgba_json(
-        new Uint8Array(request.pixels),
-        request.width,
-        request.height,
-        TRACE_OPTIONS,
-      );
-    }
+    const svg =
+      "bytes" in request
+        ? traceBytes(new Uint8Array(request.bytes))
+        : traceRgba(
+            new Uint8Array(request.pixels),
+            request.width,
+            request.height,
+          );
     const milliseconds = performance.now() - started;
-    const structure = JSON.parse(structure_json(svg)) as { nodes?: number };
     scope.postMessage({
       id,
       ok: true,
       svg,
-      nodes: structure.nodes ?? 0,
+      nodes: countNodes(svg),
       milliseconds,
     });
   } catch (error) {
+    if (error instanceof UndecodableError) {
+      scope.postMessage({
+        id,
+        ok: false,
+        error: "undecodable",
+        undecodable: true,
+      });
+      return;
+    }
     scope.postMessage({
       id,
       ok: false,

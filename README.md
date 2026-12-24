@@ -27,11 +27,11 @@ image ──► Web Worker ──► Inkvec (WebAssembly) ──► SVG ──�
 
 A local [MCP](https://modelcontextprotocol.io) server turns an image file into an SVG with the same engine, with one tool, `svgify_trace`. It runs on your machine over stdio, reads the file from disk and sends it nowhere.
 
-**Prototype: not published to npm yet.** You run it from a checkout (Node 24 or newer). It has been tried in Claude Code; Claude Desktop and Cursor are not tested yet. Setup, arguments and limits are in [`mcp/README.md`](mcp/README.md), the design in [`docs/product/specs/mcp-for-agents.md`](docs/product/specs/mcp-for-agents.md).
+**Prototype: not published to npm yet.** You run it from a checkout (Node 26 or newer). It has been tried in Claude Code; Claude Desktop and Cursor are not tested yet. Setup, arguments and limits are in [`mcp/README.md`](mcp/README.md), the design in [`docs/product/specs/mcp-for-agents.md`](docs/product/specs/mcp-for-agents.md).
 
 ## Run it locally
 
-Needs Node 24 or newer and pnpm 12.
+Needs Node 26 or newer and pnpm 12.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -44,6 +44,7 @@ pnpm dev
 | `pnpm test` | Unit tests (Vitest) |
 | `pnpm test:e2e` | Playwright on Chromium; builds and serves the site first |
 | `pnpm build` | Production build into `dist/` |
+| `pnpm build:core` | The engine package (`@mcpic/svgify`) into `dist-core/` |
 | `pnpm size` | Bundle budgets, run after a build |
 
 ## Project

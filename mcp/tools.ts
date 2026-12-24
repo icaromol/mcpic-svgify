@@ -1,14 +1,9 @@
 import { readFile, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, isAbsolute, join } from "node:path";
-import {
-  initSync,
-  structure_json,
-  trace,
-} from "../src/vendor/inkvec/inkvec_wasm.js";
+import { countNodes, loadEngine, traceBytes } from "../src/core/trace.ts";
 
-// Same engine, same mode and same size cap as the web page (src/trace-worker.ts,
-// src/inkvec.ts), so a file traced here matches the one the page produces.
-const TRACE_OPTIONS = JSON.stringify({ mode: "quality", max_dim: 1024 });
+// Same engine, mode and size cap as the web page (src/core/trace.ts), so a file traced here
+// matches the one the page produces.
 const NODE_WARNING_THRESHOLD = 500;
 const MAX_INPUT_BYTES = 25 * 1024 * 1024;
 const INLINE_LIMIT_BYTES = 20 * 1024;
@@ -71,12 +66,12 @@ export interface ToolResult {
 
 let ready = false;
 
-async function loadEngine(): Promise<void> {
+async function loadFromDisk(): Promise<void> {
   if (ready) return;
   const wasm = await readFile(
     new URL("../src/vendor/inkvec/inkvec_wasm_bg.wasm", import.meta.url),
   );
-  initSync({ module: wasm });
+  await loadEngine(new Uint8Array(wasm));
   ready = true;
 }
 
@@ -149,12 +144,12 @@ export async function traceFile(args: unknown): Promise<ToolResult> {
   let nodes: number;
   let seconds: number;
   try {
-    await loadEngine();
+    await loadFromDisk();
     const bytes = new Uint8Array(await readFile(path));
     const started = performance.now();
-    svg = trace(bytes, TRACE_OPTIONS);
+    svg = traceBytes(bytes);
     seconds = (performance.now() - started) / 1000;
-    nodes = (JSON.parse(structure_json(svg)) as { nodes?: number }).nodes ?? 0;
+    nodes = countNodes(svg);
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
     return fail(

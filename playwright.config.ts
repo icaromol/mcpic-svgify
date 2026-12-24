@@ -4,6 +4,9 @@ const port = 4173;
 
 export default defineConfig({
   testDir: "e2e",
+  testMatch: "**/*.e2e.ts",
+  // Parallel browsers have run the dev machine out of memory.
+  workers: 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   // The html report is what CI uploads when a run fails; `github` adds inline annotations.

@@ -1,20 +1,29 @@
 {
-  "name": "svgify",
+  "name": "@mcpic/svgify",
   "version": "1.5.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist-core/trace.d.ts",
+      "default": "./dist-core/trace.js"
+    }
+  },
+  "files": [
+    "dist-core"
+  ],
   "packageManager": "pnpm@12.18.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "vite",
     "glyphs": "node brand/scripts/build-glyphs.mjs",
     "glyphs:check": "node brand/scripts/build-glyphs.mjs --check",
     "check": "node brand/scripts/build-glyphs.mjs --check && biome check --error-on-warnings . && tsc --build",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test": "vitest run --root .",
+    "test:coverage": "vitest run --root . --coverage",
     "test:e2e": "playwright test --project=chromium",
     "test:e2e:all": "playwright test",
     "build": "pnpm --filter svgify-astro build",
@@ -23,21 +32,24 @@
     "prepare": "husky",
     "check:astro": "pnpm --filter svgify-astro check",
     "check:inline": "node scripts/check-inline.selftest.mjs",
-    "check:redirects": "node scripts/check-redirects.mjs"
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "build:core": "tsdown"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
-    "@biomejs/biome": "^2.6.10",
-    "@playwright/test": "^1.65.2",
-    "@size-limit/file": "^14.3.0",
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.1",
-    "husky": "^9.1.7",
-    "size-limit": "^14.3.0",
-    "spdx-expression-parse": "^5.0.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.1",
-    "vitest": "^5.1.1"
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "@mcpic/config": "github:icaromol/mcpic-kit#1910e8a0695f56e4a6f92b61cc02f80a25252b85&path:/packages/config",
+    "@playwright/test": "1.66.0",
+    "@size-limit/file": "14.3.0",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "husky": "9.1.7",
+    "size-limit": "14.3.0",
+    "spdx-expression-parse": "5.0.0",
+    "tsdown": "0.23.10",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
   },
   "size-limit": [
     {
@@ -55,6 +67,6 @@
     }
   ],
   "dependencies": {
-    "@vercel/analytics": "^2.0.1"
+    "@vercel/analytics": "2.0.1"
   }
 }

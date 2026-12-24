@@ -38,6 +38,7 @@ export default defineConfig({
       // The DOM and WASM code in src/ is covered end to end by Playwright; the pure logic that unit tests can
       // reach lives in these files, so that is where the numbers are enforced.
       include: [
+        "src/core/trace.ts",
         "src/security-headers.ts",
         "scripts/spdx-allowed.mjs",
         "mcp/protocol.ts",
