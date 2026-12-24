@@ -42,8 +42,12 @@
     "@playwright/test": "1.66.0",
     "@size-limit/file": "14.3.0",
     "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "5.1.2",
     "husky": "9.1.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "size-limit": "14.3.0",
     "spdx-expression-parse": "5.0.0",
     "tsdown": "0.23.10",
@@ -58,7 +62,7 @@
         "dist/assets/*.js",
         "!dist/assets/trace-worker-*.js"
       ],
-      "limit": "50 kB"
+      "limit": "70 kB"
     },
     {
       "name": "All JS",

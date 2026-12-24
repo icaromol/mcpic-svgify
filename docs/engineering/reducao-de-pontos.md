@@ -5,9 +5,9 @@ sem ficar menos fiel ao logo. Ele separa o que foi medido do que é **hipótese*
 número não tem fonte, ele não está aqui.
 
 O motor é o Inkvec 0.3.1 compilado para WASM (`src/vendor/inkvec/`). O app redimensiona a
-imagem para no máximo 1024 px num canvas (`src/inkvec.ts`) e chama
+imagem para no máximo 1024 px num canvas (`src/react/inkvec.ts`) e chama
 `trace_rgba_json(pixels, largura, altura, { mode: "quality" })` num Web Worker
-(`src/trace-worker.ts`). O servidor MCP (`mcp/tools.ts`) faz outro caminho: passa os bytes do
+(`src/react/trace-worker.ts`). O servidor MCP (`mcp/tools.ts`) faz outro caminho: passa os bytes do
 arquivo para `trace()` com `{ mode: "quality", max_dim: 1024 }`. Essa diferença importa, e
 aparece em "Antes do traço".
 
@@ -45,7 +45,7 @@ O par antigo da Pepsi (903 contra o valor antigo do Inkvec) está superado e nã
 | Pepsi 1018 e 16 | pesquisa, `contagem.json` via `montar2.py` | VTracer com a config do estudo; Inkvec WASM no Chromium com canvas a 1024 px e `trace_rgba_json` (`gerar_svgs.mjs`) | âncoras contadas por `nos.py`: o fim de cada segmento, descartando o retângulo de fundo |
 | McDonald's 1.063 e 27, médias, 14 de 31, 0 de 31 | pesquisa, `NOS-EDITAVEIS.md` (04/12) | SVGs da rodada da pesquisa sobre PNG normalizado de até 1024 px | contagem analítica de âncoras, mesmo critério |
 | Colunas de `nos-por-logo.csv` | `scripts/measure-nodes.mjs` | Node, `trace()` sobre os bytes do arquivo, `max_dim: 1024` | `structure_json(svg).nodes` do próprio motor |
-| Contagem que o app mostra | `src/trace-worker.ts` | navegador, canvas até 1024 px, `trace_rgba_json` | `structure_json(svg).nodes` |
+| Contagem que o app mostra | `src/react/trace-worker.ts` | navegador, canvas até 1024 px, `trace_rgba_json` | `structure_json(svg).nodes` |
 
 Na Pepsi e no McDonald's as duas métricas ficam perto (16 contra 14; 27 contra 27). Em outros
 logos elas se afastam muito. `NOS-EDITAVEIS.md` lista Starbucks com 3.606 nós no Inkvec, o mascote
@@ -341,7 +341,7 @@ move a contagem por um fator de três; qualquer comparação nova precisa declar
 
 ### O que o app faz hoje
 
-Nada. O SVG sai do worker e vira um `Blob` para preview e download (`src/converter.ts`). O app só
+Nada. O SVG sai do worker e vira um `Blob` para preview e download (`src/react/svg-editor.tsx`). O app só
 conta nós e avisa acima de 500 (`NODE_WARNING_THRESHOLD`). A opção `minify` do motor também está
 desligada; ela tira ids, grupos e zeros, com a mesma geometria.
 

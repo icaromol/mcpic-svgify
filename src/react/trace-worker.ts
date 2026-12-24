@@ -4,7 +4,7 @@ import {
   traceBytes,
   traceRgba,
   UndecodableError,
-} from "./core/trace";
+} from "../core/trace";
 
 type TraceRequest =
   | { id: number; bytes: ArrayBuffer }

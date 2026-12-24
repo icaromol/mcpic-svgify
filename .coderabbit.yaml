@@ -50,7 +50,7 @@ reviews:
         The build already fails if the bundle references tracking (scripts/check-dist.mjs).
         A review comment here should catch what a static scan cannot: intent.
 
-    - path: "src/trace-worker.ts"
+    - path: "src/react/trace-worker.ts"
       instructions: |
         The vectorizer runs in a Web Worker so the page never freezes. Check that:
         - The engine is initialised once and reused, never re-initialised per message.

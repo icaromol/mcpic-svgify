@@ -2,6 +2,7 @@
   "files": [],
   "references": [
     { "path": "./tsconfig.core.json" },
+    { "path": "./tsconfig.react.json" },
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
   ]

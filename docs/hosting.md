@@ -6,7 +6,7 @@ Where the project runs, what it costs, and how to move it without a rewrite. Ski
 
 | Piece | What it consumes | Weight |
 | --- | --- | --- |
-| Static pages and assets | Bandwidth on the host | Small: pages are 2 to 7 kB, initial JS about 50 kB brotli |
+| Static pages and assets | Bandwidth on the host | Small: pages are 2 to 7 kB, initial JS about 63 kB brotli |
 | The Inkvec WASM binary | Bandwidth, once per visitor, then cached as immutable | The heaviest asset: about 5.3 MB raw, 1.9 MB gzip |
 | Tracing | The visitor's CPU, in a Web Worker | Nothing on the host: there is no backend |
 

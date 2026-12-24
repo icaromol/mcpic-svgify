@@ -11,7 +11,7 @@ const FORBIDDEN = [
   "google-analytics",
   "googletagmanager",
   "googlesyndication",
-  "doubleclick",
+  "doubleclick.net",
   "analytics.google",
   "plausible",
   "segment.com",

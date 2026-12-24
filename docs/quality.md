@@ -26,7 +26,7 @@ Target: WCAG 2.1 AA (Q-005). `e2e/a11y.e2e.ts` runs axe (`@axe-core/playwright`)
 
 ## Performance
 
-`pnpm size` (size-limit, brotli) runs in CI with two budgets: initial JS 50 kB and all JS 200 kB, set in `package.json`. The WASM binary is served separately with immutable caching and is not in those numbers. A budget sits just above the measured size, so growth is a decision, not drift. Raising a budget is the owner's decision and gets logged.
+`pnpm size` (size-limit, brotli) runs in CI with two budgets: initial JS 70 kB and all JS 200 kB, set in `package.json`. The WASM binary is served separately with immutable caching and is not in those numbers. A budget sits just above the measured size, so growth is a decision, not drift. Raising a budget is the owner's decision and gets logged.
 
 ## Supported platforms
 
@@ -76,8 +76,8 @@ Workflows have read-only permissions, pin every action to a full commit SHA and 
 | Path | Purpose |
 | --- | --- |
 | `index.html`, `<route>/index.html` | The home page and each flat static SEO page; each mounts the converter |
-| `src/converter.ts` | The upload, preview and download UI, with EN and PT-BR strings keyed off `<html lang>` |
-| `src/inkvec.ts`, `src/trace-worker.ts` | Tracing with the Inkvec WASM module in a Web Worker |
+| `src/react/svg-editor.tsx` | The upload, preview and download UI, a self-contained React component with EN and PT-BR strings chosen by its `lang` prop |
+| `src/react/inkvec.ts`, `src/react/trace-worker.ts` | Tracing with the Inkvec WASM module in a Web Worker |
 | `src/core/` | The engine (`@mcpic/svgify`): Inkvec behind plain data, no DOM; `pnpm build:core` writes `dist-core/` |
 | `src/vendor/` | The vendored Inkvec build |
 | `security-headers.ts` | Pure logic for the headers that `vercel.json` applies |

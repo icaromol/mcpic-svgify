@@ -48,6 +48,13 @@ Recommendation: AA with axe, because `@axe-core/playwright` is already a depende
 
 ## Decisions
 
+### D-007 — Initial JS budget raised from 50 kB to 70 kB (2026-12-24)
+
+**Decision:** the initial JavaScript budget is 70 kB brotli, and the editor stays on React. The all-JavaScript budget stays at 200 kB.
+**Why:** the editor is a self-contained React component, and `react` plus `react-dom` take the initial JavaScript to 63 kB. Preact through a build alias would have kept the 50 kB budget, but the site would then run a different library from the one mcpic-web uses.
+**Decided by:** the owner.
+**Affects:** `package.json`, `docs/quality.md`, `README.md`, `docs/hosting.md`.
+
 ### D-006 — Svgify mark: proposal A, black and white only (2026-12-07)
 
 **Decision:** the Svgify mark is proposal A in `brand/proposals/`: blocks of grey pixels that resolve into one clean vector stroke, drawn on the same grid language as Blur My Image. Black on light, white on dark, never colored.

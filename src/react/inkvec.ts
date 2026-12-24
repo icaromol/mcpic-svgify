@@ -84,7 +84,7 @@ function startIdleTimer() {
   }, IDLE_TIMEOUT_MS);
 }
 
-export function cancelTrace() {
+export function cancelTrace(): void {
   if (pending.size === 0) return;
   stopIdleTimer();
   worker?.terminate();
