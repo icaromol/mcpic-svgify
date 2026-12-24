@@ -410,8 +410,8 @@ Nenhuma destas foi medida em nós com a métrica do app. O que existe é o que a
 |---|---|---|---|---|
 | VTracer 1.x | MIT | mais nós: 0 de 31 limpos na config do estudo; modo `spline` não medido | melhor em ΔE00 no corpus real (7,61; 7,43 com `filter_speckle=16`) | baixo a médio: tem build WASM; segundo motor no bundle |
 | Trazor | FSL-1.1-ALv2 | BAKEOFF: menor contagem de coordenadas dos três motores em 3 de 8 casos sintéticos | BAKEOFF: ΔE médio 3,72, pior que Inkvec (2,43) e VTracer (3,35) | fora: uso competitivo proibido |
-| Potrace | GPL-2.0+ | traço por camada de cor; o `fast` do Inkvec já é "classe Potrace" | sem medição própria | GPL obrigaria mudar a licença MIT do Svgify |
-| AutoTrace | GPL-2.0 / LGPL-2.1 | COMPILADO: "verboso" | sem medição | mesmo problema de licença |
+| Potrace | GPL-2.0+ | traço por camada de cor; o `fast` do Inkvec já é "classe Potrace" | sem medição própria | sem medição; GPL-2.0+ pode ser usada sob GPLv3, combinável com a AGPLv3 do Svgify |
+| AutoTrace | GPL-2.0 / LGPL-2.1 | COMPILADO: "verboso" | sem medição | sem medição; licença: confirmar se a GPL-2.0 é "or later" (GPL-2.0-only não combina com AGPLv3) |
 | ImageTracer.js | Unlicense | sem medição | sem medição | baixo (JS puro); COMPILADO: "maduro, lento" |
 | Vecto | AGPL-3.0 desde v0.4.4 | COMPILADO: círculos por mínimos quadrados | sem medição | C# .NET 8, Windows; não roda no navegador |
 | StarVector | Apache-2.0 (pesos não auditados) | emite primitivas e texto por modelo neural | sem medição nossa | GPU e PyTorch; não roda no navegador do usuário |

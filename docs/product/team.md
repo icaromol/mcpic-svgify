@@ -1,6 +1,6 @@
 # Team and lanes
 
-Who works on what, and the rules that keep them from colliding. The [dispatcher agent](../../.claude/agents/dispatcher.md) reads this file every tick. Edit it to change the team: the lanes below are a default, so rename them, add paths, or remove what the project doesn't need.
+Who works on what, and the rules that keep them from colliding. The dispatcher agent (`.local/.claude/agents/dispatcher.md`, local only like every agent and skill) reads this file every tick. Edit it to change the team: the lanes below are a default, so rename them, add paths, or remove what the project doesn't need.
 
 ## Lanes
 
@@ -10,7 +10,7 @@ Workers are background subagents the dispatcher spawns. Each lane has owned path
 | --- | --- | --- | --- | --- |
 | **app** | Backlog items for the product code | `src/**` and its tests (edit) | `general-purpose` | sonnet |
 | **quality** | Tooling, CI, docs on quality and hosting | Config files, `scripts/`, `docs/quality.md`, `docs/hosting.md` (edit) | `general-purpose` | sonnet |
-| **marketing** | `docs/marketing/plans/` and `/marketing` requests | `docs/marketing/**`, `marketing/**` | The marketing agents, routed as in `.claude/skills/marketing/SKILL.md` | sonnet |
+| **marketing** | `.local/docs/marketing/plans/` and `/marketing` requests | `.local/docs/marketing/**`, `marketing/**` | The marketing agents, routed as in `.local/.claude/skills/marketing/SKILL.md` | sonnet |
 | **reviewer** | Every finished item from the other lanes, before it goes to the git owner | Nothing (read-only) | `general-purpose` | opus |
 
 Marketing never publishes. The most it produces is drafts that the owner approves.

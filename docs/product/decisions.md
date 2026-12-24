@@ -20,7 +20,7 @@ Default in force: **no** batch, API or accounts. Keep the single-file, no-accoun
 
 Options: add batch/API/accounts after 60 days, or keep the product single-file.
 
-Recommendation: keep it single-file unless users ask. `docs/PROXIMOS-PASSOS.md` already sets the test: if in 60 days nobody asks for batch or API, the answer is no. Revisit on 2027-02-03. Tracked as SVG-15.
+Recommendation: keep it single-file unless users ask. `.local/docs/PROXIMOS-PASSOS.md` (local only) already sets the test: if in 60 days nobody asks for batch or API, the answer is no. Revisit on 2027-02-03. Tracked as SVG-15.
 
 ### Q-003 — Run the go-public verification now?
 

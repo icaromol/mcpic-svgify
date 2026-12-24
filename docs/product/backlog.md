@@ -1,6 +1,6 @@
 # Backlog
 
-Single source of truth for work items. Statuses, priority and size are defined in `.claude/skills/pm/SKILL.md`. Current iteration and log live in [status.md](status.md); decisions in [decisions.md](decisions.md).
+Single source of truth for work items. Statuses, priority and size are defined in `.local/.claude/skills/pm/SKILL.md` (local only, not in the repository). Current iteration and log live in [status.md](status.md); decisions in [decisions.md](decisions.md).
 
 Last synced with the code: 2026-12-14. `Review` items name their branch or PR; everything else refers to `main`.
 
@@ -38,7 +38,7 @@ Not part of the v1 scope cut. Ordered by risk: private-data leakage first, then 
 | SVG-8 | Add an automated accessibility check (axe) on the home page and the SEO pages | quality | Should | S | Done | SVG-2 | `e2e/a11y.spec.ts` runs axe on the home page and the SEO pages; PR #8 | quality lane |
 | SVG-11 | Sync README and status with the v1.0.0 release | docs | Should | S | Done | SVG-3 | `README.md` line 5 reads "v1.0.0, live at https://svgify-two.vercel.app"; changed in PR #5 squash `f6b8bcc` | pm |
 | SVG-12 | Set repository description, topics and social preview | ops/public | Should | S | Done | | `gh repo view --json description,repositoryTopics` returns empty description and null topics | Ícaro |
-| SVG-14 | Buy `svgify.app`, point DNS, update canonical/sitemap/robots from `open-svgify.vercel.app` | ops/public | Could | S | Blocked | SVG-5 | `docs/PROXIMOS-PASSOS.md` step 4; `public/sitemap.xml` uses `open-svgify.vercel.app` | Ícaro |
+| SVG-14 | Buy `svgify.app`, point DNS, update canonical/sitemap/robots from `open-svgify.vercel.app` | ops/public | Could | S | Blocked | SVG-5 | `.local/docs/PROXIMOS-PASSOS.md` (local only) step 4; `public/sitemap.xml` uses `open-svgify.vercel.app` | Ícaro |
 | SVG-58 | Protect `main`: require a pull request and the CI checks, block force push and deletion (GitHub ruleset) | security | Should | S | Done | SVG-6 | Ruleset `protect-main` (active, id 29492931) created 2026-12-14: no deletion, no force push, pull request required (0 approvals), checks `Verify`, `E2E (Chromium)`, `Conventional Commits title`; `gh api repos/icaromol/svgify/rules/branches/main` lists the four rules | Ícaro (repo settings) |
 | SVG-59 | Check in GitHub and Vercel settings what the API cannot show: secret scanning and push protection, fork-PR workflow approval, CodeQL, Vercel sensitive env vars and deploy protection | security | Should | S | Done | SVG-6 | Read back with `gh api` on 2026-12-14: secret scanning, push protection and Dependabot security updates are enabled. Fork-PR approval, Actions default permissions and the Vercel settings cannot be read by API; Ícaro reports he checked them | Ícaro |
 | SVG-60 | Strip build paths (`/home/icaro/.cargo/...`) from the vendored `inkvec_wasm_bg.wasm` | security | Could | S | Idea | | `strings src/vendor/inkvec/inkvec_wasm_bg.wasm` shows crate paths with the local username; shipped to every visitor | dev lane |
@@ -59,7 +59,7 @@ Moving any of these into a milestone needs the owner's yes.
 
 | ID | Item | Type | Status | Evidence | Owner |
 | --- | --- | --- | --- | --- | --- |
-| SVG-15 | Decide post-60-day scope: batch, API or accounts | product | Later | `docs/PROXIMOS-PASSOS.md` risk section ("if in 60 days nobody asks for batch or API, the answer is no") | Ícaro |
+| SVG-15 | Decide post-60-day scope: batch, API or accounts | product | Later | `.local/docs/PROXIMOS-PASSOS.md` (local only) risk section ("if in 60 days nobody asks for batch or API, the answer is no") | Ícaro |
 
 Next free ID: `SVG-71`. Paperclip already numbers its own tasks up to SVG-57, so these IDs continue from there.
 

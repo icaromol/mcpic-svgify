@@ -6,9 +6,9 @@ What Claude Code can reach from this project, what each connection is for and wh
 
 | Server | Where it's declared | Used for | Guardrail |
 | --- | --- | --- | --- |
-| **Buffer** (`https://mcp.buffer.com/mcp`, HTTP) | `.mcp.json` | The `social-publisher` agent creates social posts as drafts and lists what is waiting for approval | `.claude/hooks/buffer-draft-only.mjs` blocks `create_post` and `edit_post` unless `saveToDraft` is true and the mode is not `shareNow` or `shareNext`. Nothing publishes without the owner approving it in Buffer |
+| **Buffer** (`https://mcp.buffer.com/mcp`, HTTP) | `.mcp.json` | The `social-publisher` agent (local only) creates social posts as drafts and lists what is waiting for approval | The hook `.local/.claude/hooks/buffer-draft-only.mjs` (local only, not active from a clone) blocks `create_post` and `edit_post` unless `saveToDraft` is true and the mode is not `shareNow` or `shareNext`. Nothing publishes without the owner approving it in Buffer |
 
-Remove the row, `.mcp.json`, `.claude/settings.json` and the hook if the project has no marketing.
+Remove the row and `.mcp.json` if the project has no marketing.
 
 ## Account-level (not in the repo)
 

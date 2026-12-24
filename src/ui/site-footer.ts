@@ -40,8 +40,8 @@ export function mountFooter(root: HTMLElement): void {
   sourceLink.href = "https://github.com/icaromol/svgify";
   sourceLink.rel = "noopener";
   sourceLink.textContent = pt
-    ? "Código no GitHub (MIT)"
-    : "Source on GitHub (MIT)";
+    ? "Código no GitHub (AGPL-3.0-or-later)"
+    : "Source on GitHub (AGPL-3.0-or-later)";
   source.append(sourceLink);
   legalList.append(source);
   legal.append(legalList);

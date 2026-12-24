@@ -19,7 +19,7 @@ Origin of the logos: drawn for this project by the design agent (SVG-20) as orig
 | `proposals/proposal-a.svg`, `proposal-b.svg`, `render.png` | The two mark proposals and a side-by-side render; A was chosen (D-006) |
 | `tokens.css`, `tokens.json` | Colors, fonts, and the site's fluid spacing and type scale |
 | `contrast.md` | WCAG 2.2 contrast of every color pair in use |
-| `icons/` | The outline icons copied into the site's sprite (`theme-*`, `language`, `github`) |
+| `icons/` | The outline icons copied into the site's sprite (`theme-*`, `language`) |
 | `scripts/build-logos.mjs` | Writes every SVG in `logos/`, `favicon/` and `proposals/` and the favicon PNGs |
 | `scripts/contrast.mjs` | Writes `contrast.md` from `tokens.json` |
 

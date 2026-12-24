@@ -24,8 +24,8 @@ Required:
 Optional:
   --hosted-url URL     Public URL of the hosted app. Default: "none yet"
   --no-stacks          Delete the stacks/ folder (use it after copying an overlay, or when none applies)
-  --no-marketing       Delete docs/marketing, marketing/, the marketing agents and skill, and the
-                       Buffer hook, settings and MCP file
+  --no-marketing       Delete marketing/, the MCP file and the marketing rows in
+                       docs/product/team.md, docs/product/dispatch.md and docs/tooling.md
   -h, --help           Show this help
 EOF
 }
@@ -112,7 +112,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go through [SECURITY.md
 
 ## License
 
-[MIT](LICENSE)
+[AGPL-3.0-or-later](LICENSE)
 EOF
 
 if [ "$no_stacks" -eq 1 ]; then
@@ -120,13 +120,10 @@ if [ "$no_stacks" -eq 1 ]; then
 fi
 
 if [ "$no_marketing" -eq 1 ]; then
-  rm -rf docs/marketing marketing .claude/skills/marketing .claude/hooks .claude/settings.json .mcp.json
-  for agent in marketing-strategist channel-strategist seo-specialist copywriter designer social-publisher launch-community; do
-    rm -f ".claude/agents/$agent.md"
-  done
+  rm -rf marketing .mcp.json
   [ -f docs/product/team.md ] && sed -i '/^| \*\*marketing\*\* /d' docs/product/team.md
   [ -f docs/product/dispatch.md ] && sed -i '/^| marketing | /d' docs/product/dispatch.md
-  [ -f docs/tooling.md ] && sed -i -e '/^| \*\*Buffer\*\* /d' -e '/^Remove the row, `.mcp.json`/d' docs/tooling.md
+  [ -f docs/tooling.md ] && sed -i -e '/^| \*\*Buffer\*\* /d' -e '/^Remove the row and `.mcp.json`/d' docs/tooling.md
 fi
 
 # sed replacement text: escape backslash, ampersand and the delimiter (a control character).

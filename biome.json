@@ -5,7 +5,6 @@
     "includes": [
       "!**/*.md",
       "!**/*.astro",
-      "!.claude",
       "!docs/engineering/data",
       "!src/vendor",
       "!dist",

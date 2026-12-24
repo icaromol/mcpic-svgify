@@ -8,11 +8,10 @@ Write it from files and read-back state, not from memory. Mark each claim as `ve
 
 In this order:
 
-1. `CLAUDE.md`
-2. `README.md`
-3. `docs/product/team.md`, then `dispatch.md`, `backlog.md`, `status.md`, `decisions.md`
-4. `.claude/agents/<role>.md` and the skill for the role, if there is one
-5. Read-only git: `git status --short`, `git log --oneline -15`, `git branch -r`, `gh pr list`
+1. `README.md`
+2. `docs/product/team.md`, then `dispatch.md`, `backlog.md`, `status.md`, `decisions.md`
+3. `.local/.claude/agents/<role>.md` and the skill for the role, if there is one (local only, not in the repository)
+4. Read-only git: `git status --short`, `git log --oneline -15`, `git branch -r`, `gh pr list`
 
 ## Current state
 

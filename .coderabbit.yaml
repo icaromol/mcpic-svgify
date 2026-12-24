@@ -24,7 +24,6 @@ reviews:
     - "!coverage/**"
     - "!docs/**"
     - "!marketing/**"
-    - "!.claude/**"
     - "!**/*.md"
     - "!public/**"
     - "!.github/ISSUE_TEMPLATE/**"
