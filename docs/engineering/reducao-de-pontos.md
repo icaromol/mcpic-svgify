@@ -7,7 +7,7 @@ número não tem fonte, ele não está aqui.
 O motor é o Inkvec 0.3.1 compilado para WASM (`src/vendor/inkvec/`). O app redimensiona a
 imagem para no máximo 1024 px num canvas (`src/react/inkvec.ts`) e chama
 `trace_rgba_json(pixels, largura, altura, { mode: "quality" })` num Web Worker
-(`src/react/trace-worker.ts`). O servidor MCP (`mcp/tools.ts`) faz outro caminho: passa os bytes do
+(`src/react/trace-worker.ts`). O servidor MCP (`src/mcp/tools.ts`) faz outro caminho: passa os bytes do
 arquivo para `trace()` com `{ mode: "quality", max_dim: 1024 }`. Essa diferença importa, e
 aparece em "Antes do traço".
 

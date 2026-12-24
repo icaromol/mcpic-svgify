@@ -40,7 +40,7 @@ pnpm dev
 | `pnpm test` | Unit tests (Vitest) |
 | `pnpm test:coverage` | Unit tests with the coverage thresholds CI enforces |
 | `pnpm build` | The production build into `dist/` |
-| `pnpm build:core` | The engine package (`@mcpic/svgify`) into `dist-core/` |
+| `pnpm build:core` | The package (`@mcpic/svgify` and `@mcpic/svgify/mcp`) into `dist-core/` |
 | `pnpm test:e2e` | Playwright on Chromium; builds and serves the site first (run `pnpm exec playwright install chromium` once) |
 | `pnpm test:e2e:all` | Playwright on Chromium, Firefox and WebKit |
 | `pnpm size` | The bundle budgets, run after a build |

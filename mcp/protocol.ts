@@ -1,4 +1,4 @@
-import { TRACE_TOOL, traceFile } from "./tools.ts";
+import { tools } from "../src/mcp/tools.ts";
 
 export const SERVER_INFO = { name: "svgify", version: "0.0.0-prototype" };
 const SUPPORTED_VERSIONS = ["2025-06-18", "2024-11-05"] as const;
@@ -56,12 +56,18 @@ export async function handleMessage(
     case "ping":
       return { jsonrpc: "2.0", id, result: {} };
     case "tools/list":
-      return { jsonrpc: "2.0", id, result: { tools: [TRACE_TOOL] } };
+      return {
+        jsonrpc: "2.0",
+        id,
+        result: { tools: tools.map(({ run, ...definition }) => definition) },
+      };
     case "tools/call": {
-      if (params?.name !== TRACE_TOOL.name) {
+      const tool = tools.find(({ name }) => name === params?.name);
+      if (!tool) {
         return error(id, -32602, `Unknown tool: ${String(params?.name)}`);
       }
-      return { jsonrpc: "2.0", id, result: await traceFile(params.arguments) };
+      const args = (params?.arguments ?? {}) as Record<string, unknown>;
+      return { jsonrpc: "2.0", id, result: await tool.run(args) };
     }
     default:
       return error(id, -32601, `Method not found: ${method}`);

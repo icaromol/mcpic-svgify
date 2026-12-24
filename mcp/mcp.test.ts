@@ -4,8 +4,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { tools } from "../src/mcp/tools.ts";
 import { handleMessage } from "./protocol.ts";
-import { traceFile } from "./tools.ts";
+
+async function traceFile(args: Record<string, unknown>) {
+  const tool = tools.find(({ name }) => name === "svgify_trace");
+  if (!tool) throw new Error("svgify_trace is not exported");
+  return tool.run(args);
+}
 
 function fixture(name: string): string {
   return fileURLToPath(new URL(`../e2e/fixtures/${name}`, import.meta.url));
@@ -147,7 +153,7 @@ describe("svgify_trace", () => {
   });
 
   it("explains each way it can fail", async () => {
-    const text = async (args: unknown) =>
+    const text = async (args: Record<string, unknown>) =>
       (await traceFile(args)).content[0]?.text ?? "";
     expect(await text({})).toContain("Missing `path`");
     expect(await text({ path: "relative.png" })).toContain("absolute");

@@ -1,6 +1,7 @@
 import { readFile, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, isAbsolute, join } from "node:path";
-import { countNodes, loadEngine, traceBytes } from "../src/core/trace.ts";
+import { countNodes, loadEngine, traceBytes } from "../core/trace.ts";
+import type { ToolDefinition, ToolResult } from "./tool.ts";
 
 // Same engine, mode and size cap as the web page (src/core/trace.ts), so a file traced here
 // matches the one the page produces.
@@ -8,7 +9,7 @@ const NODE_WARNING_THRESHOLD = 500;
 const MAX_INPUT_BYTES = 25 * 1024 * 1024;
 const INLINE_LIMIT_BYTES = 20 * 1024;
 
-export const SUPPORTED_EXTENSIONS = new Set([
+const SUPPORTED_EXTENSIONS = new Set([
   ".png",
   ".jpg",
   ".jpeg",
@@ -17,59 +18,12 @@ export const SUPPORTED_EXTENSIONS = new Set([
   ".bmp",
 ]);
 
-export const TRACE_TOOL = {
-  name: "svgify_trace",
-  title: "Trace an image to SVG",
-  description:
-    "Turns a local image file into an editable SVG with the Inkvec tracer, on this machine. " +
-    "Works best on logos, icons and flat illustrations; photos and gradients give large, messy files. " +
-    "Writes the SVG next to the image (or to output_path) and returns the node count, file sizes " +
-    "and time. The image is read from disk and is not sent anywhere.",
-  inputSchema: {
-    type: "object",
-    properties: {
-      path: {
-        type: "string",
-        description: `Absolute path of the image. Accepted: ${[...SUPPORTED_EXTENSIONS].join(", ")}.`,
-      },
-      output_path: {
-        type: "string",
-        description:
-          "Absolute path for the SVG. Defaults to the image's path with a .svg extension.",
-      },
-      overwrite: {
-        type: "boolean",
-        description: "Replace the output file if it exists. Defaults to false.",
-      },
-      include_svg: {
-        type: "boolean",
-        description:
-          "Also return the SVG text in the reply (only when it is 20 KB or smaller). Defaults to true. Pass false to keep the SVG out of the conversation and read the file instead.",
-      },
-    },
-    required: ["path"],
-    additionalProperties: false,
-  },
-  annotations: {
-    readOnlyHint: false,
-    // overwrite: true replaces an existing file, so the tool can destroy content.
-    destructiveHint: true,
-    idempotentHint: true,
-    openWorldHint: false,
-  },
-} as const;
-
-export interface ToolResult {
-  content: { type: "text"; text: string }[];
-  isError?: boolean;
-}
-
 let ready = false;
 
 async function loadFromDisk(): Promise<void> {
   if (ready) return;
   const wasm = await readFile(
-    new URL("../src/vendor/inkvec/inkvec_wasm_bg.wasm", import.meta.url),
+    new URL("../vendor/inkvec/inkvec_wasm_bg.wasm", import.meta.url),
   );
   await loadEngine(new Uint8Array(wasm));
   ready = true;
@@ -90,8 +44,8 @@ function exists(path: string): Promise<boolean> {
   );
 }
 
-export async function traceFile(args: unknown): Promise<ToolResult> {
-  const input = (args ?? {}) as Record<string, unknown>;
+async function traceFile(args: Record<string, unknown>): Promise<ToolResult> {
+  const input = args;
   const path = input.path;
   if (typeof path !== "string" || path === "") {
     return fail(
@@ -193,3 +147,47 @@ export async function traceFile(args: unknown): Promise<ToolResult> {
   }
   return { content };
 }
+
+export const tools: ToolDefinition[] = [
+  {
+    name: "svgify_trace",
+    title: "Trace an image to SVG",
+    description:
+      "Turns a local image file into an editable SVG with the Inkvec tracer, on this machine. " +
+      "Works best on logos, icons and flat illustrations; photos and gradients give large, messy files. " +
+      "Writes the SVG next to the image (or to output_path) and returns the node count, file sizes " +
+      "and time. The image is read from disk and is not sent anywhere.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        path: {
+          type: "string",
+          description: `Absolute path of the image. Accepted: ${[...SUPPORTED_EXTENSIONS].join(", ")}.`,
+        },
+        output_path: {
+          type: "string",
+          description:
+            "Absolute path for the SVG. Defaults to the image's path with a .svg extension.",
+        },
+        overwrite: {
+          type: "boolean",
+          description:
+            "Replace the output file if it exists. Defaults to false.",
+        },
+        include_svg: {
+          type: "boolean",
+          description:
+            "Also return the SVG text in the reply (only when it is 20 KB or smaller). Defaults to true. Pass false to keep the SVG out of the conversation and read the file instead.",
+        },
+      },
+      required: ["path"],
+      additionalProperties: false,
+    },
+    annotations: {
+      readOnlyHint: false,
+      // overwrite: true replaces an existing file, so the tool can destroy content.
+      destructiveHint: true,
+    },
+    run: traceFile,
+  },
+];

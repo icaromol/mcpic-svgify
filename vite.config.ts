@@ -42,7 +42,7 @@ export default defineConfig({
         "src/security-headers.ts",
         "scripts/spdx-allowed.mjs",
         "mcp/protocol.ts",
-        "mcp/tools.ts",
+        "src/mcp/tools.ts",
       ],
       exclude: ["**/*.test.ts"],
       thresholds: { lines: 90, functions: 90, statements: 90, branches: 85 },

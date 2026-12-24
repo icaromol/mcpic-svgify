@@ -79,6 +79,7 @@ Workflows have read-only permissions, pin every action to a full commit SHA and 
 | `src/react/svg-editor.tsx` | The upload, preview and download UI, a self-contained React component with EN and PT-BR strings chosen by its `lang` prop |
 | `src/react/inkvec.ts`, `src/react/trace-worker.ts` | Tracing with the Inkvec WASM module in a Web Worker |
 | `src/core/` | The engine (`@mcpic/svgify`): Inkvec behind plain data, no DOM; `pnpm build:core` writes `dist-core/` |
+| `src/mcp/` | The MCP tool definitions (`@mcpic/svgify/mcp`): Node allowed, no React |
 | `src/vendor/` | The vendored Inkvec build |
 | `security-headers.ts` | Pure logic for the headers that `vercel.json` applies |
 | `scripts/` | `check-dist.mjs`, `check-licenses.mjs`, repo setup helpers |

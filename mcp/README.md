@@ -1,6 +1,6 @@
 # Svgify MCP server (prototype)
 
-A local MCP server that turns an image file into an editable SVG with the same Inkvec engine the web page uses. **Prototype: not published, no package to install, no release date.** The web page's privacy notes cover the web page only; see [the spec](../docs/product/specs/mcp-for-agents.md) for this server's own.
+A local MCP server that turns an image file into an editable SVG with the same Inkvec engine the web page uses. **Prototype: not published to npm, no release date.** The web page's privacy notes cover the web page only; see [the spec](../docs/product/specs/mcp-for-agents.md) for this server's own.
 
 ## Run it
 
@@ -40,6 +40,10 @@ It writes the SVG to disk and returns the node count, the file sizes and the tim
 
 - AVIF is not accepted here. The page decodes AVIF with the browser; the engine does not decode it on its own.
 - The image is read from a path on your machine, so the host can only trace files you let it name.
+
+## Use it as a package
+
+The tool definitions are exported as `@mcpic/svgify/mcp` (`tools`, from `src/mcp/tools.ts`) and the engine as `@mcpic/svgify`. Installing from Git builds both, so pnpm needs the package allowed in `allowBuilds`.
 
 ## Tests
 

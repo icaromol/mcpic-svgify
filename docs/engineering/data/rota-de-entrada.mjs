@@ -1,5 +1,5 @@
 // Traces each logo twice with the same options: once from the file bytes (trace(), the route of
-// scripts/measure-nodes.mjs and mcp/tools.ts) and once from the decoded pixels
+// scripts/measure-nodes.mjs and src/mcp/tools.ts) and once from the decoded pixels
 // (trace_rgba_json(), the route of src/trace-worker.ts). The pixels are the engine's own decode
 // (prepare(...).rgba8()), so the browser decoder and the canvas resampler are out of the picture.
 // Run from the repo root: node docs/engineering/data/rota-de-entrada.mjs

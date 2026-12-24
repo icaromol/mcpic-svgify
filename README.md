@@ -44,7 +44,7 @@ pnpm dev
 | `pnpm test` | Unit tests (Vitest) |
 | `pnpm test:e2e` | Playwright on Chromium; builds and serves the site first |
 | `pnpm build` | Production build into `dist/` |
-| `pnpm build:core` | The engine package (`@mcpic/svgify`) into `dist-core/` |
+| `pnpm build:core` | The package (`@mcpic/svgify` and `@mcpic/svgify/mcp`) into `dist-core/` |
 | `pnpm size` | Bundle budgets, run after a build |
 
 ## Project

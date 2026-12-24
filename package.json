@@ -6,8 +6,12 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist-core/trace.d.ts",
-      "default": "./dist-core/trace.js"
+      "types": "./dist-core/core/trace.d.ts",
+      "default": "./dist-core/core/trace.js"
+    },
+    "./mcp": {
+      "types": "./dist-core/mcp/tools.d.ts",
+      "default": "./dist-core/mcp/tools.js"
     }
   },
   "files": [
@@ -29,7 +33,7 @@
     "build": "pnpm --filter svgify-astro build",
     "preview": "vite preview",
     "size": "size-limit",
-    "prepare": "husky",
+    "prepare": "husky && tsdown",
     "check:astro": "pnpm --filter svgify-astro check",
     "check:inline": "node scripts/check-inline.selftest.mjs",
     "check:redirects": "node scripts/check-redirects.mjs",
@@ -44,6 +48,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@vercel/analytics": "2.0.1",
     "@vitest/coverage-v8": "5.1.2",
     "husky": "9.1.7",
     "react": "19.3.1",
@@ -70,7 +75,12 @@
       "limit": "200 kB"
     }
   ],
-  "dependencies": {
-    "@vercel/analytics": "2.0.1"
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }

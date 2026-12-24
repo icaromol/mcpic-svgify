@@ -15,7 +15,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/**", "!src/core/**/*.test.ts"],
+      "includes": ["src/**", "!src/mcp/**", "!src/core/**/*.test.ts"],
       "linter": {
         "rules": {
           "correctness": {
