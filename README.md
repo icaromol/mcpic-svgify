@@ -31,7 +31,7 @@ A local [MCP](https://modelcontextprotocol.io) server turns an image file into a
 
 ## Use it as a package
 
-The engine and the MCP tool, without the web page and without the stdio server. Needs Node 26 or newer.
+The engine and the MCP tool, without the web page and without the stdio server. Needs Node 24 or newer.
 
 ```sh
 npm install @mcpic/svgify
