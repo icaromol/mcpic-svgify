@@ -1,5 +1,7 @@
 # Svgify
 
+<p><a href="https://github.com/icaromol/mcpic"><img src="https://raw.githubusercontent.com/icaromol/mcpic/main/brand/icon-48.png" alt="" width="20" height="20"></a> Part of <a href="https://github.com/icaromol/mcpic">mcpic</a>, free image tools for AI agents.</p>
+
 Turn a PNG, JPG, WEBP, GIF, BMP or AVIF image into a clean, editable SVG, entirely in your browser. No upload, no account, no watermark.
 
 **Live:** https://open-svgify.vercel.app (English, and [pt-BR](https://open-svgify.vercel.app/pt))
