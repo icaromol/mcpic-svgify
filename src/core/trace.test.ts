@@ -47,6 +47,22 @@ test("traces raw RGBA pixels", () => {
   expect(countNodes(svg)).toBeGreaterThan(0);
 });
 
+test.each(["quality", "balanced", "fast"] as const)(
+  "traces raw pixels in %s mode",
+  (mode) => {
+    const size = 32;
+    const pixels = new Uint8Array(size * size * 4);
+    for (let y = 8; y < 24; y++) {
+      for (let x = 8; x < 24; x++) {
+        pixels.set([0, 0, 0, 255], (y * size + x) * 4);
+      }
+    }
+    expect(traceRgba(pixels, size, size, mode)).toMatch(
+      /<(path|rect|polygon) /,
+    );
+  },
+);
+
 test("reports bytes it cannot decode", () => {
   expect(() => traceBytes(new Uint8Array([1, 2, 3]))).toThrow(UndecodableError);
 });
