@@ -10,7 +10,8 @@ import init, {
 /** Longest side the tracer works at. */
 export const MAX_DIMENSION = 1024;
 
-const TRACE_OPTIONS = JSON.stringify({ mode: "quality" });
+/** How hard the engine works. `balanced` is many times faster than `quality` on flat art. */
+export type TraceMode = "quality" | "balanced" | "fast";
 const BYTES_OPTIONS = JSON.stringify({
   mode: "quality",
   max_dim: MAX_DIMENSION,
@@ -52,8 +53,9 @@ export function traceRgba(
   pixels: Uint8Array,
   width: number,
   height: number,
+  mode: TraceMode = "quality",
 ): string {
-  return trace_rgba_json(pixels, width, height, TRACE_OPTIONS);
+  return trace_rgba_json(pixels, width, height, JSON.stringify({ mode }));
 }
 
 /** Number of path nodes in an SVG. */

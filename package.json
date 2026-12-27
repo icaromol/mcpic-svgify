@@ -1,6 +1,6 @@
 {
   "name": "@mcpic/svgify",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Turn a logo or icon image into a clean, editable SVG on your own machine: the Inkvec engine and an MCP tool.",
   "keywords": [
     "svg",
