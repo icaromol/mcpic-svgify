@@ -8,7 +8,7 @@ An MCP (Model Context Protocol) server lets an AI assistant or agent call a tool
 
 ## What exists
 
-- **A local stdio server** with one tool, `svgify_trace`. The host starts it on the user's machine and talks to it over stdin and stdout. See [`mcp/README.md`](../../../mcp/README.md) for the arguments.
+- **A local stdio server** with one tool, `vectorize`. The host starts it on the user's machine and talks to it over stdin and stdout. See [`mcp/README.md`](../../../mcp/README.md) for the arguments.
 - **No dependencies.** The protocol part is about 70 lines (`initialize`, `ping`, `tools/list`, `tools/call`), so the project's dependency rules are untouched. The engine is the WASM file already in `src/vendor/inkvec`.
 - **Same output as the page** for PNG, JPG, WEBP, GIF and BMP: the same engine, mode and 1024 px cap. The sample PNG traces to the same node count in both.
 - **Tests plus one real host.** `mcp/mcp.test.ts` covers the protocol, each format, each error and the stdio transport. On 2026-12-14 Claude Code 2.1.345 (`claude -p` with `--mcp-config`) called `svgify_trace` on the sample scene: it wrote the SVG, reported 99 nodes (the same as the page), refused to overwrite an existing file, and refused a relative path, each with the exact message. One host only; Claude Desktop and Cursor are untried.

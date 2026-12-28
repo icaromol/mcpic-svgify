@@ -1,6 +1,6 @@
 # Svgify MCP server (prototype)
 
-A local MCP server that turns an image file into an editable SVG with the same Inkvec engine the web page uses. **Prototype.** The stdio server is not part of the npm package. The web page's privacy notes cover the web page only; see [the spec](../docs/product/specs/mcp-for-agents.md) for this server's own.
+A local MCP server that turns an image file into an editable SVG with the same Inkvec engine the web page uses. It is the engine behind `vectorize`, the vector tool of the [mcpic](https://github.com/icaromol/mcpic) suite, whose server is `@mcpic/mcp`. The name `vectorize` arrives with the next major release; until then the published packages do not have it. **Prototype.** The stdio server is not part of the npm package. The web page's privacy notes cover the web page only; see [the spec](../docs/product/specs/mcp-for-agents.md) for this server's own.
 
 ## Run it
 
@@ -25,7 +25,9 @@ It speaks MCP over stdio: one JSON message per line on stdin and stdout. To add 
 
 ## The tool
 
-`svgify_trace`
+`vectorize`
+
+The name `vectorize` arrives with the next major release. Until then the published `@mcpic/svgify` and `@mcpic/mcp` packages do not have it.
 
 | Argument | Required | What it does |
 | --- | --- | --- |
