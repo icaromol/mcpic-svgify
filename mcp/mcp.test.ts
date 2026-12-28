@@ -8,8 +8,8 @@ import { tools } from "../src/mcp/tools.ts";
 import { handleMessage } from "./protocol.ts";
 
 async function traceFile(args: Record<string, unknown>) {
-  const tool = tools.find(({ name }) => name === "svgify_trace");
-  if (!tool) throw new Error("svgify_trace is not exported");
+  const tool = tools.find(({ name }) => name === "vectorize");
+  if (!tool) throw new Error("vectorize is not exported");
   return tool.run(args);
 }
 
@@ -30,7 +30,7 @@ function call(args: unknown) {
     jsonrpc: "2.0",
     id: 1,
     method: "tools/call",
-    params: { name: "svgify_trace", arguments: args },
+    params: { name: "vectorize", arguments: args },
   });
 }
 
@@ -77,8 +77,20 @@ describe("protocol", () => {
     const { tools } = (reply?.result ?? { tools: [] }) as {
       tools: { name: string; inputSchema: { required: string[] } }[];
     };
-    expect(tools.map((t) => t.name)).toEqual(["svgify_trace"]);
+    expect(tools.map((t) => t.name)).toEqual(["vectorize"]);
     expect(tools[0]?.inputSchema.required).toEqual(["path"]);
+  });
+
+  it("describes the tool with the words people search for", () => {
+    const description = (tools[0]?.description ?? "").toLowerCase();
+    for (const synonym of [
+      "svgify",
+      "image to svg",
+      "trace",
+      "raster to vector",
+    ]) {
+      expect(description).toContain(synonym);
+    }
   });
 
   it("rejects an unknown method, an unknown tool and a malformed message", async () => {
@@ -100,7 +112,7 @@ describe("protocol", () => {
   });
 });
 
-describe("svgify_trace", () => {
+describe("vectorize", () => {
   for (const file of [
     "sample.png",
     "sample.jpg",

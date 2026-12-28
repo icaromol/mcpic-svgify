@@ -15,7 +15,7 @@ NOS_PERMITIDOS = {
     # "este coracao tem 24 nos": astro/src/pages/index.astro ("This heart is 24 nodes").
     "24",
     # "cena de pixel art, 99 nos": astro/src/pages/index.astro; also docs/product/backlog.md SVG-62 and
-    # docs/product/specs/mcp-for-agents.md (svgify_trace on the same scene).
+    # docs/product/specs/mcp-for-agents.md (vectorize on the same scene).
     "99",
     # Inkvec's mean over 31 logos. Canonical source: research/NUMEROS-CANONICOS.md and
     # research/NOS-EDITAVEIS.md in the marketing repo (~/dev/marketing, github.com/icaromol/marketing),
