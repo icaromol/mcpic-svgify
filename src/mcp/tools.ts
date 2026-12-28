@@ -150,10 +150,10 @@ async function traceFile(args: Record<string, unknown>): Promise<ToolResult> {
 
 export const tools: ToolDefinition[] = [
   {
-    name: "svgify_trace",
-    title: "Trace an image to SVG",
+    name: "vectorize",
+    title: "Vectorize an image to SVG",
     description:
-      "Turns a local image file into an editable SVG with the Inkvec tracer, on this machine. " +
+      "Vectorizes a local image: traces a raster image into an editable SVG (svgify, image to SVG, raster to vector) with the Inkvec tracer, on this machine. " +
       "Works best on logos, icons and flat illustrations; photos and gradients give large, messy files. " +
       "Writes the SVG next to the image (or to output_path) and returns the node count, file sizes " +
       "and time. The image is read from disk and is not sent anywhere.",

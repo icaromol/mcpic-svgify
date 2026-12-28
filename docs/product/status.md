@@ -6,7 +6,7 @@ Updated: 2026-12-14
 
 **Shipped.** v1 `Must` 5 of 5 done. Post-v1 `Must` items: none open (`SVG-6` done on 2026-12-14). Full list in [backlog.md](backlog.md).
 
-v1.0.0 is released and live at https://open-svgify.vercel.app. The remaining work is post-v1 hardening and go-public risk, not v1 scope.
+v1.0.0 is released and live at https://svgify.mcpic.app. The remaining work is post-v1 hardening and go-public risk, not v1 scope.
 
 ## Now
 

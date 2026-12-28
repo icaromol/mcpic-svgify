@@ -12,7 +12,7 @@
     "mcp",
     "model-context-protocol"
   ],
-  "homepage": "https://open-svgify.vercel.app",
+  "homepage": "https://svgify.mcpic.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/icaromol/mcpic-svgify.git"

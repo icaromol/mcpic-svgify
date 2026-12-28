@@ -6,8 +6,12 @@
 
 Turn a PNG, JPG, WEBP, GIF, BMP or AVIF image into a clean, editable SVG, entirely in your browser. No upload, no account, no watermark.
 
-**Live:** https://open-svgify.vercel.app (English, and [pt-BR](https://open-svgify.vercel.app/pt))
+**Live:** https://svgify.mcpic.app (English, and [pt-BR](https://svgify.mcpic.app/pt))
 **Status:** see the [latest release](https://github.com/icaromol/svgify/releases/latest). Free and open source ([AGPL-3.0-or-later](LICENSE)).
+
+## Place in the suite
+
+[mcpic](https://github.com/icaromol/mcpic) is a suite of free local image tools. Its MCP server, `@mcpic/mcp`, gets each tool from an engine package. This repository is the Svgify engine, the one behind the suite's vector tool, `vectorize`.
 
 ## What it is for
 
@@ -29,7 +33,7 @@ image ──► Web Worker ──► Inkvec (WebAssembly) ──► SVG ──�
 
 ## Use it from an AI agent (MCP, prototype)
 
-A local [MCP](https://modelcontextprotocol.io) server turns an image file into an SVG with the same engine, with one tool, `svgify_trace`. It runs on your machine over stdio, reads the file from disk and sends it nowhere.
+A local [MCP](https://modelcontextprotocol.io) server turns an image file into an SVG with the same engine, with one tool, `vectorize`. The name `vectorize` arrives with the next major release; until then the published `@mcpic/svgify` and `@mcpic/mcp` packages do not have it. It runs on your machine over stdio, reads the file from disk and sends it nowhere.
 
 **Prototype.** You run the server from a checkout (Node 26 or newer). It has been tried in Claude Code; Claude Desktop and Cursor are not tested yet. Setup, arguments and limits are in [`mcp/README.md`](mcp/README.md), the design in [`docs/product/specs/mcp-for-agents.md`](docs/product/specs/mcp-for-agents.md).
 
@@ -44,10 +48,12 @@ npm install @mcpic/svgify
 ```js
 import { tools } from "@mcpic/svgify/mcp";
 
-const trace = tools.find((tool) => tool.name === "svgify_trace");
-const result = await trace.run({ path: "/absolute/path/to/logo.png" });
+const vectorize = tools.find((tool) => tool.name === "vectorize");
+const result = await vectorize.run({ path: "/absolute/path/to/logo.png" });
 console.log(result.content[0].text);
 ```
+
+The name `vectorize` arrives with the next major release. Until then the published `@mcpic/svgify` does not have it, so this example only works once that release is out.
 
 This writes `logo.svg` next to the image. The engine alone is the `@mcpic/svgify` entry.
 
