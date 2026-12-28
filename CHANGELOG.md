@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 (2026-12-28)
+
+### ⚠ BREAKING CHANGES
+
+* the MCP tool `svgify_trace` is now `vectorize`, with no alias
+
 ## [1.5.0](https://github.com/icaromol/svgify/compare/v1.4.0...v1.5.0) (2026-12-18)
 
 
