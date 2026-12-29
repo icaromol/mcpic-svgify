@@ -22,7 +22,7 @@ What a change has to meet before it merges. CI enforces most of it; the rest is 
 
 ## Accessibility
 
-Target: WCAG 2.1 AA (Q-005). `e2e/a11y.e2e.ts` runs axe (`@axe-core/playwright`) with the `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa` tags on the home page and every SEO page; any violation fails CI. By hand, before a release: keyboard-only upload and download, and a screen reader pass over the result region. Automated checks do not cover everything, so the manual pass stays.
+Target: WCAG 2.1 AA (Q-005). `e2e/a11y.e2e.ts` runs axe (`@axe-core/playwright`) with the `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa` tags on the home page and every SEO page; any violation fails CI. By hand, before merging a PR that releases: keyboard-only upload and download, and a screen reader pass over the result region. Automated checks do not cover everything, so the manual pass stays.
 
 ## Performance
 
@@ -34,7 +34,7 @@ Target: WCAG 2.1 AA (Q-005). `e2e/a11y.e2e.ts` runs axe (`@axe-core/playwright`)
 | --- | --- |
 | Every PR | Chromium end to end; Firefox and WebKit end to end; Vercel preview |
 | `main` | The same checks, then the production deploy on Vercel |
-| By hand, before a release | Convert one real logo in the desktop browsers and on a phone, then open the SVG in an editor and zoom the curves |
+| By hand, before merging a PR that releases | Convert one real logo in the desktop browsers and on a phone, then open the SVG in an editor and zoom the curves |
 
 ## Errors and user messages
 
@@ -64,12 +64,11 @@ A change is done when:
 
 | Job | Runs on | What it does |
 | --- | --- | --- |
-| Verify | Every PR and `main` | `pnpm check`, `pnpm test:coverage`, `pnpm build`, `scripts/check-dist.mjs`, `pnpm size`, `pnpm audit --audit-level=high`, `scripts/check-licenses.mjs` |
-| E2E (Chromium) | Every PR and `main` | `pnpm test:e2e` |
-| E2E (Firefox, WebKit) | Every PR and `main` | Playwright on Firefox and WebKit |
+| `ci / Verify` | Every PR and `main` | `pnpm check`, `pnpm test`, `pnpm build`, `pnpm ci:extra` (Astro check, inline check, `test:coverage`, `scripts/check-dist.mjs`, `size`, `pnpm audit --audit-level=high`, `scripts/check-licenses.mjs`), then `pnpm test:e2e` on Chromium, Firefox and WebKit |
+| Release | `main` | release-please opens the release PR; the same checks run on it; it is merged and published to npm |
 | PR title | Every PR | Conventional Commits check |
 
-Workflows have read-only permissions, pin every action to a full commit SHA and do not persist credentials. `.github/workflows/security.yml` runs zizmor on any PR that touches a workflow.
+The CI workflows have read-only permissions (`release.yml` also has the write permissions it needs to merge the release PR and publish), pin every action to a full commit SHA and do not persist credentials. `.github/workflows/security.yml` runs zizmor on any PR that touches a workflow.
 
 ## Project layout
 
