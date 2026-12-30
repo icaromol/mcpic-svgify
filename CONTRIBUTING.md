@@ -41,9 +41,10 @@ pnpm dev
 | `pnpm test:coverage` | Unit tests with the coverage thresholds CI enforces |
 | `pnpm build` | The production build into `dist/` |
 | `pnpm build:core` | The package (`@mcpic/svgify` and `@mcpic/svgify/mcp`) into `dist-core/` |
-| `pnpm test:e2e` | Playwright on Chromium; builds and serves the site first (run `pnpm exec playwright install chromium` once) |
+| `pnpm test:e2e` | Playwright on Chromium; builds and serves the site first (run `pnpm exec playwright install chromium` once). With `CI` set it runs all three browsers |
 | `pnpm test:e2e:all` | Playwright on Chromium, Firefox and WebKit |
 | `pnpm size` | The bundle budgets, run after a build |
+| `pnpm ci:extra` | The other checks CI runs after `pnpm build` |
 
 Run the checks before you push.
 
@@ -55,7 +56,7 @@ Branch from `main`, one branch per change, named after the Conventional Commits 
 
 The repository uses **squash merge only**. The **pull request title** becomes the commit on `main`, so that is the one line that has to be right. It follows [Conventional Commits](https://www.conventionalcommits.org/): `type: short description` in the imperative, lowercase, no period. Commits inside your branch can say anything.
 
-[release-please](https://github.com/googleapis/release-please) reads those titles on `main` to pick the next version and write the changelog, so you never edit `CHANGELOG.md` or the version by hand.
+[release-please](https://github.com/googleapis/release-please) reads those titles on `main` to pick the next version and write the changelog, so you never edit `CHANGELOG.md` or the version by hand. release-please opens a release pull request with the next version and the changelog. The release workflow then verifies that pull request, merges it and publishes to npm, with no manual approval: merging a `feat`, `fix`, `perf`, `revert` or breaking change ends in a publish.
 
 | Type | Use it for | Effect on the release |
 | --- | --- | --- |
